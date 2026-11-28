@@ -4,8 +4,7 @@ import { requireInternalApiKey } from '../utils/guards/requireInternalApiKey';
 import { INTERNAL_API_KEY } from '../secrets';
 import { getInternalApiKey } from '../utils/guards/getInternalApiKey';
 import { resolveStorageBucket } from './resolveStorageBucket';
-
-const ALLOWED_PREFIXES = ['users/', 'org/proofs/', 'events/'];
+import { isAllowedStoragePath } from './allowedPrefixes';
 
 export async function deleteByStoragePathHandler(
   req: Request,
@@ -25,7 +24,7 @@ export async function deleteByStoragePathHandler(
     return;
   }
 
-  if (!ALLOWED_PREFIXES.some((prefix) => storagePath.startsWith(prefix))) {
+  if (typeof storagePath !== 'string' || !isAllowedStoragePath(storagePath)) {
     res.status(403).json({ code: 'STORAGE_PATH_FORBIDDEN' });
     return;
   }

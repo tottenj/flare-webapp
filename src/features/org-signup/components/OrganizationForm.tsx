@@ -11,34 +11,26 @@ import HeroProgressBar from '@/components/ui/HeroProgressBar/HeroProgressBar';
 import SocialProof from './SocialProof';
 import submitOrgSignup from '../actions/submitOrgSignup';
 import { useStateMachine } from 'little-state-machine';
-import { clearDraft, saveDraft } from '../schemas/orgCreateStateMachine';
+import { clearDraft, emptyDraft, saveDraft } from '../schemas/orgCreateStateMachine';
 import { Controller, FormProvider, useForm } from 'react-hook-form';
 import {
   firstStepWith,
   isOrgCreateField,
+  orgCreateInput,
   orgCreateSchema,
   orgCreateValues,
   steps,
 } from '../schemas/orgCreateSchema';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useFormAction } from '@/lib/hooks/useFormAction';
-
-function toFormData(values: orgCreateValues): FormData {
-  const formData = new FormData();
-
-  for (const [key, value] of Object.entries(values)) {
-    if (value instanceof File) {
-      formData.set(key, value);
-    } else if (value != null) {
-      formData.set(key, typeof value === 'string' ? value : JSON.stringify(value));
-    }
-  }
-
-  return formData;
-}
+import type { ImageMetadata } from '@/lib/schemas/proof/ImageMetadata';
+import { basicFileUpload } from '@/lib/utils/other/basicFileUpload';
+import { ClientError } from '@/lib/errors/clientErrors/ClientError';
+import { ClientErrors } from '@/lib/errors/clientErrors/ClientErrors';
 
 export default function OrganizationForm() {
   const [step, setStep] = useState(0);
+  const [formKey, setFormKey] = useState(0);
   const isLastStep = step === steps.length - 1;
 
   const titles: Record<number, string> = {
@@ -55,25 +47,32 @@ export default function OrganizationForm() {
     },
   });
 
-  const methods = useForm<orgCreateValues>({
+  const methods = useForm<orgCreateInput, unknown, orgCreateValues>({
     resolver: zodResolver(orgCreateSchema),
     defaultValues: state.orgSignUpDraft,
     mode: 'onTouched',
   });
+
+  const hasInlineError = (name: string, messages: string[]) =>
+    isOrgCreateField(name) && Boolean(messages[0]);
 
   const {
     handleSubmit,
     trigger,
     setError,
     subscribe,
-    formState: { errors, isSubmitting },
+    reset,
+    formState: { isSubmitting },
   } = methods;
 
   useEffect(() => {
     const unsubscribe = subscribe({
       formState: { values: true },
       callback: ({ values }) => {
-        actions.saveDraft({ ...values, socialProofFile: undefined }, { skipRender: true });
+        actions.saveDraft(
+          { ...values, website: values.website, socialProofFile: undefined },
+          { skipRender: true }
+        );
       },
     });
 
@@ -86,18 +85,28 @@ export default function OrganizationForm() {
   };
 
   const { action, pending, error } = useFormAction(submitOrgSignup, {
-    onError: (actionError) => {
-      const fieldErrors = actionError.fieldErrors;
-      if (!fieldErrors) return;
-
-      for (const [name, messages] of Object.entries(fieldErrors)) {
-        if (isOrgCreateField(name) && messages[0]) {
-          setError(name, { type: 'server', message: messages[0] });
-        }
+    onSuccess: () => {
+      actions.clearDraft();
+      reset(emptyDraft);
+      setStep(0);
+      setFormKey((k) => k + 1); // remount uncontrolled inputs (e.g. file input)
+    },
+    onError: ({ fieldErrors }) => {
+      const fieldsWithErrors: string[] = [];
+      for (const [name, messages] of Object.entries(fieldErrors ?? {})) {
+        if (!isOrgCreateField(name) || !messages[0]) continue;
+        setError(name, { type: 'server', message: messages[0] });
+        fieldsWithErrors.push(name);
       }
-      goToFirstError(Object.keys(fieldErrors));
+      goToFirstError(fieldsWithErrors);
     },
   });
+
+  const showSubmitError =
+    error &&
+    !Object.entries(error.fieldErrors ?? {}).some(([name, messages]) =>
+      hasInlineError(name, messages)
+    );
 
   const next = async () => {
     const isValid = await trigger(steps[step].fields, {
@@ -109,17 +118,40 @@ export default function OrganizationForm() {
     }
   };
 
+  async function confirmSubmit(values: orgCreateValues) {
+    let imageMetaData: ImageMetadata | undefined;
+    if (values.socialProofFile instanceof File) {
+      try {
+        imageMetaData = await basicFileUpload(values.socialProofFile, 'org/proofs');
+      } catch (error) {
+        setError('socialProofFile', {
+          type: 'upload',
+          message:
+            error instanceof ClientError ? error.message : ClientErrors.UploadFailed().message,
+        });
+        goToFirstError(['socialProofFile']);
+        return;
+      }
+    } else if (values.socialProofFile) {
+      imageMetaData = values.socialProofFile;
+    }
+
+    return action({ ...values, socialProofFile: imageMetaData });
+  }
+
   return (
     <HeroCard className="w-full border-2 p-8">
       <FormProvider {...methods}>
         <HeroForm
+          key={formKey}
+          validationBehavior="aria"
           className="flex flex-col gap-8"
           onSubmit={handleSubmit(
-            (values) => action(toFormData(values)),
+            (values) => confirmSubmit(values),
             (formErrors) => goToFirstError(Object.keys(formErrors))
           )}
         >
-          {error && !error.fieldErrors && (
+          {showSubmitError && (
             <p role="alert" className="text-danger text-sm">
               {error.message}
             </p>
@@ -129,7 +161,7 @@ export default function OrganizationForm() {
               <h2 className="font-heading font-bold">{title}</h2>
               <p className="text-muted text-sm">Step {step + 1} of 3</p>
             </div>
-            <HeroProgressBar value={step} maxValue={3} />
+            <HeroProgressBar value={step + 1} maxValue={3} />
           </div>
           {step === 0 && (
             <HeroFieldset className="w-full">
@@ -150,10 +182,12 @@ export default function OrganizationForm() {
                 <Controller
                   name="location"
                   control={methods.control}
-                  render={({ field }) => (
+                  render={({ field, fieldState }) => (
                     <PlaceSearch
                       required={false}
                       description="Home location of your organization"
+                      isInvalid={fieldState.invalid}
+                      errorMessage={fieldState.error?.message}
                       value={field.value ?? null}
                       onChange={field.onChange}
                       onClear={() => field.onChange(undefined)}
@@ -217,7 +251,7 @@ export default function OrganizationForm() {
                   render={({ field, fieldState }) => (
                     <HeroInput
                       {...field}
-                      value={field.value}
+                      value={field.value ?? ''}
                       type="url"
                       label="Organization Website"
                       variant="secondary"

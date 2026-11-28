@@ -21,6 +21,8 @@ interface PlaceSearchProps {
   label?: string;
   description?: ReactNode;
   required?: boolean;
+  isInvalid?: boolean;
+  errorMessage?: string;
   z?: string;
   value?: LocationInput | null;
   onChange: (location: LocationInput) => void;
@@ -31,6 +33,8 @@ export default function PlaceSearch({
   label,
   description,
   required = true,
+  isInvalid,
+  errorMessage,
   z,
   value,
   onChange,
@@ -178,6 +182,8 @@ export default function PlaceSearch({
         name={locationSelect ? 'location' : undefined}
         placeholder="Type to search..."
         description={description}
+        isInvalid={isInvalid}
+        errorMessage={errorMessage}
         searchValue={list.filterText}
         selectedKey={selectedKey}
         options={options}

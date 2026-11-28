@@ -7,13 +7,13 @@ declare module 'little-state-machine' {
   }
 }
 
-const emptyDraft: orgCreateValues = {
+export const emptyDraft: orgCreateValues = {
   name: '',
   location: undefined,
   description: '',
   email: '',
   phone: '',
-  website: '',
+  website: undefined,
   socialProofType: 'other',
   socialProofDetails: '',
   socialProofFile: undefined,

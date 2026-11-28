@@ -37,12 +37,22 @@ export function useFormAction<TInput, TOutput>(
       }
 
       try {
-        const result = await actionFn(input);
-
+        let result: ActionResult<TOutput>;
+        try {
+          result = await actionFn(input);
+        } catch {
+          result = {
+            ok: false,
+            error: {
+              code: 'ACTION_REQUEST_FAILED',
+              message: 'We couldn’t confirm your submission.',
+            },
+          };
+        }
         if (!result.ok) {
           setError(result.error);
           if (errorMsg) {
-            if (toastId.current) {
+            if (toastId.current !== undefined) {
               toast.update(toastId.current, {
                 render: errorMsg,
                 type: 'error',
@@ -52,12 +62,14 @@ export function useFormAction<TInput, TOutput>(
             } else {
               toast.error(errorMsg);
             }
+          } else if (toastId.current !== undefined) {
+            toast.dismiss(toastId.current);
           }
           onError?.(result.error);
           return;
         }
         if (successMsg) {
-          if (toastId.current) {
+          if (toastId.current !== undefined) {
             toast.update(toastId.current, {
               render: successMsg,
               type: 'success',
@@ -67,8 +79,10 @@ export function useFormAction<TInput, TOutput>(
           } else {
             toast.success(successMsg);
           }
+        } else if (toastId.current !== undefined) {
+          toast.dismiss(toastId.current);
         }
-        await options?.onSuccess?.(result.data);
+        await onSuccess?.(result.data);
       } finally {
         setPending(false);
         toastId.current = undefined;

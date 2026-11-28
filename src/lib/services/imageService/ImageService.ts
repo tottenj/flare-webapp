@@ -4,6 +4,7 @@ import { HTTP_METHOD } from '@/lib/types/Method';
 import { AppError } from '@/lib/errors/AppError';
 import { logger } from '@/lib/logger';
 import { imageAssetDal } from '@/lib/dal/imageAssetDal/ImageAssetDal';
+import { ImageMetadataSchema, type ImageMetadata } from '@/lib/schemas/proof/ImageMetadata';
 
 export default class ImageService {
   static getDownloadUrl = async (storagePath: string) => {
@@ -59,6 +60,68 @@ export default class ImageService {
       clearTimeout(timeout);
     }
   };
+
+
+  // Metadata as recorded by Cloud Storage (not the client). Never cached: it is
+  // used to verify a fresh upload before persisting it.
+  static async getMetadataByStoragePath(storagePath: string): Promise<ImageMetadata> {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 5000);
+    let res: Response;
+
+    try {
+      res = await fetch(`${process.env.FIREBASE_FUNCTION_URL}/getMetadataByStoragePath`, {
+        signal: controller.signal,
+        method: HTTP_METHOD.POST,
+        headers: {
+          'Content-Type': 'application/json',
+          'x-internal-api-key': process.env.INTERNAL_API_KEY!,
+        },
+        body: JSON.stringify({ storagePath }),
+        cache: 'no-store',
+      });
+
+      let json: any;
+      try {
+        json = await res.json();
+      } catch {
+        throw StorageErrors.UnknownError();
+      }
+
+      if (!res.ok) {
+        switch (json?.code) {
+          case 'UNSUPPORTED_MEDIA_TYPE':
+            throw StorageErrors.UnsupportedMediaType();
+          case 'STORAGE_MISSING_PATH':
+            throw StorageErrors.MissingPath();
+          case 'STORAGE_PATH_FORBIDDEN':
+            throw StorageErrors.ForbiddenPath();
+          case 'STORAGE_NOT_FOUND':
+            throw StorageErrors.NotFound();
+          case 'UNAUTHORIZED':
+            throw StorageErrors.Unauthorized();
+          default:
+            throw StorageErrors.UnknownError();
+        }
+      }
+
+      const parsed = ImageMetadataSchema.safeParse(json);
+      if (!parsed.success || parsed.data.storagePath !== storagePath) {
+        throw StorageErrors.UnknownError();
+      }
+      return parsed.data;
+    } catch (err) {
+      if (err instanceof DOMException && err.name === 'AbortError') {
+        throw StorageErrors.Timeout();
+      }
+      if (err instanceof AppError) {
+        throw err;
+      }
+      throw StorageErrors.UnknownError();
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
 
   static async deleteByStoragePath(storagePath: string) {
     const controller = new AbortController();

@@ -1,4 +1,12 @@
-import { Autocomplete, EmptyState, Label, ListBox, SearchField, Spinner } from '@heroui/react';
+import {
+  Autocomplete,
+  EmptyState,
+  FieldError,
+  Label,
+  ListBox,
+  SearchField,
+  Spinner,
+} from '@heroui/react';
 import type { ReactNode } from 'react';
 
 import HeroDescription from '@/components/inputs/hero/description/HeroDescription';
@@ -13,6 +21,8 @@ export type HeroAutocompleteProps = {
   name?: string;
   placeholder?: string;
   description?: ReactNode;
+  isInvalid?: boolean;
+  errorMessage?: string;
   searchValue: string;
   selectedKey: string | null;
   options: HeroAutocompleteOption[];
@@ -27,6 +37,8 @@ export default function HeroAutocomplete({
   name,
   placeholder = 'Type to search...',
   description,
+  isInvalid,
+  errorMessage,
   searchValue,
   selectedKey,
   options,
@@ -41,6 +53,7 @@ export default function HeroAutocomplete({
       className="w-full rounded-md"
       fullWidth
       isRequired={required}
+      isInvalid={isInvalid ?? (errorMessage != null ? true : undefined)}
       name={selectedKey == null ? undefined : name}
       placeholder={label}
       selectionMode="single"
@@ -87,6 +100,7 @@ export default function HeroAutocomplete({
         </Autocomplete.Filter>
       </Autocomplete.Popover>
       {description != null && <HeroDescription>{description}</HeroDescription>}
+      <FieldError>{errorMessage}</FieldError>
     </Autocomplete>
   );
 }

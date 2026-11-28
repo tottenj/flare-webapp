@@ -1,4 +1,5 @@
 import { LocationInputSchema } from '@/lib/schemas/LocationInputSchema';
+import { ImageMetadataSchema } from '@/lib/schemas/proof/ImageMetadata';
 import z from 'zod';
 import { SOCIAL_CONFIG } from '@/lib/utils/socialConfig';
 
@@ -11,16 +12,27 @@ export const orgDetailsSchema = z.object({
 export const orgContactSchema = z.object({
   email: z.email('Invalid email address'),
   phone: z.string().min(1, 'Phone number is required'),
-  website: z.url('Invalid URL').min(1, 'Website is required').optional(),
+  website: z
+    .union([z.literal(''), z.url('Enter a valid website URL')])
+    .optional()
+    .transform((value) => (value === '' ? undefined : value)),
 });
+
+// Shared by the client schema and the server-side check of the stored object.
+export const PROOF_MAX_BYTES = 5 * 1024 * 1024;
+export const PROOF_MIME_TYPES = ['image/jpeg', 'image/png', 'application/pdf'];
 
 export const orgSocialProofSchema = z.object({
   socialProofType: z.enum(['other', ...Object.keys(SOCIAL_CONFIG)] as [string, ...string[]]),
   socialProofDetails: z.string().trim().min(1, 'Enter a link, handle, or explanation'),
   socialProofFile: z
-    .file()
-    .max(5 * 1024 * 1024, 'Maximum file size is 5 MB')
-    .mime(['image/jpeg', 'image/png', 'application/pdf'], 'Upload a JPG, PNG, or PDF')
+    .union([
+      z
+        .file()
+        .max(PROOF_MAX_BYTES, 'Maximum file size is 5 MB')
+        .mime(PROOF_MIME_TYPES, 'Upload a JPG, PNG, or PDF'),
+      ImageMetadataSchema,
+    ])
     .optional(),
 });
 
@@ -28,6 +40,12 @@ export const orgCreateSchema = z.object({
   ...orgDetailsSchema.shape,
   ...orgContactSchema.shape,
   ...orgSocialProofSchema.shape,
+});
+
+// What the server action accepts: the proof file has already been uploaded
+// client-side, so only its storage metadata is sent.
+export const orgCreateSubmitSchema = orgCreateSchema.extend({
+  socialProofFile: ImageMetadataSchema.optional(),
 });
 
 export const steps: { title: string; fields: readonly orgCreateFields[] }[] = [
@@ -46,4 +64,6 @@ export function firstStepWith(names: string[]) {
 }
 
 export type orgCreateValues = z.infer<typeof orgCreateSchema>;
+export type orgCreateInput = z.input<typeof orgCreateSchema>;
 export type orgCreateFields = keyof orgCreateValues;
+export type orgCreateSubmitInput = z.input<typeof orgCreateSubmitSchema>;

@@ -23,6 +23,13 @@ export const StorageErrors = {
       status: 403
     }),
 
+  NotFound: () =>
+    new AppError({
+      code: 'STORAGE_NOT_FOUND',
+      clientMessage: 'No File Exists',
+      status: 404,
+    }),
+
   Timeout: () =>
     new AppError({
       code: 'STORAGE_TIMEOUT',
