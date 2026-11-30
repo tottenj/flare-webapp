@@ -1,36 +1,33 @@
 import { ImageMetadata } from '@/lib/schemas/proof/ImageMetadata';
 import { Prisma } from '#prisma/generated/client';
-import { ProofPlatform as PrismaProofPlatform } from '#prisma/generated/enums';
 import { prisma } from '../../../../prisma/prismaClient';
-import { ProofPlatform as DomainProofPlatform } from '@/lib/domain/ProofPlatform';
-import { ProofImageMetadata } from '@/lib/schemas/proof/ProofImageMetadataSchema';
+import { ProofPlatform } from '@/lib/domain/ProofPlatform';
 
-function toPrismaProofPlatform(platform?: DomainProofPlatform): PrismaProofPlatform {
-  if (!platform) return 'OTHER';
-  return PrismaProofPlatform[platform];
-}
+export type CreateOrgProofInput = {
+  platform: ProofPlatform;
+  // Verified against Cloud Storage before it reaches the DAL.
+  file: ImageMetadata;
+};
 
 export class OrgProofDal {
-  async create(orgId: string, input: ProofImageMetadata[], tx?: Prisma.TransactionClient) {
+  // Records an uploaded proof file (ImageAsset) and links it to the org.
+  async create(orgId: string, input: CreateOrgProofInput, tx?: Prisma.TransactionClient) {
     const client = tx ?? prisma;
-
-    const ops = input.map((proof) =>
-      client.imageAsset.create({
-        data: {
-          storagePath: proof.storagePath,
-          contentType: proof.contentType!,
-          sizeBytes: proof.sizeBytes!,
-          originalName: proof.originalName,
-          orgProofFiles: {
-            create: {
-              organizationId: orgId,
-              platform: toPrismaProofPlatform(proof.platform),
-            },
+    return client.orgProofFile.create({
+      data: {
+        organization: { connect: { id: orgId } },
+        platform: input.platform,
+        imageAsset: {
+          create: {
+            storagePath: input.file.storagePath,
+            contentType: input.file.contentType,
+            sizeBytes: input.file.sizeBytes,
+            originalName: input.file.originalName,
           },
         },
-      })
-    );
-    return Promise.all(ops);
+      },
+      include: { imageAsset: true },
+    });
   }
 }
 

@@ -6,9 +6,10 @@ import { FormProvider, useForm } from 'react-hook-form';
 
 import HeroTextArea from '@/components/inputs/hero/textArea/HeroTextArea';
 import { orgSocialProofSchema, type orgCreateValues } from '../schemas/orgCreateSchema';
-import OrganizationForm from './OrganizationForm';
+import OrganizationFormContainer from './OrganizationFormContainer';
 import SocialProof from './SocialProof';
 
+jest.mock('next/navigation', () => ({ useRouter: () => ({ replace: jest.fn() }) }));
 jest.mock('@/components/inputs/placeSearch/PlaceSearch', () => () => null);
 jest.mock('@/components/ui/HeroProgressBar/HeroProgressBar', () => () => null);
 jest.mock('@/components/ui/HeroCard/HeroCard', () => ({ children }: { children: ReactNode }) => (
@@ -178,7 +179,7 @@ describe('SocialProof', () => {
   });
 
   it('validates proof on submit and preserves values when navigating steps', async () => {
-    render(<OrganizationForm />);
+    render(<OrganizationFormContainer />);
 
     fireEvent.change(document.querySelector('input[name="name"]')!, {
       target: { value: 'Community Group' },
@@ -193,7 +194,7 @@ describe('SocialProof', () => {
       target: { value: 'group@example.org' },
     });
     fireEvent.change(document.querySelector('input[name="phone"]')!, {
-      target: { value: '555-0100' },
+      target: { value: '416-555-0100' },
     });
     fireEvent.change(document.querySelector('input[name="website"]')!, {
       target: { value: 'https://example.org' },

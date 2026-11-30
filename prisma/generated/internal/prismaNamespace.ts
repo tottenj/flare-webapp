@@ -1416,6 +1416,10 @@ export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof User
 
 export const OrganizationProfileScalarFieldEnum = {
   id: 'id',
+  description: 'description',
+  email: 'email',
+  phone: 'phone',
+  website: 'website',
   orgName: 'orgName',
   status: 'status',
   locationId: 'locationId',

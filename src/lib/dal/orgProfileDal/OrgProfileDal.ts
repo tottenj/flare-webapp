@@ -1,22 +1,27 @@
 import { OrgProfileDomainProps } from '@/lib/domain/orgProfileDomain/OrgProfileDomain';
 import { prisma } from '../../../../prisma/prismaClient';
 import { Prisma } from '#prisma/generated/client';
-import { UniqueConstraintError } from '@/lib/errors/DalErrors';
 import { OrgCardInclude, OrgCardRow } from '@/lib/types/dto/org/OrgCardDto';
 import { AdminOrgRow, adminOrgRowInclude } from '@/lib/types/dto/admin/AdminOrgDetailsDto';
 
 export class OrgProfileDal {
+  // Creates the org and its OWNER membership together.
   async create(input: OrgProfileDomainProps, tx?: Prisma.TransactionClient) {
     const client = tx ?? prisma;
-    try {
-      const org = await client.organizationProfile.create({ data: input });
-      return org;
-    } catch (e) {
-      if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2002') {
-        throw new UniqueConstraintError('User already exists');
-      }
-      throw e;
-    }
+    return client.organizationProfile.create({
+      data: {
+        orgName: input.orgName,
+        description: input.description,
+        email: input.email,
+        phone: input.phone,
+        website: input.website,
+        status: input.status,
+        location: input.locationId ? { connect: { id: input.locationId } } : undefined,
+        members: {
+          create: { userId: input.ownerUserId, role: 'OWNER' },
+        },
+      },
+    });
   }
 
   async getAdminOrgCards(tx?: Prisma.TransactionClient): Promise<OrgCardRow[]> {

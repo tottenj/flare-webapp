@@ -27,6 +27,10 @@ model User {
 model OrganizationProfile {
   id         String               @id @default(cuid())
   members    OrganizationMember[]
+  description String
+  email      String
+  phone      String
+  website    String?
   orgName    String
   status     OrgStatus            @default(DRAFT)
   locationId String?

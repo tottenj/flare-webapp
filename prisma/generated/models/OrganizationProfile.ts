@@ -26,6 +26,10 @@ export type AggregateOrganizationProfile = {
 
 export type OrganizationProfileMinAggregateOutputType = {
   id: string | null
+  description: string | null
+  email: string | null
+  phone: string | null
+  website: string | null
   orgName: string | null
   status: $Enums.OrgStatus | null
   locationId: string | null
@@ -35,6 +39,10 @@ export type OrganizationProfileMinAggregateOutputType = {
 
 export type OrganizationProfileMaxAggregateOutputType = {
   id: string | null
+  description: string | null
+  email: string | null
+  phone: string | null
+  website: string | null
   orgName: string | null
   status: $Enums.OrgStatus | null
   locationId: string | null
@@ -44,6 +52,10 @@ export type OrganizationProfileMaxAggregateOutputType = {
 
 export type OrganizationProfileCountAggregateOutputType = {
   id: number
+  description: number
+  email: number
+  phone: number
+  website: number
   orgName: number
   status: number
   locationId: number
@@ -55,6 +67,10 @@ export type OrganizationProfileCountAggregateOutputType = {
 
 export type OrganizationProfileMinAggregateInputType = {
   id?: true
+  description?: true
+  email?: true
+  phone?: true
+  website?: true
   orgName?: true
   status?: true
   locationId?: true
@@ -64,6 +80,10 @@ export type OrganizationProfileMinAggregateInputType = {
 
 export type OrganizationProfileMaxAggregateInputType = {
   id?: true
+  description?: true
+  email?: true
+  phone?: true
+  website?: true
   orgName?: true
   status?: true
   locationId?: true
@@ -73,6 +93,10 @@ export type OrganizationProfileMaxAggregateInputType = {
 
 export type OrganizationProfileCountAggregateInputType = {
   id?: true
+  description?: true
+  email?: true
+  phone?: true
+  website?: true
   orgName?: true
   status?: true
   locationId?: true
@@ -155,6 +179,10 @@ export type OrganizationProfileGroupByArgs<ExtArgs extends runtime.Types.Extensi
 
 export type OrganizationProfileGroupByOutputType = {
   id: string
+  description: string
+  email: string
+  phone: string
+  website: string | null
   orgName: string
   status: $Enums.OrgStatus
   locationId: string | null
@@ -185,6 +213,10 @@ export type OrganizationProfileWhereInput = {
   OR?: Prisma.OrganizationProfileWhereInput[]
   NOT?: Prisma.OrganizationProfileWhereInput | Prisma.OrganizationProfileWhereInput[]
   id?: Prisma.StringFilter<"OrganizationProfile"> | string
+  description?: Prisma.StringFilter<"OrganizationProfile"> | string
+  email?: Prisma.StringFilter<"OrganizationProfile"> | string
+  phone?: Prisma.StringFilter<"OrganizationProfile"> | string
+  website?: Prisma.StringNullableFilter<"OrganizationProfile"> | string | null
   orgName?: Prisma.StringFilter<"OrganizationProfile"> | string
   status?: Prisma.EnumOrgStatusFilter<"OrganizationProfile"> | $Enums.OrgStatus
   locationId?: Prisma.StringNullableFilter<"OrganizationProfile"> | string | null
@@ -199,6 +231,10 @@ export type OrganizationProfileWhereInput = {
 
 export type OrganizationProfileOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  email?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
+  website?: Prisma.SortOrderInput | Prisma.SortOrder
   orgName?: Prisma.SortOrder
   status?: Prisma.SortOrder
   locationId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -216,6 +252,10 @@ export type OrganizationProfileWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.OrganizationProfileWhereInput | Prisma.OrganizationProfileWhereInput[]
   OR?: Prisma.OrganizationProfileWhereInput[]
   NOT?: Prisma.OrganizationProfileWhereInput | Prisma.OrganizationProfileWhereInput[]
+  description?: Prisma.StringFilter<"OrganizationProfile"> | string
+  email?: Prisma.StringFilter<"OrganizationProfile"> | string
+  phone?: Prisma.StringFilter<"OrganizationProfile"> | string
+  website?: Prisma.StringNullableFilter<"OrganizationProfile"> | string | null
   orgName?: Prisma.StringFilter<"OrganizationProfile"> | string
   status?: Prisma.EnumOrgStatusFilter<"OrganizationProfile"> | $Enums.OrgStatus
   locationId?: Prisma.StringNullableFilter<"OrganizationProfile"> | string | null
@@ -230,6 +270,10 @@ export type OrganizationProfileWhereUniqueInput = Prisma.AtLeast<{
 
 export type OrganizationProfileOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  email?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
+  website?: Prisma.SortOrderInput | Prisma.SortOrder
   orgName?: Prisma.SortOrder
   status?: Prisma.SortOrder
   locationId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -245,6 +289,10 @@ export type OrganizationProfileScalarWhereWithAggregatesInput = {
   OR?: Prisma.OrganizationProfileScalarWhereWithAggregatesInput[]
   NOT?: Prisma.OrganizationProfileScalarWhereWithAggregatesInput | Prisma.OrganizationProfileScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"OrganizationProfile"> | string
+  description?: Prisma.StringWithAggregatesFilter<"OrganizationProfile"> | string
+  email?: Prisma.StringWithAggregatesFilter<"OrganizationProfile"> | string
+  phone?: Prisma.StringWithAggregatesFilter<"OrganizationProfile"> | string
+  website?: Prisma.StringNullableWithAggregatesFilter<"OrganizationProfile"> | string | null
   orgName?: Prisma.StringWithAggregatesFilter<"OrganizationProfile"> | string
   status?: Prisma.EnumOrgStatusWithAggregatesFilter<"OrganizationProfile"> | $Enums.OrgStatus
   locationId?: Prisma.StringNullableWithAggregatesFilter<"OrganizationProfile"> | string | null
@@ -254,6 +302,10 @@ export type OrganizationProfileScalarWhereWithAggregatesInput = {
 
 export type OrganizationProfileCreateInput = {
   id?: string
+  description: string
+  email: string
+  phone: string
+  website?: string | null
   orgName: string
   status?: $Enums.OrgStatus
   createdAt?: Date | string
@@ -267,6 +319,10 @@ export type OrganizationProfileCreateInput = {
 
 export type OrganizationProfileUncheckedCreateInput = {
   id?: string
+  description: string
+  email: string
+  phone: string
+  website?: string | null
   orgName: string
   status?: $Enums.OrgStatus
   locationId?: string | null
@@ -280,6 +336,10 @@ export type OrganizationProfileUncheckedCreateInput = {
 
 export type OrganizationProfileUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orgName?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrgStatusFieldUpdateOperationsInput | $Enums.OrgStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -293,6 +353,10 @@ export type OrganizationProfileUpdateInput = {
 
 export type OrganizationProfileUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orgName?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrgStatusFieldUpdateOperationsInput | $Enums.OrgStatus
   locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -306,6 +370,10 @@ export type OrganizationProfileUncheckedUpdateInput = {
 
 export type OrganizationProfileCreateManyInput = {
   id?: string
+  description: string
+  email: string
+  phone: string
+  website?: string | null
   orgName: string
   status?: $Enums.OrgStatus
   locationId?: string | null
@@ -315,6 +383,10 @@ export type OrganizationProfileCreateManyInput = {
 
 export type OrganizationProfileUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orgName?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrgStatusFieldUpdateOperationsInput | $Enums.OrgStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -323,6 +395,10 @@ export type OrganizationProfileUpdateManyMutationInput = {
 
 export type OrganizationProfileUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orgName?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrgStatusFieldUpdateOperationsInput | $Enums.OrgStatus
   locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -332,6 +408,10 @@ export type OrganizationProfileUncheckedUpdateManyInput = {
 
 export type OrganizationProfileCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  email?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
+  website?: Prisma.SortOrder
   orgName?: Prisma.SortOrder
   status?: Prisma.SortOrder
   locationId?: Prisma.SortOrder
@@ -341,6 +421,10 @@ export type OrganizationProfileCountOrderByAggregateInput = {
 
 export type OrganizationProfileMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  email?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
+  website?: Prisma.SortOrder
   orgName?: Prisma.SortOrder
   status?: Prisma.SortOrder
   locationId?: Prisma.SortOrder
@@ -350,6 +434,10 @@ export type OrganizationProfileMaxOrderByAggregateInput = {
 
 export type OrganizationProfileMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  email?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
+  website?: Prisma.SortOrder
   orgName?: Prisma.SortOrder
   status?: Prisma.SortOrder
   locationId?: Prisma.SortOrder
@@ -372,12 +460,12 @@ export type OrganizationProfileOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type EnumOrgStatusFieldUpdateOperationsInput = {
-  set?: $Enums.OrgStatus
-}
-
 export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
+}
+
+export type EnumOrgStatusFieldUpdateOperationsInput = {
+  set?: $Enums.OrgStatus
 }
 
 export type OrganizationProfileCreateNestedOneWithoutMembersInput = {
@@ -466,6 +554,10 @@ export type OrganizationProfileUncheckedUpdateManyWithoutLocationNestedInput = {
 
 export type OrganizationProfileCreateWithoutMembersInput = {
   id?: string
+  description: string
+  email: string
+  phone: string
+  website?: string | null
   orgName: string
   status?: $Enums.OrgStatus
   createdAt?: Date | string
@@ -478,6 +570,10 @@ export type OrganizationProfileCreateWithoutMembersInput = {
 
 export type OrganizationProfileUncheckedCreateWithoutMembersInput = {
   id?: string
+  description: string
+  email: string
+  phone: string
+  website?: string | null
   orgName: string
   status?: $Enums.OrgStatus
   locationId?: string | null
@@ -506,6 +602,10 @@ export type OrganizationProfileUpdateToOneWithWhereWithoutMembersInput = {
 
 export type OrganizationProfileUpdateWithoutMembersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orgName?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrgStatusFieldUpdateOperationsInput | $Enums.OrgStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -518,6 +618,10 @@ export type OrganizationProfileUpdateWithoutMembersInput = {
 
 export type OrganizationProfileUncheckedUpdateWithoutMembersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orgName?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrgStatusFieldUpdateOperationsInput | $Enums.OrgStatus
   locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -530,6 +634,10 @@ export type OrganizationProfileUncheckedUpdateWithoutMembersInput = {
 
 export type OrganizationProfileCreateWithoutSocialsInput = {
   id?: string
+  description: string
+  email: string
+  phone: string
+  website?: string | null
   orgName: string
   status?: $Enums.OrgStatus
   createdAt?: Date | string
@@ -542,6 +650,10 @@ export type OrganizationProfileCreateWithoutSocialsInput = {
 
 export type OrganizationProfileUncheckedCreateWithoutSocialsInput = {
   id?: string
+  description: string
+  email: string
+  phone: string
+  website?: string | null
   orgName: string
   status?: $Enums.OrgStatus
   locationId?: string | null
@@ -570,6 +682,10 @@ export type OrganizationProfileUpdateToOneWithWhereWithoutSocialsInput = {
 
 export type OrganizationProfileUpdateWithoutSocialsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orgName?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrgStatusFieldUpdateOperationsInput | $Enums.OrgStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -582,6 +698,10 @@ export type OrganizationProfileUpdateWithoutSocialsInput = {
 
 export type OrganizationProfileUncheckedUpdateWithoutSocialsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orgName?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrgStatusFieldUpdateOperationsInput | $Enums.OrgStatus
   locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -594,6 +714,10 @@ export type OrganizationProfileUncheckedUpdateWithoutSocialsInput = {
 
 export type OrganizationProfileCreateWithoutProofsInput = {
   id?: string
+  description: string
+  email: string
+  phone: string
+  website?: string | null
   orgName: string
   status?: $Enums.OrgStatus
   createdAt?: Date | string
@@ -606,6 +730,10 @@ export type OrganizationProfileCreateWithoutProofsInput = {
 
 export type OrganizationProfileUncheckedCreateWithoutProofsInput = {
   id?: string
+  description: string
+  email: string
+  phone: string
+  website?: string | null
   orgName: string
   status?: $Enums.OrgStatus
   locationId?: string | null
@@ -634,6 +762,10 @@ export type OrganizationProfileUpdateToOneWithWhereWithoutProofsInput = {
 
 export type OrganizationProfileUpdateWithoutProofsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orgName?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrgStatusFieldUpdateOperationsInput | $Enums.OrgStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -646,6 +778,10 @@ export type OrganizationProfileUpdateWithoutProofsInput = {
 
 export type OrganizationProfileUncheckedUpdateWithoutProofsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orgName?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrgStatusFieldUpdateOperationsInput | $Enums.OrgStatus
   locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -658,6 +794,10 @@ export type OrganizationProfileUncheckedUpdateWithoutProofsInput = {
 
 export type OrganizationProfileCreateWithoutEventsInput = {
   id?: string
+  description: string
+  email: string
+  phone: string
+  website?: string | null
   orgName: string
   status?: $Enums.OrgStatus
   createdAt?: Date | string
@@ -670,6 +810,10 @@ export type OrganizationProfileCreateWithoutEventsInput = {
 
 export type OrganizationProfileUncheckedCreateWithoutEventsInput = {
   id?: string
+  description: string
+  email: string
+  phone: string
+  website?: string | null
   orgName: string
   status?: $Enums.OrgStatus
   locationId?: string | null
@@ -698,6 +842,10 @@ export type OrganizationProfileUpdateToOneWithWhereWithoutEventsInput = {
 
 export type OrganizationProfileUpdateWithoutEventsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orgName?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrgStatusFieldUpdateOperationsInput | $Enums.OrgStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -710,6 +858,10 @@ export type OrganizationProfileUpdateWithoutEventsInput = {
 
 export type OrganizationProfileUncheckedUpdateWithoutEventsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orgName?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrgStatusFieldUpdateOperationsInput | $Enums.OrgStatus
   locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -722,6 +874,10 @@ export type OrganizationProfileUncheckedUpdateWithoutEventsInput = {
 
 export type OrganizationProfileCreateWithoutLocationInput = {
   id?: string
+  description: string
+  email: string
+  phone: string
+  website?: string | null
   orgName: string
   status?: $Enums.OrgStatus
   createdAt?: Date | string
@@ -734,6 +890,10 @@ export type OrganizationProfileCreateWithoutLocationInput = {
 
 export type OrganizationProfileUncheckedCreateWithoutLocationInput = {
   id?: string
+  description: string
+  email: string
+  phone: string
+  website?: string | null
   orgName: string
   status?: $Enums.OrgStatus
   createdAt?: Date | string
@@ -775,6 +935,10 @@ export type OrganizationProfileScalarWhereInput = {
   OR?: Prisma.OrganizationProfileScalarWhereInput[]
   NOT?: Prisma.OrganizationProfileScalarWhereInput | Prisma.OrganizationProfileScalarWhereInput[]
   id?: Prisma.StringFilter<"OrganizationProfile"> | string
+  description?: Prisma.StringFilter<"OrganizationProfile"> | string
+  email?: Prisma.StringFilter<"OrganizationProfile"> | string
+  phone?: Prisma.StringFilter<"OrganizationProfile"> | string
+  website?: Prisma.StringNullableFilter<"OrganizationProfile"> | string | null
   orgName?: Prisma.StringFilter<"OrganizationProfile"> | string
   status?: Prisma.EnumOrgStatusFilter<"OrganizationProfile"> | $Enums.OrgStatus
   locationId?: Prisma.StringNullableFilter<"OrganizationProfile"> | string | null
@@ -784,6 +948,10 @@ export type OrganizationProfileScalarWhereInput = {
 
 export type OrganizationProfileUpdateWithoutLocationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orgName?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrgStatusFieldUpdateOperationsInput | $Enums.OrgStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -796,6 +964,10 @@ export type OrganizationProfileUpdateWithoutLocationInput = {
 
 export type OrganizationProfileUncheckedUpdateWithoutLocationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orgName?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrgStatusFieldUpdateOperationsInput | $Enums.OrgStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -808,6 +980,10 @@ export type OrganizationProfileUncheckedUpdateWithoutLocationInput = {
 
 export type OrganizationProfileCreateManyLocationInput = {
   id?: string
+  description: string
+  email: string
+  phone: string
+  website?: string | null
   orgName: string
   status?: $Enums.OrgStatus
   createdAt?: Date | string
@@ -816,6 +992,10 @@ export type OrganizationProfileCreateManyLocationInput = {
 
 export type OrganizationProfileUncheckedUpdateManyWithoutLocationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orgName?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrgStatusFieldUpdateOperationsInput | $Enums.OrgStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -873,6 +1053,10 @@ export type OrganizationProfileCountOutputTypeCountEventsArgs<ExtArgs extends ru
 
 export type OrganizationProfileSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  description?: boolean
+  email?: boolean
+  phone?: boolean
+  website?: boolean
   orgName?: boolean
   status?: boolean
   locationId?: boolean
@@ -888,6 +1072,10 @@ export type OrganizationProfileSelect<ExtArgs extends runtime.Types.Extensions.I
 
 export type OrganizationProfileSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  description?: boolean
+  email?: boolean
+  phone?: boolean
+  website?: boolean
   orgName?: boolean
   status?: boolean
   locationId?: boolean
@@ -898,6 +1086,10 @@ export type OrganizationProfileSelectCreateManyAndReturn<ExtArgs extends runtime
 
 export type OrganizationProfileSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  description?: boolean
+  email?: boolean
+  phone?: boolean
+  website?: boolean
   orgName?: boolean
   status?: boolean
   locationId?: boolean
@@ -908,6 +1100,10 @@ export type OrganizationProfileSelectUpdateManyAndReturn<ExtArgs extends runtime
 
 export type OrganizationProfileSelectScalar = {
   id?: boolean
+  description?: boolean
+  email?: boolean
+  phone?: boolean
+  website?: boolean
   orgName?: boolean
   status?: boolean
   locationId?: boolean
@@ -915,7 +1111,7 @@ export type OrganizationProfileSelectScalar = {
   updatedAt?: boolean
 }
 
-export type OrganizationProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orgName" | "status" | "locationId" | "createdAt" | "updatedAt", ExtArgs["result"]["organizationProfile"]>
+export type OrganizationProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "description" | "email" | "phone" | "website" | "orgName" | "status" | "locationId" | "createdAt" | "updatedAt", ExtArgs["result"]["organizationProfile"]>
 export type OrganizationProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   members?: boolean | Prisma.OrganizationProfile$membersArgs<ExtArgs>
   location?: boolean | Prisma.OrganizationProfile$locationArgs<ExtArgs>
@@ -942,6 +1138,10 @@ export type $OrganizationProfilePayload<ExtArgs extends runtime.Types.Extensions
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    description: string
+    email: string
+    phone: string
+    website: string | null
     orgName: string
     status: $Enums.OrgStatus
     locationId: string | null
@@ -1376,6 +1576,10 @@ export interface Prisma__OrganizationProfileClient<T, Null = never, ExtArgs exte
  */
 export interface OrganizationProfileFieldRefs {
   readonly id: Prisma.FieldRef<"OrganizationProfile", 'String'>
+  readonly description: Prisma.FieldRef<"OrganizationProfile", 'String'>
+  readonly email: Prisma.FieldRef<"OrganizationProfile", 'String'>
+  readonly phone: Prisma.FieldRef<"OrganizationProfile", 'String'>
+  readonly website: Prisma.FieldRef<"OrganizationProfile", 'String'>
   readonly orgName: Prisma.FieldRef<"OrganizationProfile", 'String'>
   readonly status: Prisma.FieldRef<"OrganizationProfile", 'OrgStatus'>
   readonly locationId: Prisma.FieldRef<"OrganizationProfile", 'String'>

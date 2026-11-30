@@ -2,99 +2,72 @@
 
 import { extractFieldErrors } from '@/lib/errors/extractError';
 import type { ActionResult } from '@/lib/types/responses/ActionResult';
-import {
-  orgCreateSubmitSchema,
-  PROOF_MAX_BYTES,
-  PROOF_MIME_TYPES,
-  type orgCreateSubmitInput,
-} from '../schemas/orgCreateSchema';
+import { orgCreateSubmitSchema, type orgCreateSubmitInput } from '../schemas/orgCreateSchema';
 import z from 'zod';
 import { UserContextService } from '@/lib/services/userContextService/userContextService';
-import ImageService from '@/lib/services/imageService/ImageService';
-import { ImageMetadataSchema, type ImageMetadata } from '@/lib/schemas/proof/ImageMetadata';
-import isProperProofPath from '../lib/isProperProofPath/isProperProofPath';
+import { ImageMetadataSchema } from '@/lib/schemas/proof/ImageMetadata';
 import { logger } from '@/lib/logger';
 import { AppError } from '@/lib/errors/AppError';
+import { RequiresStorageCleanupError } from '@/lib/errors/CleanupError';
+import fail from '@/lib/errors/fail';
+import { OrgProfileService } from '@/lib/services/orgProfileService.ts/orgProfileService';
 
-const proofFieldError = (message: string): ActionResult<never> => ({
-  ok: false,
-  error: {
-    code: 'INVALID_INPUT',
-    message: 'Please correct the highlighted fields.',
-    fieldErrors: { socialProofFile: [message] },
-  },
-});
+const INVALID_INPUT_MESSAGE = 'Please correct the highlighted fields.';
 
-async function cleanUpProof(proofPath: string) {
-  await ImageService.deleteByStoragePath(proofPath).catch((err) => {
-    logger.error('Failed to clean up org proof upload', { proofPath, err });
-  });
+// Service errors that belong next to a specific input rather than at form level.
+const FIELD_FOR_ERROR_CODE: Record<string, keyof orgCreateSubmitInput> = {
+  PROOF_REUPLOAD_REQUIRED: 'socialProofFile',
+  PROOF_INVALID_FILE: 'socialProofFile',
+};
+
+function toActionError(err: unknown): ActionResult<never> {
+  if (err instanceof AppError) {
+    const field = FIELD_FOR_ERROR_CODE[err.code];
+    if (field) {
+      return {
+        ok: false,
+        error: {
+          code: 'INVALID_INPUT',
+          message: INVALID_INPUT_MESSAGE,
+          fieldErrors: { [field]: [err.clientMessage] },
+        },
+      };
+    }
+    return fail(err);
+  }
+  logger.error('submitOrgSignup failed', { err });
+  return fail(
+    new AppError({ code: 'UNKNOWN', clientMessage: 'Something went wrong. Please try again.' })
+  );
 }
 
 export default async function submitOrgSignup(
   orgData: orgCreateSubmitInput
-): Promise<ActionResult<null>> {
+): Promise<ActionResult<string>> {
   const ctx = await UserContextService.requireUser();
   const actor = UserContextService.getUserActor(ctx);
-
-  // Input comes from the client, so only trust the proof path after checking
-  // that it lives under this user's upload folder.
-  const proofPath = ImageMetadataSchema.safeParse(orgData?.socialProofFile).data?.storagePath;
-  const ownsProof = proofPath !== undefined && isProperProofPath(proofPath, actor);
-
-  if (proofPath !== undefined && !ownsProof) {
-    return proofFieldError('Upload your proof file again');
-  }
-
   const parsed = orgCreateSubmitSchema.safeParse(orgData);
   if (!parsed.success) {
-    if (ownsProof) await cleanUpProof(proofPath);
+    const proofPath = ImageMetadataSchema.safeParse(orgData?.socialProofFile).data?.storagePath;
+    if (proofPath) await OrgProfileService.discardProof(proofPath, actor);
     return {
       ok: false,
       error: {
         code: 'INVALID_INPUT',
-        message: 'Please correct the highlighted fields.',
+        message: INVALID_INPUT_MESSAGE,
         fieldErrors: extractFieldErrors(z.treeifyError(parsed.error)),
       },
     };
   }
-  const { data } = parsed;
 
-  let proofFile: ImageMetadata | undefined;
-  if (data.socialProofFile) {
-    let stored: ImageMetadata;
-    try {
-      stored = await ImageService.getMetadataByStoragePath(data.socialProofFile.storagePath);
-    } catch (err) {
-      if (err instanceof AppError && err.code === 'STORAGE_NOT_FOUND') {
-        return proofFieldError('Upload your proof file again');
-      }
-      logger.error('Failed to verify org proof upload', { proofPath, err });
-      return {
-        ok: false,
-        error: {
-          code: 'PROOF_VERIFICATION_FAILED',
-          message: 'We couldn’t verify your proof file. Please try again.',
-        },
-      };
+  try {
+    const { id } = await OrgProfileService.create(parsed.data, actor);
+    return { ok: true, data: id };
+  } catch (err) {
+    if (err instanceof RequiresStorageCleanupError) {
+      await OrgProfileService.discardProof(err.storagePath, actor);
+      return toActionError(err.cause);
     }
-
-    const typeAllowed = PROOF_MIME_TYPES.includes(stored.contentType ?? '');
-    const sizeAllowed = stored.sizeBytes !== undefined && stored.sizeBytes <= PROOF_MAX_BYTES;
-    if (!typeAllowed || !sizeAllowed) {
-      await cleanUpProof(stored.storagePath);
-      return proofFieldError('Upload a JPG, PNG, or PDF under 5 MB');
-    }
-
-    proofFile = {
-      ...stored,
-      originalName: data.socialProofFile.originalName?.trim().slice(0, 255) || undefined,
-    };
+    return toActionError(err);
   }
-
-  // TODO: OrgSignupService.create(actor, { ...data, socialProofFile: proofFile }),
-  // deleting proofFile.storagePath if the transaction fails.
-  void proofFile;
-
-  return { ok: true, data: null };
 }

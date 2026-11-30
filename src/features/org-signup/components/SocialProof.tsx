@@ -41,10 +41,15 @@ export default function SocialProof() {
               <Select.Value />
               <Select.Indicator />
             </Select.Trigger>
-            <Select.Popover className={"rounded-md"}>
-              <ListBox className='max-h-60 overflow-y-auto'>
+            <Select.Popover className={'rounded-md'}>
+              <ListBox className="max-h-60 overflow-y-auto">
                 {options.map((option) => (
-                  <ListBox.Item  className='rounded-sm' key={option.value} id={option.value} textValue={option.label}>
+                  <ListBox.Item
+                    className="rounded-sm"
+                    key={option.value}
+                    id={option.value}
+                    textValue={option.label}
+                  >
                     {option.label}
                     <ListBox.ItemIndicator />
                   </ListBox.Item>

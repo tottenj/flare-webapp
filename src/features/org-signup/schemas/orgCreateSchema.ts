@@ -1,7 +1,8 @@
 import { LocationInputSchema } from '@/lib/schemas/LocationInputSchema';
 import { ImageMetadataSchema } from '@/lib/schemas/proof/ImageMetadata';
 import z from 'zod';
-import { SOCIAL_CONFIG } from '@/lib/utils/socialConfig';
+import { SOCIAL_CONFIG, type FileKey } from '@/lib/utils/socialConfig';
+import Phone from '@/lib/domain/phone/Phone';
 
 export const orgDetailsSchema = z.object({
   name: z.string().min(1, 'Organization name is required'),
@@ -11,7 +12,19 @@ export const orgDetailsSchema = z.object({
 
 export const orgContactSchema = z.object({
   email: z.email('Invalid email address'),
-  phone: z.string().min(1, 'Phone number is required'),
+  phone: z
+    .string()
+    .trim()
+    .min(1, 'Phone number is required')
+    // Stored in E.164 form so every org's number has the same shape.
+    .transform((value, ctx) => {
+      const phone = Phone.tryParse(value);
+      if (!phone) {
+        ctx.issues.push({ code: 'custom', message: 'Enter a valid phone number', input: value });
+        return z.NEVER;
+      }
+      return phone.e164;
+    }),
   website: z
     .union([z.literal(''), z.url('Enter a valid website URL')])
     .optional()
@@ -23,7 +36,7 @@ export const PROOF_MAX_BYTES = 5 * 1024 * 1024;
 export const PROOF_MIME_TYPES = ['image/jpeg', 'image/png', 'application/pdf'];
 
 export const orgSocialProofSchema = z.object({
-  socialProofType: z.enum(['other', ...Object.keys(SOCIAL_CONFIG)] as [string, ...string[]]),
+  socialProofType: z.enum(['other', ...Object.keys(SOCIAL_CONFIG)] as [FileKey, ...FileKey[]]),
   socialProofDetails: z.string().trim().min(1, 'Enter a link, handle, or explanation'),
   socialProofFile: z
     .union([
@@ -67,3 +80,4 @@ export type orgCreateValues = z.infer<typeof orgCreateSchema>;
 export type orgCreateInput = z.input<typeof orgCreateSchema>;
 export type orgCreateFields = keyof orgCreateValues;
 export type orgCreateSubmitInput = z.input<typeof orgCreateSubmitSchema>;
+export type orgCreateSubmitValues = z.infer<typeof orgCreateSubmitSchema>;
