@@ -10,10 +10,6 @@ Cypress.Commands.add('loginTestOrg', () => {
   cy.loginUser(pendingOrg.email, pendingOrg.password);
 });
 
-Cypress.Commands.add('loginTestOrgClient', () => {
-  cy.clientLogin(pendingOrg.email, pendingOrg.password);
-});
-
 Cypress.Commands.add('loginVerifiedOrg', () => {
   cy.loginUser(nonPendingOrg.email, nonPendingOrg.password);
 });
