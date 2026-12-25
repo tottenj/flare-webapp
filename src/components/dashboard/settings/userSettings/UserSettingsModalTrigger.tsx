@@ -1,7 +1,6 @@
 'use client';
 
 import MainModal from '@/components/modals/MainModal/MainModal';
-import OrgSettings from '@/components/dashboard/settings/orgSettings/OrgSettings';
 import UserSettings from '@/components/dashboard/settings/userSettings/UserSettings';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faGear } from '@fortawesome/free-solid-svg-icons';
