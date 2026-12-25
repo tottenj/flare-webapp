@@ -1,4 +1,5 @@
-export const apiKey = Cypress.env('FIREBASE_API_KEY');
+// The auth emulator accepts any key.
+export const apiKey = 'fake-api-key';
 export const projectId = Cypress.env('FIREBASE_PROJECT_ID');
 export const AUTH_EMULATOR = 'http://localhost:9099/identitytoolkit.googleapis.com/v1';
 export const AUTH_ADMIN = `http://localhost:9099/emulator/v1/projects/${projectId}`;

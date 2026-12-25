@@ -1,6 +1,6 @@
 /// <reference types="cypress" />
 
-import { AUTH_ADMIN } from './env';
+import { AUTH_ADMIN, projectId } from './env';
 
 Cypress.Commands.add('clearAllEmulators', () => {
   cy.clearAuth();
@@ -91,7 +91,7 @@ Cypress.Commands.add('resetAndSeed', () => {
 });
 
 Cypress.Commands.add('seedAuthEmulator', () => {
-  const functionsUrl = `${Cypress.env('FUNCTIONS_URL')}/${Cypress.env('NEXT_PUBLIC_FIREBASE_PROJECT_ID')}/us-central1/seedAuthEmulator`;
+  const functionsUrl = `${Cypress.env('FUNCTIONS_URL')}/${projectId}/us-central1/seedAuthEmulator`;
 
   const attemptSeed = (retryCount = 0, maxRetries = 10): Cypress.Chainable<any> => {
     return cy
@@ -124,7 +124,7 @@ Cypress.Commands.add('seedAuthEmulator', () => {
 });
 
 Cypress.Commands.add('seedStorageEmulator', () => {
-  const functionsUrl = `${Cypress.env('FUNCTIONS_URL')}/${Cypress.env('NEXT_PUBLIC_FIREBASE_PROJECT_ID')}/us-central1/seedStorageEmulator`;
+  const functionsUrl = `${Cypress.env('FUNCTIONS_URL')}/${projectId}/us-central1/seedStorageEmulator`;
 
   const attemptSeed = (retryCount = 0, maxRetries = 10): Cypress.Chainable<any> => {
     return cy

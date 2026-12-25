@@ -50,7 +50,11 @@ export default defineConfig({
     baseUrl: 'http://localhost:3000',
     chromeWebSecurity: false,
   },
+  // Local test values only. Never put a secret here.
   env: {
+    FIREBASE_PROJECT_ID: 'flare-7091a',
+    FUNCTIONS_URL: 'http://127.0.0.1:5001',
+    DATABASE_URL: 'postgresql://test:tester@localhost:5434/flare_test?schema=public',
     FIREBASE_AUTH_EMULATOR_HOST: '127.0.0.1:9099',
     FIRESTORE_EMULATOR_HOST: '127.0.0.1:8080',
     FIREBASE_STORAGE_EMULATOR_HOST: '127.0.0.1:9199',
