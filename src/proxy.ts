@@ -32,7 +32,7 @@ export async function proxy(request: NextRequest) {
 
   // 2. Define protected and public routes
   const isProtectedRoute = request.nextUrl.pathname.startsWith('/dashboard');
-  const isAuthRoute = ['/signin', '/signup', '/flare-signin', '/confirmation'].includes(
+  const isAuthRoute = ['/signin', '/signup', '/confirmation'].includes(
     request.nextUrl.pathname
   );
 
