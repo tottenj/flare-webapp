@@ -3,6 +3,8 @@ import HeroCard from '@/components/ui/HeroCard/HeroCard';
 import PageHeading from '@/components/ui/PageHeading/PageHeading';
 import PageSplitSection from '@/components/ui/PageSplitSection/PageSplitSection';
 import { ThemeToggle } from '@/components/ui/ThemeToggle/ThemeToggle';
+import OrganizationList from '@/features/org-workspace/components/organizationList/OrganizationList';
+import { Suspense } from 'react';
 
 export default async function SettingsPage() {
   return (
@@ -33,6 +35,10 @@ export default async function SettingsPage() {
                   Create Organization
                 </LinkButton>
               </SettingsPageItem>
+
+              <Suspense fallback={null}>
+                <OrganizationList />
+              </Suspense>
             </div>
           </HeroCard.Content>
         </HeroCard>
