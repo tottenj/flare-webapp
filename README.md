@@ -73,11 +73,18 @@ Built with a focus on equity, visibility, and community access.
 
 
 
-## Run ems (Test only API Key) :
-INTERNAL_API_KEY_DEV=4d522cbb22ae4ad19fe69211623a3a6bf8e9c098a16593b0ca0e0c0359c6f2d0 \
-STORAGE_EMULATOR_HOST=127.0.0.1:9199 \
-FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 \
-firebase emulators:start --import=localTest --export-on-exit=localTest
+## Run the emulators
+
+The local app and the Firebase emulators share a local-only internal API key, read from `.env.emulator`. That file is ignored by git. Create it once:
+
+```sh
+KEY=$(openssl rand -hex 32)
+printf 'INTERNAL_API_KEY=%s\nINTERNAL_API_KEY_DEV=%s\n' "$KEY" "$KEY" > .env.emulator
+```
+
+Then start the emulators with `pnpm run fbEmLocal`, or everything at once with `pnpm run dev:full`.
+
+Never put the production key in this file. See `.env.example` for every variable the project uses.
 
 
 ## Run Tests Like Ci
