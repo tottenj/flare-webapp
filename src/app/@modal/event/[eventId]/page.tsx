@@ -6,7 +6,7 @@ import {
   EventModalSearchParamsSchema,
 } from '@/lib/schemas/routes/eventModalSearchParamsSchema';
 import { UserContextService } from '@/lib/services/userContextService/userContextService';
-import { AuthenticatedOrganization } from '@/lib/types/AuthenticatedOrganization';
+import { EventViewer } from '@/lib/types/EventViewer';
 import { Suspense } from 'react';
 
 export default async function Page({
@@ -21,11 +21,10 @@ export default async function Page({
   const search = EventModalSearchParamsSchema.safeParse(searchRaw);
   const returnTo = search.success ? search.data.returnTo : undefined;
   const ctx = await UserContextService.getContext();
-  const actor: AuthenticatedOrganization | undefined = ctx?.profile.orgProfile
+  const viewer: EventViewer | undefined = ctx
     ? {
-        orgId: ctx.profile.orgProfile.id,
-        userId: ctx.user.id,
-        firebaseUid: ctx.user.firebaseUid,
+        userId: ctx.actor.userId,
+        orgIds: ctx.organizationMemberships.map(({ organization }) => organization.id),
       }
     : undefined;
 
@@ -35,7 +34,7 @@ export default async function Page({
         <Suspense
           fallback={<EventCardSkeleton/>}
         >
-          <EventCardContainer eventId={eventId} actor={actor} viewerUserId={ctx?.user.id} />
+          <EventCardContainer eventId={eventId} viewer={viewer} />
         </Suspense>
       </ModalRouter>
     </>

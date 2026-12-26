@@ -54,6 +54,7 @@ jest.mock('@/lib/dal/eventDal/EventDal', () => ({
     getOwnerInfo: jest.fn(),
     edit: jest.fn(),
     getEditData: jest.fn(),
+    isSavedByUser: jest.fn(),
   },
 }));
 
@@ -232,15 +233,11 @@ describe('EventService.getEventById', () => {
       organizationId: 'orgId',
       status: 'DRAFT',
     });
-    const mockActor = authOrgFactory({
-      userId: 'userId',
-      orgId: 'orgId',
-      firebaseUid: 'uid',
-    });
+    const viewer = { userId: 'userId', orgIds: ['otherOrg', 'orgId'] };
 
     (eventDal.getEvent as jest.Mock).mockResolvedValueOnce(mockEvent);
     (mapEventRowToDto as jest.Mock).mockReturnValueOnce(mappedDto);
-    const res = await EventService.getEventById(mockEventId, mockActor);
+    const res = await EventService.getEventById(mockEventId, viewer);
     expect(eventDal.getEvent).toHaveBeenCalledWith(mockEventId);
     expect(mapEventRowToDto).toHaveBeenCalledWith(mockEvent);
     expect(res).toEqual(mappedDto);
@@ -265,15 +262,11 @@ describe('EventService.getEventById', () => {
       organizationId: 'orgId',
       status: 'DRAFT',
     });
-    const mockActor = authOrgFactory({
-      userId: 'userId',
-      orgId: 'orgId2',
-      firebaseUid: 'uid',
-    });
+    const viewer = { userId: 'userId', orgIds: ['orgId2'] };
 
     (eventDal.getEvent as jest.Mock).mockResolvedValueOnce(mockEvent);
     (mapEventRowToDto as jest.Mock).mockReturnValueOnce(mappedDto);
-    const res = await EventService.getEventById(mockEventId, mockActor);
+    const res = await EventService.getEventById(mockEventId, viewer);
     expect(eventDal.getEvent).toHaveBeenCalledWith(mockEventId);
     expect(mapEventRowToDto).not.toHaveBeenCalled();
     expect(res).toBeNull();
@@ -306,18 +299,28 @@ describe('EventService.getEventById', () => {
         status: 'PENDING',
       },
     });
-    const mockActor = authOrgFactory({
-      userId: 'userId',
-      orgId: 'orgId',
-      firebaseUid: 'uid',
-    });
+    const viewer = { userId: 'userId', orgIds: ['otherOrg', 'orgId'] };
 
     (eventDal.getEvent as jest.Mock).mockResolvedValueOnce(mockEvent);
     (mapEventRowToDto as jest.Mock).mockReturnValueOnce(mappedDto);
-    const res = await EventService.getEventById(mockEventId, mockActor);
+    const res = await EventService.getEventById(mockEventId, viewer);
     expect(eventDal.getEvent).toHaveBeenCalledWith(mockEventId);
     expect(mapEventRowToDto).toHaveBeenCalledWith(mockEvent);
     expect(res).toEqual(mappedDto);
+  });
+
+  it('includes whether the signed-in viewer saved the event', async () => {
+    (eventDal.getEvent as jest.Mock).mockResolvedValueOnce(
+      buildEventRow({ status: 'PUBLISHED', organization: { orgName: 'name', status: 'VERIFIED' } })
+    );
+    // clearAllMocks keeps unused "once" values from earlier tests, so reset before queueing one.
+    (mapEventRowToDto as jest.Mock).mockReset().mockReturnValueOnce({ id: 'event-id-1' });
+    (eventDal.isSavedByUser as jest.Mock).mockResolvedValueOnce(true);
+
+    const res = await EventService.getEventById(mockEventId, { userId: 'userId', orgIds: [] });
+
+    expect(eventDal.isSavedByUser).toHaveBeenCalledWith('event-id-1', 'userId');
+    expect(res?.viewer).toEqual({ isSaved: true });
   });
 
   it('returns null if no event returned from getEvent', async () => {
@@ -369,15 +372,11 @@ describe('EventService.getOrgUpcomingEvent', () => {
         orgName: 'name',
       },
     });
-    const actor = authOrgFactory({
-      userId: 'userId',
-      orgId: 'orgId',
-      firebaseUid: 'uid',
-    });
+    const viewer = { userId: 'userId', orgIds: ['otherOrg', 'orgId'] };
 
     (eventDal.getUpcomingOrgEvent as jest.Mock).mockResolvedValue(mockRow);
     (mapEventRowToDto as jest.Mock).mockReturnValue(mappedDto);
-    const res = await EventService.getOrgUpcomingEvent(orgId, actor);
+    const res = await EventService.getOrgUpcomingEvent(orgId, viewer);
     expect(eventDal.getUpcomingOrgEvent).toHaveBeenCalledWith(orgId, expect.any(Date));
     expect(mapEventRowToDto).toHaveBeenCalledWith(mockRow);
     expect(res).toEqual(mappedDto);
@@ -409,15 +408,11 @@ describe('EventService.getOrgUpcomingEvent', () => {
       },
     });
 
-    const actor = authOrgFactory({
-      userId: 'userId',
-      orgId: 'orgId2',
-      firebaseUid: 'uid',
-    });
+    const viewer = { userId: 'userId', orgIds: ['orgId2'] };
 
     (eventDal.getUpcomingOrgEvent as jest.Mock).mockResolvedValue(mockRow);
     (mapEventRowToDto as jest.Mock).mockReturnValue(mappedDto);
-    const res = await EventService.getOrgUpcomingEvent(orgId, actor);
+    const res = await EventService.getOrgUpcomingEvent(orgId, viewer);
     expect(eventDal.getUpcomingOrgEvent).toHaveBeenCalledWith(orgId, expect.any(Date));
     expect(mapEventRowToDto).not.toHaveBeenCalled();
     expect(res).toBeNull();

@@ -25,15 +25,22 @@ describe('EventPermission', () => {
       expect(EventPermission.canEdit(otherEvent, actor)).toBe(false);
       expect(EventPermission.canDelete(otherEvent, actor)).toBe(false);
     });
+  });
 
-    it("can view their organization's drafts before it is verified", () => {
-      const draft = eventWith(EventStatus.DRAFT, OrgStatus.DRAFT);
-      expect(EventPermission.canView(draft, actor)).toBe(true);
-    });
+  it('lets members of several organizations view drafts from any of them', () => {
+    const draft = eventWith(EventStatus.DRAFT, OrgStatus.DRAFT);
+
+    expect(EventPermission.canView(draft, { userId: 'user-1', orgIds: ['org-1', 'org-2'] })).toBe(
+      true
+    );
+    expect(EventPermission.canView(draft, { userId: 'user-1', orgIds: ['org-2', 'org-1'] })).toBe(
+      true
+    );
   });
 
   describe('viewing as someone outside the organization', () => {
-    const outsider = authOrgFactory({ orgId: 'org-2' });
+    const outsider = { userId: 'user-2', orgIds: ['org-2', 'org-3'] };
+    const noOrganizations = { userId: 'user-3', orgIds: [] };
 
     // Every combination, so a new status stays hidden until someone decides otherwise.
     const combinations = Object.values(EventStatus).flatMap((status) =>
@@ -46,6 +53,7 @@ describe('EventPermission', () => {
 
       expect(EventPermission.canView(event)).toBe(isPublic);
       expect(EventPermission.canView(event, outsider)).toBe(isPublic);
+      expect(EventPermission.canView(event, noOrganizations)).toBe(isPublic);
     });
   });
 });

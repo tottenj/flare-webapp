@@ -2,16 +2,14 @@
 import { EventCardViewModel } from '@/components/events/EventCard/presentational/EventCardPresentational';
 import type { EventDto } from '@/lib/schemas/event/eventDtoSchema';
 import ImageService from '@/lib/services/imageService/ImageService';
+import type { EventViewer } from '@/lib/types/EventViewer';
 import formatAgeRange from '@/lib/utils/ui/formatAgeRange/formatAgeRange';
 import { EventDateTimeLabels, formatDateTime } from '@/lib/utils/ui/formatDateTime/formatDateTime';
 import formatEventPrice from '@/lib/utils/ui/formatEventPrice/formatEventPrice';
 
 export default async function mapEventDtoToEventCardViewModel(
   event: EventDto,
-  viewer?: {
-    userId?: string;
-    orgId?: string;
-  }
+  viewer?: EventViewer
 ): Promise<EventCardViewModel> {
   let imgUrl: string | null = null;
   if (event.imagePath) {
@@ -53,7 +51,7 @@ export default async function mapEventDtoToEventCardViewModel(
     }),
     ageRestrictionLabel: formatAgeRange(event.ageRestriction),
     description: event.description,
-    canSave: Boolean(viewer?.userId) && viewer?.orgId !== event.organization.id,
+    canSave: viewer !== undefined && !viewer.orgIds.includes(event.organization.id),
     isSaved: event.viewer?.isSaved ?? false,
     ticketLink: event.ticketLink ?? undefined,
   };

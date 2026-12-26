@@ -3,7 +3,6 @@ import ImageService from '@/lib/services/imageService/ImageService';
 import { createEventIntegration } from '../../factories/integration/event.factory';
 import { createOrgIntegration } from '../../factories/integration/org.factory';
 import { expect } from '@jest/globals';
-import { authOrgFactory } from '../../factories/auth/authOrg.factory';
 import { createAuthOrgIntegration } from '../../factories/integration/helpers/createAuthOrgIntegration';
 import { EventStatus } from '#prisma/generated/enums';
 import { OrgEventFilter } from '@/lib/types/OrgEventFilter';
@@ -41,12 +40,8 @@ describe('EventService.getOrgUpcomingEvent (integration)', () => {
     const event = await createEventIntegration({
       organizationId: org.id,
     });
-    const actor = authOrgFactory({
-      orgId: org.id,
-      firebaseUid: user.firebaseUid,
-      userId: user.id,
-    });
-    const result = await EventService.getOrgUpcomingEvent(org.id, actor);
+    const viewer = { userId: user.id, orgIds: [org.id] };
+    const result = await EventService.getOrgUpcomingEvent(org.id, viewer);
     expect(result).not.toBeNull();
     expect(result?.id).toBe(event.id);
     expect(result?.organization.name).toBe(org.orgName);
@@ -148,7 +143,8 @@ describe('EventService.getEventById', () => {
     const event = await createEventIntegration({
       organizationId: org.authUser.orgId,
     });
-    const res = await EventService.getEventById(event.id, org.authUser);
+    const { userId, orgId } = org.authUser;
+    const res = await EventService.getEventById(event.id, { userId, orgIds: [orgId] });
     expect(res).not.toBeNull();
     expect(res?.id).toBe(event.id);
     expect(res?.organization.name).toBe(org.fakeOrg.org.orgName);
@@ -189,7 +185,8 @@ describe('EventService.getEventById', () => {
       },
     });
 
-    expect(await EventService.getEventById(event.id, org2.authUser)).toBeNull();
+    const { userId, orgId } = org2.authUser;
+    expect(await EventService.getEventById(event.id, { userId, orgIds: [orgId] })).toBeNull();
   });
 
   it('Returns null if event is published but org is not verified', async () => {

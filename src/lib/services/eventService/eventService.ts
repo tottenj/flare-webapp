@@ -26,6 +26,7 @@ import { EditEventInput } from '@/lib/schemas/event/editEventInputSchema';
 import { logger } from '@/lib/logger';
 import isOwnEventImagePath from '@/lib/storage/isOwnEventImagePath';
 import { AuthenticatedUser } from '@/lib/types/AuthenticatedUser';
+import { EventViewer } from '@/lib/types/EventViewer';
 import {
   EventFilterDataDto,
   mapEventFilterDataToDto,
@@ -96,35 +97,22 @@ export class EventService {
     return events.map((event) => mapEventRowToDto(event));
   }
 
-  static async getEventById(
-    eventId: string,
-    actor?: AuthenticatedOrganization,
-    viewerUserId?: string
-  ): Promise<EventDto | null> {
+  static async getEventById(eventId: string, viewer?: EventViewer): Promise<EventDto | null> {
     const event = await eventDal.getEvent(eventId);
     if (!event) return null;
-    if (!EventPermission.canView(event, actor)) return null;
-    const dto = mapEventRowToDto(event);
-    if (viewerUserId) {
-      await this.attatchSavedStatus(dto, viewerUserId);
-    }
-    return dto;
+    if (!EventPermission.canView(event, viewer)) return null;
+    return await this.attatchSavedStatus(mapEventRowToDto(event), viewer?.userId);
   }
 
   static async getOrgUpcomingEvent(
     orgId: string,
-    actor?: AuthenticatedOrganization,
-    viewerUserId?: string,
+    viewer?: EventViewer,
     startsAfter: Date = new Date()
   ): Promise<EventDto | null> {
     const event = await eventDal.getUpcomingOrgEvent(orgId, startsAfter);
     if (!event) return null;
-    if (!EventPermission.canView(event, actor)) return null;
-    const dto = mapEventRowToDto(event);
-    if (viewerUserId) {
-      await this.attatchSavedStatus(dto, viewerUserId);
-    }
-    return dto;
+    if (!EventPermission.canView(event, viewer)) return null;
+    return await this.attatchSavedStatus(mapEventRowToDto(event), viewer?.userId);
   }
 
   static async getEditData(eventId: string, actor: AuthenticatedOrganization) {

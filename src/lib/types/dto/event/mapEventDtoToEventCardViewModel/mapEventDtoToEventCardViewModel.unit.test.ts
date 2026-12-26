@@ -96,7 +96,7 @@ describe('mapEventDtoToEventCardViewModel', () => {
 
     const res = await mapEventDtoToEventCardViewModel(input, {
       userId: 'user-1',
-      orgId: 'different-org',
+      orgIds: ['different-org'],
     });
 
     expect(res.canSave).toBe(true);
@@ -113,7 +113,7 @@ describe('mapEventDtoToEventCardViewModel', () => {
 
     const res = await mapEventDtoToEventCardViewModel(input, {
       userId: 'user-1',
-      orgId: 'owner-org',
+      orgIds: ['different-org', 'owner-org'],
     });
 
     expect(res.canSave).toBe(false);
