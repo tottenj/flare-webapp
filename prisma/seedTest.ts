@@ -140,7 +140,7 @@ export async function seedTest(prisma: PrismaClient) {
     },
   });
 
-  const unverifiedOrg = await prisma.user.upsert({
+  const pendingOrgUser = await prisma.user.upsert({
     where: { email: SEEDED_TEST_USERS.pendingOrgUser.email },
     update: {},
     create: {
@@ -149,21 +149,10 @@ export async function seedTest(prisma: PrismaClient) {
       email: SEEDED_TEST_USERS.pendingOrgUser.email,
       status: SEEDED_TEST_USERS.pendingOrgUser.status,
       role: SEEDED_TEST_USERS.pendingOrgUser.role,
-
-      organizationProfile: {
-        create: {
-          id: SEEDED_TEST_ORGS.pendingOrg.id,
-          orgName: SEEDED_TEST_ORGS.pendingOrg.orgName,
-          status: SEEDED_TEST_ORGS.pendingOrg.status,
-          location: {
-            connect: { id: SEEDED_TEST_LOCATIONS.primary.id },
-          },
-        },
-      },
     },
   });
 
-  const verifiedOrg = await prisma.user.upsert({
+  const verifiedOrgUser = await prisma.user.upsert({
     where: { email: SEEDED_TEST_USERS.verifiedOrgUser.email },
     update: {},
     create: {
@@ -172,17 +161,6 @@ export async function seedTest(prisma: PrismaClient) {
       email: SEEDED_TEST_USERS.verifiedOrgUser.email,
       status: SEEDED_TEST_USERS.verifiedOrgUser.status,
       role: SEEDED_TEST_USERS.verifiedOrgUser.role,
-
-      organizationProfile: {
-        create: {
-          id: SEEDED_TEST_ORGS.verifiedOrg.id,
-          orgName: SEEDED_TEST_ORGS.verifiedOrg.orgName,
-          status: SEEDED_TEST_ORGS.verifiedOrg.status,
-          location: {
-            connect: { id: SEEDED_TEST_LOCATIONS.primary.id },
-          },
-        },
-      },
     },
   });
 
@@ -195,6 +173,27 @@ export async function seedTest(prisma: PrismaClient) {
       email: SEEDED_TEST_USERS.adminUser.email,
       status: SEEDED_TEST_USERS.adminUser.status,
       role: SEEDED_TEST_USERS.adminUser.role,
+    },
+  });
+
+  // --- Seed Organizations ---
+  await prisma.organizationProfile.upsert({
+    where: { id: SEEDED_TEST_ORGS.pendingOrg.id },
+    update: {},
+    create: {
+      ...SEEDED_TEST_ORGS.pendingOrg,
+      location: { connect: { id: SEEDED_TEST_LOCATIONS.primary.id } },
+      members: { create: { userId: pendingOrgUser.id, role: 'OWNER' } },
+    },
+  });
+
+  await prisma.organizationProfile.upsert({
+    where: { id: SEEDED_TEST_ORGS.verifiedOrg.id },
+    update: {},
+    create: {
+      ...SEEDED_TEST_ORGS.verifiedOrg,
+      location: { connect: { id: SEEDED_TEST_LOCATIONS.primary.id } },
+      members: { create: { userId: verifiedOrgUser.id, role: 'OWNER' } },
     },
   });
 

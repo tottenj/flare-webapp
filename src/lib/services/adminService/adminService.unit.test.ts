@@ -43,7 +43,7 @@ describe('AdminService.getUnverifiedOrgCards', () => {
     });
 
     it('throws unauthorized when actor is not an admin', async () => {
-        (userDal.findByFirebaseUid as jest.Mock).mockResolvedValueOnce({ role: 'ORG' });
+        (userDal.findByFirebaseUid as jest.Mock).mockResolvedValueOnce({ role: 'USER' });
 
         await expect(AdminService.getUnverifiedOrgCards(nonAdminActor)).rejects.toMatchObject({
             code: 'AUTH_UNAUTHORIZED',
@@ -121,7 +121,7 @@ describe('AdminService.verifyOrg', () => {
     });
 
     it('throws unauthorized when actor is not an admin', async () => {
-        (userDal.findByFirebaseUid as jest.Mock).mockResolvedValueOnce({ role: 'ORG' });
+        (userDal.findByFirebaseUid as jest.Mock).mockResolvedValueOnce({ role: 'USER' });
 
         await expect(AdminService.verifyOrg(nonAdminActor, 'org-1')).rejects.toMatchObject({
             code: 'AUTH_UNAUTHORIZED',

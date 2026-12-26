@@ -4,12 +4,15 @@ export interface SeededBasicUser {
   email: string;
   password: string;
   status: 'ACTIVE' | 'PENDING';
-  role: 'USER' | 'ORG' | 'ADMIN';
+  role: 'USER' | 'ADMIN';
 }
 
 export interface SeededOrganization {
   id: string;
   orgName: string;
+  description: string;
+  email: string;
+  phone: string;
   status: 'PENDING' | 'VERIFIED' | 'REJECTED';
 }
 
@@ -66,7 +69,7 @@ export const SEEDED_TEST_USERS = {
     email: 'unverifiedOrg@gmail.com',
     password: 'password123',
     status: 'ACTIVE',
-    role: 'ORG',
+    role: 'USER',
   },
   verifiedOrgUser: {
     id: '5',
@@ -74,7 +77,7 @@ export const SEEDED_TEST_USERS = {
     email: 'verifiedOrg@gmail.com',
     password: 'password123',
     status: 'ACTIVE',
-    role: 'ORG',
+    role: 'USER',
   },
   adminUser: {
     id: '4',
@@ -90,11 +93,17 @@ export const SEEDED_TEST_ORGS = {
   pendingOrg: {
     id: 'org1',
     orgName: 'unverifiedOrg',
+    description: 'A seeded organization waiting for review',
+    email: SEEDED_TEST_USERS.pendingOrgUser.email,
+    phone: '+14165550101',
     status: 'PENDING',
   },
   verifiedOrg: {
     id: 'org2',
     orgName: 'verifiedOrg',
+    description: 'A seeded organization that is already verified',
+    email: SEEDED_TEST_USERS.verifiedOrgUser.email,
+    phone: '+14165550102',
     status: 'VERIFIED',
   },
 } as const satisfies Record<string, SeededOrganization>;
