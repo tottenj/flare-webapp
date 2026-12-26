@@ -54,23 +54,17 @@ export class UserContextService {
       ({ organization }) => organization.id === organizationId
     );
     if (!membership) redirect('/dashboard');
-    return { ctx, membership, actor: this.getOrgActor(ctx, membership) };
+    const actor: AuthenticatedOrganization = {
+      ...ctx.actor,
+      orgId: membership.organization.id,
+      role: membership.role,
+    };
+    return { ctx, membership, actor };
   }
 
   static async requireAdmin(): Promise<GetUserContext> {
     const ctx = await this.requireUser();
     if (!ctx.flags.isAdmin) redirect('/');
     return ctx;
-  }
-
-  static getOrgActor(
-    ctx: GetUserContext,
-    membership: OrganizationMembership
-  ): AuthenticatedOrganization {
-    return {
-      ...ctx.actor,
-      orgId: membership.organization.id,
-      role: membership.role,
-    };
   }
 }

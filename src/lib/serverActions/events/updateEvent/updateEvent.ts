@@ -12,16 +12,16 @@ import cleanupUploadedImageOnFailure from '@/lib/storage/cleanupUploadedImageOnF
 import { updateTag } from 'next/cache';
 
 export default async function editEvent(
+  orgId: string,
   eventId: string,
   input: unknown
 ): Promise<ActionResult<void>> {
-  const ctx = await UserContextService.requireOrg();
-  const actor = UserContextService.getOrgActor(ctx);
+  const { actor } = await UserContextService.requireOrg(orgId);
   const sanitized = EditEventInputSchema.safeParse(input);
 
   if (!sanitized.success) {
     const fieldErrors = extractFieldErrors(z.treeifyError(sanitized.error));
-    await cleanupUploadedImageOnFailure(input, ctx.user.firebaseUid);
+    await cleanupUploadedImageOnFailure(input, actor.firebaseUid);
     return fail(GeneralErrors.InvalidFileInput(), fieldErrors);
   }
 
@@ -29,7 +29,7 @@ export default async function editEvent(
     await EventService.editEvent(eventId, actor, sanitized.data);
     updateTag('public-events');
   } catch (error) {
-    await cleanupUploadedImageOnFailure(input, ctx.user.firebaseUid);
+    await cleanupUploadedImageOnFailure(input, actor.firebaseUid);
     if (error instanceof AppError) {
       return fail(error);
     }

@@ -12,7 +12,6 @@ import { updateTag } from 'next/cache';
 jest.mock('@/lib/services/userContextService/userContextService', () => ({
   UserContextService: {
     requireOrg: jest.fn(),
-    getOrgActor: jest.fn(),
   },
 }));
 
@@ -32,25 +31,21 @@ jest.mock('next/cache', () => ({
 }));
 
 describe('update event', () => {
+  const orgId = 'org-1';
+  const actor = authOrgFactory({ orgId, role: 'EDITOR' });
+
   beforeEach(() => {
     jest.clearAllMocks();
+    (UserContextService.requireOrg as jest.Mock).mockResolvedValue({ actor });
   });
 
-  it('successfully updates an event', async () => {
-    const actor = authOrgFactory();
-    const ctx = {
-      user: { firebaseUid: actor.firebaseUid },
-    };
-
-    (UserContextService.requireOrg as jest.Mock).mockResolvedValue(ctx);
-    (UserContextService.getOrgActor as jest.Mock).mockReturnValue(actor);
+  it('updates the event as a member of the given organization', async () => {
     (EventService.editEvent as jest.Mock).mockResolvedValue(undefined);
 
     const event = editEventInputFactory();
 
-    await expect(editEvent('id', event)).resolves.toEqual({ ok: true, data: undefined });
-    expect(UserContextService.requireOrg).toHaveBeenCalled();
-    expect(UserContextService.getOrgActor).toHaveBeenCalled();
+    await expect(editEvent(orgId, 'id', event)).resolves.toEqual({ ok: true, data: undefined });
+    expect(UserContextService.requireOrg).toHaveBeenCalledWith(orgId);
     expect(EventService.editEvent).toHaveBeenCalledWith(
       'id',
       actor,
@@ -60,53 +55,49 @@ describe('update event', () => {
     expect(updateTag).toHaveBeenCalledWith('public-events');
   });
 
-  it('fails with invalid input and cleans up uploaded image', async () => {
-    const actor = authOrgFactory();
-    const ctx = {
-      user: { firebaseUid: actor.firebaseUid },
-    };
-    (UserContextService.requireOrg as jest.Mock).mockResolvedValue(ctx);
-    (UserContextService.getOrgActor as jest.Mock).mockReturnValue(actor);
+  it('does nothing when the user is not a member of the organization', async () => {
+    (UserContextService.requireOrg as jest.Mock).mockRejectedValueOnce(
+      new Error('redirect:/dashboard')
+    );
 
+    await expect(editEvent('org-2', 'id', editEventInputFactory())).rejects.toThrow(
+      'redirect:/dashboard'
+    );
+
+    expect(EventService.editEvent).not.toHaveBeenCalled();
+    expect(cleanupUploadedImageOnFailure).not.toHaveBeenCalled();
+    expect(updateTag).not.toHaveBeenCalled();
+  });
+
+  it('fails with invalid input and cleans up uploaded image', async () => {
     const invalidEvent = { ...editEventInputFactory(), eventName: '' };
 
-    const result = await editEvent('id', invalidEvent);
+    const result = await editEvent(orgId, 'id', invalidEvent);
     expect(result.ok).toBe(false);
+    expect(EventService.editEvent).not.toHaveBeenCalled();
     expect(cleanupUploadedImageOnFailure).toHaveBeenCalledWith(invalidEvent, actor.firebaseUid);
     expect(updateTag).not.toHaveBeenCalled();
   });
 
   it('fails with service error and cleans up uploaded image', async () => {
-    const actor = authOrgFactory();
-    const ctx = {
-      user: { firebaseUid: actor.firebaseUid },
-    };
-    (UserContextService.requireOrg as jest.Mock).mockResolvedValue(ctx);
-    (UserContextService.getOrgActor as jest.Mock).mockReturnValue(actor);
     (EventService.editEvent as jest.Mock).mockRejectedValue(new Error('Service error'));
 
     const event = editEventInputFactory();
 
-    const result = await editEvent('id', event);
+    const result = await editEvent(orgId, 'id', event);
     expect(result.ok).toBe(false);
     expect(cleanupUploadedImageOnFailure).toHaveBeenCalledWith(event, actor.firebaseUid);
     expect(updateTag).not.toHaveBeenCalled();
   });
 
   it('fails with AppError and cleans up uploaded image', async () => {
-    const actor = authOrgFactory();
-    const ctx = {
-      user: { firebaseUid: actor.firebaseUid },
-    };
-    (UserContextService.requireOrg as jest.Mock).mockResolvedValue(ctx);
-    (UserContextService.getOrgActor as jest.Mock).mockReturnValue(actor);
     (EventService.editEvent as jest.Mock).mockRejectedValue(
       new AppError({ code: 'APP_ERROR', clientMessage: 'App error' })
     );
 
     const event = editEventInputFactory();
 
-    const result = await editEvent('id', event);
+    const result = await editEvent(orgId, 'id', event);
     expect(result.ok).toBe(false);
     const error = expectFail(result);
     expect(error.code).toBe('APP_ERROR');
