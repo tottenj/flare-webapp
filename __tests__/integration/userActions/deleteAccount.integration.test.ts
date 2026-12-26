@@ -139,6 +139,58 @@ describe('deleteAccount (integration)', () => {
     expect(imageAssets).toHaveLength(0);
   });
 
+  it('Deletes an org with no other owner, but not its other members', async () => {
+    const { org, user: owner } = await createOrgIntegration();
+    const admin = await createUserIntegration();
+    const editor = await createUserIntegration();
+    await prisma.organizationMember.createMany({
+      data: [
+        { organizationId: org.id, userId: admin.id, role: 'ADMIN' },
+        { organizationId: org.id, userId: editor.id, role: 'EDITOR' },
+      ],
+    });
+
+    await deleteUserUseCase({
+      authenticatedUser: { userId: owner.id, firebaseUid: owner.firebaseUid },
+      firebaseUid: owner.firebaseUid,
+    });
+
+    expect(await prisma.organizationProfile.findUnique({ where: { id: org.id } })).toBeNull();
+    const users = await prisma.user.findMany({ select: { id: true } });
+    expect(users.map((user) => user.id).sort()).toEqual([admin.id, editor.id].sort());
+  });
+
+  it.each(['OWNER', 'ADMIN', 'EDITOR'] as const)(
+    'Keeps an org with another owner when a member with role %s deletes their account',
+    async (role) => {
+      const { org, user: otherOwner } = await createOrgIntegration();
+      const event = await createEventIntegration({
+        organizationId: org.id,
+        overrides: { image: { create: { storagePath: `events/${org.id}/eventPic.jpg` } } },
+      });
+      const member = await createUserIntegration();
+      await prisma.organizationMember.create({
+        data: { organizationId: org.id, userId: member.id, role },
+      });
+
+      await deleteUserUseCase({
+        authenticatedUser: { userId: member.id, firebaseUid: member.firebaseUid },
+        firebaseUid: member.firebaseUid,
+      });
+
+      expect(await prisma.user.findUnique({ where: { id: member.id } })).toBeNull();
+      const keptOrg = await prisma.organizationProfile.findUnique({
+        where: { id: org.id },
+        include: { members: true, events: { include: { image: true } } },
+      });
+      expect(keptOrg?.members.map((m) => m.userId)).toEqual([otherOwner.id]);
+      expect(keptOrg?.events).toMatchObject([
+        { id: event.id, image: { storagePath: `events/${org.id}/eventPic.jpg` } },
+      ]);
+      expect(mockedDeleteManyByStoragePaths).not.toHaveBeenCalled();
+    }
+  );
+
   it('Throws if UID does not match', async () => {
     const fakeUser = await createUserIntegration();
 
