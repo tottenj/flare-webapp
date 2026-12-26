@@ -48,7 +48,7 @@ test('the theme selector changes and persists light, dark, and system preference
     removeListener: jest.fn(),
   });
 
-  const layout = await RootLayout({ children: <ThemeToggle />, modal: null });
+  const layout = await RootLayout({ children: <ThemeToggle /> });
   render(layout.props.children.props.children);
 
   const select = await screen.findByRole('combobox', { name: 'Theme' });

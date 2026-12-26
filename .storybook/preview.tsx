@@ -6,8 +6,6 @@ import './fonts.css';
 // Each of these uses the file of the same name in the __mocks__ folder beside it.
 sb.mock(import('../src/lib/firebase/auth/configs/clientApp.ts'));
 sb.mock(import('../src/components/profiles/profilePicture/ProfilePictureContainer.tsx'));
-sb.mock(import('../src/components/buttons/verifyOrgButton/VerifyOrgButton.tsx'));
-sb.mock(import('../src/components/buttons/saveEventButton/SaveEventButtonContainer.tsx'));
 
 type Theme = 'light' | 'dark';
 

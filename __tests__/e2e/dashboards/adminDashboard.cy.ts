@@ -24,23 +24,6 @@ describe('Admin Dashboard', () => {
       });
   });
 
-  it('opens org modal from card click and shows the correct pending org details', () => {
-    cy.get(`[data-cy="admin-org-card-${pendingOrgId}"]`).click();
-
-    cy.url().should('include', `/admin/org/${pendingOrgId}`);
-    cy.get('[data-cy="main-modal"]').should('be.visible');
-
-    cy.get('[data-cy="admin-org-details"]').within(() => {
-      cy.contains(pendingOrg.orgName).should('be.visible');
-      cy.contains(SEEDED_TEST_LOCATIONS.primary.address).should('be.visible');
-      cy.get('[data-cy="admin-org-contact-email"]').should('contain.text', pendingOrg.email);
-      cy.get('[data-cy="admin-org-no-socials"]').should('be.visible');
-      cy.get('[data-cy="admin-org-no-proofs"]').should('be.visible');
-    });
-
-    cy.get('[data-cy="verify-org-button"]').should('be.visible');
-  });
-
   after(() => {
     cy.clearAllEmulators();
     cy.resetAndSeed();

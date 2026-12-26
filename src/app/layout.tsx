@@ -24,19 +24,15 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 
 type RootLayoutProps = Readonly<{
   children: React.ReactNode;
-  modal: React.ReactNode;
 }>;
 
-export default function RootLayout({ children, modal }: RootLayoutProps) {
+export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body
         className={`${geist.variable} ${plusJakartaSans.variable} flex min-h-dvh flex-col antialiased`}
       >
-        <Providers>
-          {children}
-          {modal}
-        </Providers>
+        <Providers>{children}</Providers>
         <Analytics />
         <SpeedInsights />
       </body>

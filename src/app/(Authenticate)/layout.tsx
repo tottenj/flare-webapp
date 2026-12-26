@@ -7,7 +7,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <div className="relative flex w-full justify-center p-4">
-        <Link href="/events">
+        <Link href="/">
           <FlareLogo size={60} showTagline />
         </Link>
         <div className="absolute top-4 right-4">

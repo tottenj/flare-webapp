@@ -34,8 +34,9 @@ export async function proxy(request: NextRequest) {
   const isProtectedRoute = request.nextUrl.pathname.startsWith('/dashboard');
   const isAuthRoute = ['/signin', '/signup', '/confirmation'].includes(request.nextUrl.pathname);
 
+  // There's no public home page yet. Signed-out visitors go on to /signin from here.
   if (pathname === '/') {
-    return NextResponse.redirect(new URL('/events', request.url));
+    return NextResponse.redirect(new URL('/dashboard', request.url));
   }
 
   // 3. Redirect unauthenticated users from protected routes

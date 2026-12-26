@@ -16,7 +16,7 @@ export default function NavBar() {
       aria-label="Main navigation"
       className="relative mb-8 flex h-20 items-center justify-center border-b-2"
     >
-      <Link href="/events" className="absolute left-4">
+      <Link href="/" className="absolute left-4">
         <FlareLogo />
       </Link>
       <div className="font-heading flex gap-8 font-bold">

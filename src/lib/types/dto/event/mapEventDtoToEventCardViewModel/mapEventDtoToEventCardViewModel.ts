@@ -1,5 +1,5 @@
 'use server';
-import { EventCardViewModel } from '@/components/events/EventCard/presentational/EventCardPresentational';
+import type { EventCardViewModel } from '@/lib/types/dto/event/mapEventDtoToEventCardViewModel/EventCardViewModel';
 import type { EventDto } from '@/lib/schemas/event/eventDtoSchema';
 import ImageService from '@/lib/services/imageService/ImageService';
 import type { EventViewer } from '@/lib/types/EventViewer';
