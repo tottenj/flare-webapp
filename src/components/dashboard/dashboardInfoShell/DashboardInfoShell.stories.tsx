@@ -2,8 +2,6 @@ import type { StoryObj, Meta } from '@storybook/react';
 
 import DashboardInfoShell from './DashboardInfoShell';
 import ProfilePicture from '@/components/profiles/profilePicture/presentational/ProfilePicture';
-import IconButton from '@/components/buttons/iconButton/IconButton';
-import { faGear } from '@fortawesome/free-solid-svg-icons';
 import EditProfilePictureButtonPresentational from '@/components/buttons/editProfilePictureButton/EditProfilePictureButtonPresentational';
 import ProfilePictureSkeleton from '@/components/profiles/profilePicture/presentational/ProfilePictureSkeleton';
 
@@ -30,7 +28,6 @@ export const Default: Story = {
         <p className="text-xs">Verified</p>
       </div>
     ),
-    settingsTrigger: <IconButton icon={faGear} />,
     editProfilePictureTrigger: (
       <EditProfilePictureButtonPresentational onChange={() => {}} isDisabled={false} />
     ),
@@ -48,7 +45,6 @@ export const LoadingProfilePicture: Story = {
         <p className="text-xs">Verified</p>
       </div>
     ),
-    settingsTrigger: <IconButton icon={faGear} />,
     editProfilePictureTrigger: (
       <EditProfilePictureButtonPresentational onChange={() => {}} isDisabled={true} />
     ),
