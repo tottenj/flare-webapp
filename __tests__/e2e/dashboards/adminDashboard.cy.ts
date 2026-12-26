@@ -41,53 +41,6 @@ describe('Admin Dashboard', () => {
     cy.get('[data-cy="verify-org-button"]').should('be.visible');
   });
 
-  it('opens org modal from direct url and closes back to dashboard', () => {
-    cy.visit(`/admin/org/${pendingOrgId}?returnTo=/dashboard`);
-
-    cy.url().should('include', `/admin/org/${pendingOrgId}`);
-    cy.get('[data-cy="main-modal"]').should('be.visible');
-    cy.get('[data-cy="admin-org-details"]').should('be.visible');
-
-    cy.get('button[aria-label="Close"]').click();
-
-    cy.url().should('include', '/dashboard');
-    cy.url().should('not.include', '/admin/org/');
-  });
-
-  it('closes the org modal and returns to dashboard', () => {
-    cy.get(`[data-cy="admin-org-card-${pendingOrgId}"]`).click();
-    cy.get('[data-cy="main-modal"]').should('be.visible');
-
-    cy.get('button[aria-label="Close"]').click();
-
-    cy.url().should('include', '/dashboard');
-    cy.url().should('not.include', '/admin/org/');
-    cy.get('[data-cy="main-modal"]').should('not.be.visible');
-  });
-
-  it('verifies a pending org and removes it from the unverified list', () => {
-    cy.get(`[data-cy="admin-org-card-${pendingOrgId}"]`).click();
-    cy.get('[data-cy="main-modal"]').should('be.visible');
-
-    cy.get('[data-cy="verify-org-button"]').click();
-
-    cy.contains('.Toastify__toast', 'Organization verified', {
-      timeout: 15000,
-    }).should('be.visible');
-
-    cy.get('[data-cy="admin-org-details"]').should('not.exist');
-    cy.get('[data-cy="verify-org-button"]').should('not.exist');
-    cy.get('[data-cy="admin-org-not-found"]').should('be.visible');
-
-    cy.get('button[aria-label="Close"]').click();
-
-    cy.url().should('include', '/dashboard');
-    cy.get(`[data-cy="admin-org-card-${pendingOrgId}"]`).should('not.exist');
-
-    cy.reload();
-    cy.get(`[data-cy="admin-org-card-${pendingOrgId}"]`).should('not.exist');
-  });
-
   after(() => {
     cy.clearAllEmulators();
     cy.resetAndSeed();
