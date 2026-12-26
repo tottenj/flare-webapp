@@ -1,6 +1,5 @@
 import axios from 'axios';
 
-
 // Check if emulator hub is ready (most reliable method)
 const checkEmulatorHub = async () => {
   try {

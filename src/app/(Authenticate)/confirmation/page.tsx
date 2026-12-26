@@ -4,7 +4,7 @@ import HeroCard from '@/components/ui/HeroCard/HeroCard';
 
 export default function Confirmation() {
   return (
-    <HeroCard className="mt-8 mx-auto w-full max-w-lg text-center">
+    <HeroCard className="mx-auto mt-8 w-full max-w-lg text-center">
       <HeroCard.Content className="flex flex-col items-center gap-8 p-8 sm:p-12">
         <FlareLogo size={150} showWordmark={false} />
 

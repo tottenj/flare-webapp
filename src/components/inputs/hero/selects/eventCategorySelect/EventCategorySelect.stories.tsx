@@ -4,7 +4,7 @@ import EventCategorySelect from './EventCategorySelect';
 
 export default {
   component: EventCategorySelect,
-  title: "Inputs/Selects/Event Category Select"
+  title: 'Inputs/Selects/Event Category Select',
 } satisfies Meta<typeof EventCategorySelect>;
 
 type Story = StoryObj<typeof EventCategorySelect>;

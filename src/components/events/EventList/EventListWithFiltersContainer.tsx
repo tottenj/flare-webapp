@@ -12,11 +12,9 @@ export default async function EventListWithFiltersContainer({
 }: {
   filters: UserEventFilter;
 }) {
-
-  "use cache"
+  'use cache';
   cacheLife('minutes');
   cacheTag('public-events');
-
 
   let events: EventDto[] = [];
   let filterData: EventFilterDataDto = {};

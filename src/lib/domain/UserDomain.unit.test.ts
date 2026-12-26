@@ -1,5 +1,4 @@
-import { UserDomain } from "./UserDomain";
-
+import { UserDomain } from './UserDomain';
 
 describe('UserDomain.onSignUp', () => {
   it('creates a pending user with correct defaults', () => {

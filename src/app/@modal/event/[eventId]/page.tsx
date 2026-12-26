@@ -26,9 +26,7 @@ export default async function Page({
   return (
     <>
       <ModalRouter returnTo={returnTo} returnToFallback="/events" modalProps={{ size: '5xl' }}>
-        <Suspense
-          fallback={<EventCardSkeleton/>}
-        >
+        <Suspense fallback={<EventCardSkeleton />}>
           <EventCardContainer eventId={eventId} viewer={viewer} />
         </Suspense>
       </ModalRouter>

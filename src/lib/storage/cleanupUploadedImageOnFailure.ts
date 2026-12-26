@@ -1,6 +1,6 @@
-import { logger } from "@/lib/logger";
-import ImageService from "@/lib/services/imageService/ImageService";
-import isOwnEventImagePath from "@/lib/storage/isOwnEventImagePath";
+import { logger } from '@/lib/logger';
+import ImageService from '@/lib/services/imageService/ImageService';
+import isOwnEventImagePath from '@/lib/storage/isOwnEventImagePath';
 
 export default async function cleanupUploadedImageOnFailure(input: unknown, firebaseUid: string) {
   const maybeImage = (input as any)?.image;

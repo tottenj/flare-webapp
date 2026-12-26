@@ -61,7 +61,6 @@ export default class ImageService {
     }
   };
 
-
   // Metadata as recorded by Cloud Storage (not the client). Never cached: it is
   // used to verify a fresh upload before persisting it.
   static async getMetadataByStoragePath(storagePath: string): Promise<ImageMetadata> {
@@ -183,11 +182,11 @@ export default class ImageService {
 
   static async deleteOrphanedImages() {
     const images = await imageAssetDal.findOrphans();
-    for(const image of images){
-      try{
+    for (const image of images) {
+      try {
         await this.deleteByStoragePath(image.storagePath);
         await imageAssetDal.delete(image.id);
-      }catch(err){
+      } catch (err) {
         logger.error('Failed to delete orphaned image', { image, err });
       }
     }

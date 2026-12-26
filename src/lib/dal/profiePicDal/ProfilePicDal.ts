@@ -3,7 +3,7 @@ import { prisma } from '../../../../prisma/prismaClient';
 
 export default class ProfilePicDal {
   async upsertForUser(userId: string, imageAssetId: string, tx?: Prisma.TransactionClient) {
-    const client = tx ?? prisma
+    const client = tx ?? prisma;
 
     await client.profilePic.upsert({
       where: { userId: userId },
@@ -15,14 +15,14 @@ export default class ProfilePicDal {
     });
   }
 
-  async getByUserId(userId:string, tx?:Prisma.TransactionClient){
-    const client = tx ?? prisma
+  async getByUserId(userId: string, tx?: Prisma.TransactionClient) {
+    const client = tx ?? prisma;
     return await client.profilePic.findUnique({
-      where:{userId: userId},
-      include:{
-        imageAsset: true
-      }
-    })
+      where: { userId: userId },
+      include: {
+        imageAsset: true,
+      },
+    });
   }
 }
 

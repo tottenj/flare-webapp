@@ -45,8 +45,6 @@ describe('cleanupUploadedImageOnFailure', () => {
       },
     };
 
-
-
     await expect(cleanupUploadedImageOnFailure(input, firebaseUid)).resolves.toBeUndefined();
     expect(ImageService.deleteByStoragePath).not.toHaveBeenCalled();
     expect(logger.error).not.toHaveBeenCalled();

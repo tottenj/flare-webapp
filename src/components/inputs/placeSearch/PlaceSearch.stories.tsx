@@ -1,10 +1,10 @@
 import type { StoryObj, Meta } from '@storybook/react';
 
-import  PlaceSearch  from './PlaceSearch';
+import PlaceSearch from './PlaceSearch';
 
 export default {
   component: PlaceSearch,
-  title: "Inputs/Place Search"
+  title: 'Inputs/Place Search',
 } satisfies Meta<typeof PlaceSearch>;
 
 type Story = StoryObj<typeof PlaceSearch>;

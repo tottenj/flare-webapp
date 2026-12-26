@@ -1,5 +1,5 @@
-export interface UserFixture{
-    email:string
-    password:string
-    name:string
+export interface UserFixture {
+  email: string;
+  password: string;
+  name: string;
 }

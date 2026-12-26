@@ -4,7 +4,7 @@ import EditProfilePictureButtonPresentational from './EditProfilePictureButtonPr
 
 export default {
   component: EditProfilePictureButtonPresentational,
-  title: "Buttons/Edit Profile Picture Button"
+  title: 'Buttons/Edit Profile Picture Button',
 } satisfies Meta<typeof EditProfilePictureButtonPresentational>;
 
 type Story = StoryObj<typeof EditProfilePictureButtonPresentational>;

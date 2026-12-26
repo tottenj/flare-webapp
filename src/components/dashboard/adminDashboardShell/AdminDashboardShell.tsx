@@ -6,7 +6,7 @@ export default async function AdminDashboardShell() {
   const { actor, user } = await UserContextService.requireAdmin();
 
   return (
-    <div className="grid h-full w-full grid-cols-1  gap-4 md:grid-cols-2">
+    <div className="grid h-full w-full grid-cols-1 gap-4 md:grid-cols-2">
       <DashboardInfoShellContainer
         profilePicPath={user.profilePic}
         profileInfo={

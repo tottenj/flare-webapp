@@ -17,11 +17,13 @@ describe('AdminService.verifyOrg (integration)', () => {
     expect(orgNow?.status).toBe('VERIFIED');
   });
 
-
-  it("throws if user is not an admin", async () => {
+  it('throws if user is not an admin', async () => {
     const { org } = await createOrgIntegration({ org: { status: 'PENDING' } });
     const nonAdmin = await createOrgIntegration();
-    const nonAdminActor: AuthenticatedUser = { firebaseUid: nonAdmin.user.firebaseUid, userId: nonAdmin.user.id };
+    const nonAdminActor: AuthenticatedUser = {
+      firebaseUid: nonAdmin.user.firebaseUid,
+      userId: nonAdmin.user.id,
+    };
     await expect(AdminService.verifyOrg(nonAdminActor, org.id)).rejects.toMatchObject({
       code: 'AUTH_UNAUTHORIZED',
     });
@@ -36,5 +38,4 @@ describe('AdminService.verifyOrg (integration)', () => {
       code: 'ORG_NOT_PENDING_OR_NOT_FOUND',
     });
   });
-
 });

@@ -1,22 +1,20 @@
-import FlareLogo from "@/components/flare/configurableLogo/ConfigurableLogo";
-import PageContainer from "@/components/layout/PageContainer";
-import { ThemeToggle } from "@/components/ui/ThemeToggle/ThemeToggle";
-import Link from "next/link";
+import FlareLogo from '@/components/flare/configurableLogo/ConfigurableLogo';
+import PageContainer from '@/components/layout/PageContainer';
+import { ThemeToggle } from '@/components/ui/ThemeToggle/ThemeToggle';
+import Link from 'next/link';
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <div className="w-full flex p-4 justify-center relative">
+      <div className="relative flex w-full justify-center p-4">
         <Link href="/events">
-          <FlareLogo size={60} showTagline/>
+          <FlareLogo size={60} showTagline />
         </Link>
-        <div className="absolute right-4 top-4">
-          <ThemeToggle/>
+        <div className="absolute top-4 right-4">
+          <ThemeToggle />
         </div>
       </div>
-      <PageContainer>
-        {children}
-      </PageContainer>
+      <PageContainer>{children}</PageContainer>
     </>
   );
 }

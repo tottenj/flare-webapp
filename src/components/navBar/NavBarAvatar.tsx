@@ -11,7 +11,7 @@ export default async function NavBarAvatar() {
   const context = await UserContextService.getContext();
   if (!context) {
     return (
-      <Link href={"/signin"}>
+      <Link href={'/signin'}>
         <HeroAvatar color="accent" variant="soft">
           <HeroAvatar.Fallback>
             <FontAwesomeIcon aria-hidden="true" icon={faUser} />

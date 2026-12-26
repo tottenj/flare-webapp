@@ -6,7 +6,6 @@ import ImageService from '@/lib/services/imageService/ImageService';
 import { imageAssetDal } from '@/lib/dal/imageAssetDal/ImageAssetDal';
 import { createUserIntegration } from '../../factories/integration/user.factory';
 
-
 jest.mock('@/lib/services/imageService/ImageService', () => ({
   __esModule: true,
   default: {

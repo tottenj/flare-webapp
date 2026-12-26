@@ -48,8 +48,6 @@ describe('uploadProfilePicture', () => {
     });
   });
 
- 
-
   it('throws on incorrect input', async () => {
     (UserContextService.requireUser as jest.Mock).mockResolvedValueOnce({
       user: {

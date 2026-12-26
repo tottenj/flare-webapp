@@ -1,11 +1,11 @@
 import type { StoryObj, Meta } from '@storybook/react';
 
-import  IconText  from './IconText';
+import IconText from './IconText';
 import { faIcons } from '@fortawesome/free-solid-svg-icons';
 
 export default {
   component: IconText,
-  title: "UI/Icon Text"
+  title: 'UI/Icon Text',
 } satisfies Meta<typeof IconText>;
 
 type Story = StoryObj<typeof IconText>;
@@ -16,4 +16,3 @@ export const Default: Story = {
     icon: faIcons,
   },
 };
-

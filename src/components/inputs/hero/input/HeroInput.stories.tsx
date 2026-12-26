@@ -4,7 +4,7 @@ import HeroInput from './HeroInput';
 
 export default {
   component: HeroInput,
-  title: "Inputs/ Text Input"
+  title: 'Inputs/ Text Input',
 } satisfies Meta<typeof HeroInput>;
 
 type Story = StoryObj<typeof HeroInput>;
@@ -21,6 +21,6 @@ export const Password: Story = {
   args: {
     label: 'Label',
     type: 'password',
-    value: "lskdjflkj",
+    value: 'lskdjflkj',
   },
 };

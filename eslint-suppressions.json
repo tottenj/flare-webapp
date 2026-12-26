@@ -14,44 +14,14 @@
       "count": 1
     }
   },
-  "__tests__/factories/integration/helpers/createAuthOrgIntegration.ts": {
-    "prettier/prettier": {
-      "count": 1
-    }
-  },
   "__tests__/factories/integration/image.factory.ts": {
     "prefer-const": {
       "count": 1
     }
   },
-  "__tests__/factories/integration/user.factory.ts": {
-    "prettier/prettier": {
-      "count": 2
-    }
-  },
   "__tests__/factories/utils/deepMerge.ts": {
     "@typescript-eslint/no-explicit-any": {
       "count": 2
-    }
-  },
-  "__tests__/integration/admin/adminReadOperations.integration.test.ts": {
-    "prettier/prettier": {
-      "count": 2
-    }
-  },
-  "__tests__/integration/admin/verifyOrg.integration.test.ts": {
-    "prettier/prettier": {
-      "count": 3
-    }
-  },
-  "__tests__/integration/auth/SignUpUser.integration.test.ts": {
-    "prettier/prettier": {
-      "count": 2
-    }
-  },
-  "__tests__/integration/userActions/uploadProfilePicture.integration.test.ts": {
-    "prettier/prettier": {
-      "count": 1
     }
   },
   "cypress/support/commands/auth.commands.ts": {
@@ -64,29 +34,9 @@
       "count": 1
     }
   },
-  "cypress/support/commands/convinience.commands.ts": {
-    "prettier/prettier": {
-      "count": 3
-    }
-  },
-  "cypress/support/commands/env.ts": {
-    "prettier/prettier": {
-      "count": 1
-    }
-  },
-  "cypress/support/commands/index.ts": {
-    "prettier/prettier": {
-      "count": 4
-    }
-  },
   "cypress/support/commands/seed.commands.ts": {
     "@typescript-eslint/no-explicit-any": {
       "count": 3
-    }
-  },
-  "cypress/support/e2e.ts": {
-    "prettier/prettier": {
-      "count": 1
     }
   },
   "cypress/support/type.d.ts": {
@@ -94,64 +44,18 @@
       "count": 10
     }
   },
-  "cypress/types/UserFixture.ts": {
-    "prettier/prettier": {
-      "count": 5
-    }
-  },
   "jest.setup.api.ts": {
     "@typescript-eslint/no-explicit-any": {
       "count": 12
     }
   },
-  "jest.setup.integration.ts": {
-    "prettier/prettier": {
-      "count": 4
-    }
-  },
   "jest.setup.ts": {
     "@typescript-eslint/no-explicit-any": {
       "count": 5
-    },
-    "prettier/prettier": {
-      "count": 3
-    }
-  },
-  "next.config.ts": {
-    "prettier/prettier": {
-      "count": 1
-    }
-  },
-  "prisma.config.ts": {
-    "prettier/prettier": {
-      "count": 1
-    }
-  },
-  "scripts/wait-for-emulators.js": {
-    "prettier/prettier": {
-      "count": 1
     }
   },
   "src/app/(Authenticate)/confirmation/page.tsx": {
-    "prettier/prettier": {
-      "count": 1
-    },
     "react/no-unescaped-entities": {
-      "count": 1
-    }
-  },
-  "src/app/(Authenticate)/forgot-password/page.tsx": {
-    "prettier/prettier": {
-      "count": 5
-    }
-  },
-  "src/app/(Authenticate)/layout.tsx": {
-    "prettier/prettier": {
-      "count": 9
-    }
-  },
-  "src/app/@modal/event/[eventId]/page.tsx": {
-    "prettier/prettier": {
       "count": 1
     }
   },
@@ -160,29 +64,9 @@
       "count": 3
     }
   },
-  "src/app/api/test/testLogin/route.ts": {
-    "prettier/prettier": {
-      "count": 3
-    }
-  },
-  "src/app/events/layout.tsx": {
-    "prettier/prettier": {
-      "count": 1
-    }
-  },
   "src/app/layout.unit.test.tsx": {
     "testing-library/no-node-access": {
       "count": 2
-    }
-  },
-  "src/app/loading.tsx": {
-    "prettier/prettier": {
-      "count": 4
-    }
-  },
-  "src/app/page.tsx": {
-    "prettier/prettier": {
-      "count": 3
     }
   },
   "src/components/admin/adminOrgContainer/AdminOrgPresentational.stories.tsx": {
@@ -191,20 +75,7 @@
     }
   },
   "src/components/buttons/editProfilePictureButton/EditProfilePictureButtonPresentational.stories.tsx": {
-    "prettier/prettier": {
-      "count": 1
-    },
     "storybook/no-renderer-packages": {
-      "count": 1
-    }
-  },
-  "src/components/buttons/editProfilePictureButton/EditProfilePictureButtonPresentational.tsx": {
-    "prettier/prettier": {
-      "count": 1
-    }
-  },
-  "src/components/buttons/googleButton/SignInWithGoogleButton.tsx": {
-    "prettier/prettier": {
       "count": 1
     }
   },
@@ -221,9 +92,6 @@
   "src/components/buttons/primaryButton/PrimaryButton.tsx": {
     "@typescript-eslint/no-explicit-any": {
       "count": 1
-    },
-    "prettier/prettier": {
-      "count": 6
     }
   },
   "src/components/buttons/saveEventButton/SaveEventButtonContainer.tsx": {
@@ -233,16 +101,6 @@
   },
   "src/components/buttons/saveEventButton/SaveEventButtonPresentational.stories.tsx": {
     "storybook/no-renderer-packages": {
-      "count": 1
-    }
-  },
-  "src/components/buttons/saveEventButton/__mocks__/SaveEventButtonContainer.tsx": {
-    "prettier/prettier": {
-      "count": 2
-    }
-  },
-  "src/components/dashboard/adminDashboardShell/AdminDashboardShell.tsx": {
-    "prettier/prettier": {
       "count": 1
     }
   },
@@ -259,16 +117,6 @@
       "count": 1
     }
   },
-  "src/components/dashboard/dashboardInfoShell/DashboardInfoShell.tsx": {
-    "prettier/prettier": {
-      "count": 1
-    }
-  },
-  "src/components/errors/ErrorToast.tsx": {
-    "prettier/prettier": {
-      "count": 1
-    }
-  },
   "src/components/events/EventCard/presentational/EventCard.stories.tsx": {
     "@typescript-eslint/no-explicit-any": {
       "count": 1
@@ -277,31 +125,11 @@
       "count": 1
     }
   },
-  "src/components/events/EventCard/presentational/EventCardPresentational.tsx": {
-    "prettier/prettier": {
-      "count": 2
-    }
-  },
-  "src/components/events/EventCard/presentational/EventCardSkeleton.tsx": {
-    "prettier/prettier": {
-      "count": 1
-    }
-  },
-  "src/components/events/EventList/EventListWithFiltersContainer.tsx": {
-    "prettier/prettier": {
-      "count": 2
-    }
-  },
   "src/components/events/EventList/presentational/EventList.stories.tsx": {
     "@typescript-eslint/no-explicit-any": {
       "count": 1
     },
     "storybook/no-renderer-packages": {
-      "count": 1
-    }
-  },
-  "src/components/events/EventList/presentational/EventListSkeleton.tsx": {
-    "prettier/prettier": {
       "count": 1
     }
   },
@@ -317,9 +145,6 @@
     }
   },
   "src/components/events/filters/FilterModalPresentational.stories.tsx": {
-    "prettier/prettier": {
-      "count": 2
-    },
     "storybook/no-renderer-packages": {
       "count": 1
     }
@@ -329,49 +154,13 @@
       "count": 1
     }
   },
-  "src/components/flare/logo/Logo.tsx": {
-    "prettier/prettier": {
-      "count": 7
-    }
-  },
   "src/components/flare/logoWithText/LogoWithText.stories.tsx": {
-    "prettier/prettier": {
-      "count": 3
-    },
     "storybook/no-renderer-packages": {
       "count": 1
-    }
-  },
-  "src/components/flare/logoWithText/LogoWithText.tsx": {
-    "prettier/prettier": {
-      "count": 6
-    }
-  },
-  "src/components/flare/svglogo/SVGLogo.tsx": {
-    "prettier/prettier": {
-      "count": 2
-    }
-  },
-  "src/components/forms/deleteAccountForm/DeleteAccountFormContainer.tsx": {
-    "prettier/prettier": {
-      "count": 1
-    }
-  },
-  "src/components/forms/forgotPasswordForm/ForgotPasswordFormContainer.tsx": {
-    "prettier/prettier": {
-      "count": 3
     }
   },
   "src/components/inputs/hero/input/HeroInput.stories.tsx": {
-    "prettier/prettier": {
-      "count": 3
-    },
     "storybook/no-renderer-packages": {
-      "count": 1
-    }
-  },
-  "src/components/inputs/hero/input/HeroInput.tsx": {
-    "prettier/prettier": {
       "count": 1
     }
   },
@@ -386,9 +175,6 @@
     }
   },
   "src/components/inputs/hero/selects/eventCategorySelect/EventCategorySelect.stories.tsx": {
-    "prettier/prettier": {
-      "count": 1
-    },
     "storybook/no-renderer-packages": {
       "count": 1
     }
@@ -399,9 +185,6 @@
     }
   },
   "src/components/inputs/placeSearch/PlaceSearch.stories.tsx": {
-    "prettier/prettier": {
-      "count": 2
-    },
     "storybook/no-renderer-packages": {
       "count": 1
     }
@@ -411,36 +194,17 @@
       "count": 1
     }
   },
-  "src/components/loading/GeneralLoader.tsx": {
-    "prettier/prettier": {
-      "count": 5
-    }
-  },
   "src/components/misc/iconText/IconText.stories.tsx": {
-    "prettier/prettier": {
-      "count": 3
-    },
     "storybook/no-renderer-packages": {
       "count": 1
     }
   },
-  "src/components/misc/iconText/IconText.tsx": {
-    "prettier/prettier": {
-      "count": 6
-    }
-  },
   "src/components/modals/MainModal/MainModal.stories.tsx": {
-    "prettier/prettier": {
-      "count": 2
-    },
     "storybook/no-renderer-packages": {
       "count": 1
     }
   },
   "src/components/modals/MainModal/MainModal.tsx": {
-    "prettier/prettier": {
-      "count": 1
-    },
     "react/display-name": {
       "count": 1
     }
@@ -455,11 +219,6 @@
       "count": 1
     }
   },
-  "src/components/navBar/NavBarAvatar.tsx": {
-    "prettier/prettier": {
-      "count": 1
-    }
-  },
   "src/components/navBar/NavBarAvatar.unit.test.tsx": {
     "testing-library/no-node-access": {
       "count": 5
@@ -468,16 +227,6 @@
   "src/components/org/orgCard/OrgCard.stories.tsx": {
     "storybook/no-renderer-packages": {
       "count": 1
-    }
-  },
-  "src/components/profiles/profilePicture/ProfilePictureContainer.tsx": {
-    "prettier/prettier": {
-      "count": 3
-    }
-  },
-  "src/components/profiles/profilePicture/UserProfilePicture.tsx": {
-    "prettier/prettier": {
-      "count": 2
     }
   },
   "src/components/profiles/profilePicture/presentational/ProfilePicture.stories.tsx": {
@@ -493,33 +242,12 @@
       "count": 1
     }
   },
-  "src/components/profiles/profilePicture/presentational/ProfilePictureSkeleton.tsx": {
-    "prettier/prettier": {
-      "count": 1
-    }
-  },
   "src/components/skeletons/BaseSkeleton/BaseSkeleton.stories.tsx": {
-    "prettier/prettier": {
-      "count": 1
-    },
     "storybook/no-renderer-packages": {
       "count": 1
     }
   },
-  "src/components/skeletons/BaseSkeleton/BaseSkeleton.tsx": {
-    "prettier/prettier": {
-      "count": 1
-    }
-  },
-  "src/components/ui/HeroCard/HeroCard.tsx": {
-    "prettier/prettier": {
-      "count": 1
-    }
-  },
   "src/components/ui/HeroChip/HeroChip.stories.tsx": {
-    "prettier/prettier": {
-      "count": 1
-    },
     "storybook/no-renderer-packages": {
       "count": 1
     }
@@ -563,54 +291,14 @@
       "count": 3
     }
   },
-  "src/features/org-workspace/components/workspaceSideBar/OrgSwitcher.tsx": {
-    "prettier/prettier": {
-      "count": 1
-    }
-  },
-  "src/lib/auth/firebaseSignUpHelper.ts": {
-    "prettier/prettier": {
-      "count": 3
-    }
-  },
-  "src/lib/auth/signInAction.unit.test.ts": {
-    "prettier/prettier": {
-      "count": 8
-    }
-  },
   "src/lib/auth/signUpAction.unit.test.ts": {
     "jest/no-conditional-expect": {
       "count": 6
     }
   },
-  "src/lib/auth/utils/getAuthenticatedUser.ts": {
-    "prettier/prettier": {
-      "count": 1
-    }
-  },
-  "src/lib/auth/utils/getAuthenticatedUser.unit.test.ts": {
-    "prettier/prettier": {
-      "count": 39
-    }
-  },
-  "src/lib/dal/profiePicDal/ProfilePicDal.ts": {
-    "prettier/prettier": {
-      "count": 8
-    }
-  },
   "src/lib/dal/userDal/UserDal.unit.test.ts": {
     "@typescript-eslint/no-explicit-any": {
       "count": 4
-    }
-  },
-  "src/lib/domain/UserDomain.ts": {
-    "prettier/prettier": {
-      "count": 1
-    }
-  },
-  "src/lib/domain/UserDomain.unit.test.ts": {
-    "prettier/prettier": {
-      "count": 1
     }
   },
   "src/lib/domain/eventPriceDomain/eventPriceDomain.unit.test.tsx": {
@@ -626,36 +314,6 @@
       "count": 1
     }
   },
-  "src/lib/errors/GeneralErrors.ts": {
-    "prettier/prettier": {
-      "count": 14
-    }
-  },
-  "src/lib/errors/StorageError.ts": {
-    "prettier/prettier": {
-      "count": 3
-    }
-  },
-  "src/lib/errors/clientErrors/ClientErrors.ts": {
-    "prettier/prettier": {
-      "count": 1
-    }
-  },
-  "src/lib/errors/ensure/ensure.ts": {
-    "prettier/prettier": {
-      "count": 4
-    }
-  },
-  "src/lib/errors/extractError.ts": {
-    "prettier/prettier": {
-      "count": 1
-    }
-  },
-  "src/lib/errors/moneyError/MoneyError.ts": {
-    "prettier/prettier": {
-      "count": 1
-    }
-  },
   "src/lib/firebase/auth/configs/__mocks__/clientApp.ts": {
     "@typescript-eslint/no-explicit-any": {
       "count": 5
@@ -663,69 +321,6 @@
   },
   "src/lib/firebase/auth/configs/clientApp.ts": {
     "@typescript-eslint/no-explicit-any": {
-      "count": 1
-    },
-    "prettier/prettier": {
-      "count": 6
-    }
-  },
-  "src/lib/hooks/useFileMap/useFileMap.unit.test.ts": {
-    "prettier/prettier": {
-      "count": 3
-    }
-  },
-  "src/lib/hooks/useImage.ts": {
-    "prettier/prettier": {
-      "count": 8
-    }
-  },
-  "src/lib/mappers/mapUrlFiltersToUserEventFilters/mapUrlFiltersToUserEventFilters.ts": {
-    "prettier/prettier": {
-      "count": 1
-    }
-  },
-  "src/lib/permissions/eventPermission/EventPermission.ts": {
-    "prettier/prettier": {
-      "count": 3
-    }
-  },
-  "src/lib/schemas/LocationInputSchema.ts": {
-    "prettier/prettier": {
-      "count": 6
-    }
-  },
-  "src/lib/schemas/auth/deleteAccountSchema.ts": {
-    "prettier/prettier": {
-      "count": 1
-    }
-  },
-  "src/lib/schemas/auth/signUpSchema.ts": {
-    "prettier/prettier": {
-      "count": 1
-    }
-  },
-  "src/lib/schemas/event/createEventFormSchema.ts": {
-    "prettier/prettier": {
-      "count": 1
-    }
-  },
-  "src/lib/schemas/proof/ImageMetadata.ts": {
-    "prettier/prettier": {
-      "count": 7
-    }
-  },
-  "src/lib/schemas/tag/createTagSchema.ts": {
-    "prettier/prettier": {
-      "count": 4
-    }
-  },
-  "src/lib/schemas/validateFileInput.unit.test.ts": {
-    "prettier/prettier": {
-      "count": 1
-    }
-  },
-  "src/lib/serverActions/__mocks__/uploadProfilePicture.ts": {
-    "prettier/prettier": {
       "count": 1
     }
   },
@@ -736,9 +331,6 @@
   },
   "src/lib/serverActions/uploadProfilePicture.unit.test.ts": {
     "@typescript-eslint/ban-ts-comment": {
-      "count": 1
-    },
-    "prettier/prettier": {
       "count": 1
     }
   },
@@ -755,14 +347,6 @@
   "src/lib/services/adminService/adminService.unit.test.ts": {
     "@typescript-eslint/no-explicit-any": {
       "count": 3
-    },
-    "prettier/prettier": {
-      "count": 96
-    }
-  },
-  "src/lib/services/authService/AuthService.ts": {
-    "prettier/prettier": {
-      "count": 2
     }
   },
   "src/lib/services/authService/authService.unit.test.ts": {
@@ -781,9 +365,6 @@
   "src/lib/services/imageService/ImageService.ts": {
     "@typescript-eslint/no-explicit-any": {
       "count": 3
-    },
-    "prettier/prettier": {
-      "count": 4
     }
   },
   "src/lib/services/imageService/ImageService.unit.test.ts": {
@@ -791,77 +372,14 @@
       "count": 1
     }
   },
-  "src/lib/services/userLifecycleService/userLifecycleService.ts": {
-    "prettier/prettier": {
-      "count": 10
-    }
-  },
   "src/lib/storage/cleanupUploadedImageOnFailure.ts": {
     "@typescript-eslint/no-explicit-any": {
       "count": 1
-    },
-    "prettier/prettier": {
-      "count": 3
-    }
-  },
-  "src/lib/storage/cleanupUploadedImageOnFailure.unit.test.ts": {
-    "prettier/prettier": {
-      "count": 1
-    }
-  },
-  "src/lib/storage/uploadFile.ts": {
-    "prettier/prettier": {
-      "count": 2
     }
   },
   "src/lib/test/expectFail.ts": {
     "@typescript-eslint/no-explicit-any": {
       "count": 1
-    }
-  },
-  "src/lib/types/AgeRange.ts": {
-    "prettier/prettier": {
-      "count": 2
-    }
-  },
-  "src/lib/types/AuthenticatedUser.ts": {
-    "prettier/prettier": {
-      "count": 1
-    }
-  },
-  "src/lib/types/CalendarEvent.ts": {
-    "prettier/prettier": {
-      "count": 1
-    }
-  },
-  "src/lib/types/EventCategory.ts": {
-    "prettier/prettier": {
-      "count": 1
-    }
-  },
-  "src/lib/types/PriceType.ts": {
-    "prettier/prettier": {
-      "count": 2
-    }
-  },
-  "src/lib/types/TagColour.ts": {
-    "prettier/prettier": {
-      "count": 1
-    }
-  },
-  "src/lib/types/UserEventFilter.ts": {
-    "prettier/prettier": {
-      "count": 6
-    }
-  },
-  "src/lib/types/responses/ActionResult.ts": {
-    "prettier/prettier": {
-      "count": 1
-    }
-  },
-  "src/lib/utils/dateTime/dateTimeHelpers.unit.test.ts": {
-    "prettier/prettier": {
-      "count": 3
     }
   },
   "src/lib/utils/normalize/toFormData/toFormData.ts": {
@@ -874,46 +392,13 @@
       "count": 2
     }
   },
-  "src/lib/utils/places/getPlaceDetails/getPlaceDetails.ts": {
-    "prettier/prettier": {
-      "count": 4
-    }
-  },
   "src/lib/utils/places/getPlaces/getPlaces.ts": {
     "@typescript-eslint/no-explicit-any": {
       "count": 1
-    },
-    "prettier/prettier": {
-      "count": 4
-    }
-  },
-  "src/lib/utils/places/getPlaces/getPlaces.unit.test.ts": {
-    "prettier/prettier": {
-      "count": 11
-    }
-  },
-  "src/lib/utils/socialConfig.ts": {
-    "prettier/prettier": {
-      "count": 2
-    }
-  },
-  "src/lib/utils/ui/formatAgeRange/formatAgeRange.ts": {
-    "prettier/prettier": {
-      "count": 4
     }
   },
   "src/lib/utils/ui/formatEventPrice/formatEventPrice.unit.test.ts": {
     "@typescript-eslint/ban-ts-comment": {
-      "count": 1
-    }
-  },
-  "src/lib/utils/ui/getTagColour.ts": {
-    "prettier/prettier": {
-      "count": 1
-    }
-  },
-  "src/proxy.ts": {
-    "prettier/prettier": {
       "count": 1
     }
   },

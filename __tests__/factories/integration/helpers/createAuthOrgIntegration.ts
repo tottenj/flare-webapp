@@ -7,7 +7,7 @@ export async function createAuthOrgIntegration() {
 
   return {
     fakeOrg,
-    
+
     authUser: authOrgFactory({
       firebaseUid: user.firebaseUid,
       userId: user.id,

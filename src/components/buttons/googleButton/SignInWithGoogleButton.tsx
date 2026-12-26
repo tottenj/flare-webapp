@@ -73,13 +73,7 @@ export default function GoogleSignInButton({ signIn }: googleSignInButtonProps) 
       isDisabled={pending}
       className="flex items-center justify-center gap-3 font-medium"
     >
-      <Image
-        src="/GoogleLogo.webp"
-        alt="Google logo"
-        className="h-5 w-5"
-        width={20}
-        height={20}
-      />
+      <Image src="/GoogleLogo.webp" alt="Google logo" className="h-5 w-5" width={20} height={20} />
       {pending ? 'Please wait...' : `Sign ${signIn ? 'In' : 'Up'} With Google`}
     </HeroButton>
   );

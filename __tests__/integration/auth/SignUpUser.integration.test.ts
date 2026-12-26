@@ -39,8 +39,8 @@ describe('AuthService.signUp (integration)', () => {
       emailVerified: false,
     });
     await createUserIntegration({
-      email: "user@gmail.com",
-    })
+      email: 'user@gmail.com',
+    });
     await expect(AuthService.signUp({ idToken: 'fakeToken' })).rejects.toMatchObject({
       code: AuthErrors.UserAlreadyExists().code,
     });

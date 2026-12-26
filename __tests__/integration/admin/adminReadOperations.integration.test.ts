@@ -12,7 +12,9 @@ describe('AdminService admin read operations (integration)', () => {
       const olderPending = await createOrgIntegration({
         org: { status: 'PENDING', orgName: 'Older Pending' },
       });
-      await createOrgIntegration({ org: { status: 'VERIFIED', orgName: 'Verified Org', id: "notToBeIncluded" } });
+      await createOrgIntegration({
+        org: { status: 'VERIFIED', orgName: 'Verified Org', id: 'notToBeIncluded' },
+      });
       const newerPending = await createOrgIntegration({
         org: { status: 'PENDING', orgName: 'Newer Pending' },
       });
@@ -23,7 +25,7 @@ describe('AdminService admin read operations (integration)', () => {
       expect(cards.map((card) => card.id)).toEqual([newerPending.org.id, olderPending.org.id]);
 
       const ids = cards.map((card) => card.id);
-      expect(ids).not.toContain("notToBeIncluded");
+      expect(ids).not.toContain('notToBeIncluded');
 
       expect(cards).toEqual(
         expect.arrayContaining([

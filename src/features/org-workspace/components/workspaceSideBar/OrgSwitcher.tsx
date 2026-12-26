@@ -21,7 +21,7 @@ type OrgSwitcherProps = {
 export default async function OrgSwitcher({ params }: OrgSwitcherProps) {
   const { id } = await params;
   const { ctx, membership } = await UserContextService.requireOrg(id);
-  const {organization} = membership;
+  const { organization } = membership;
 
   return (
     <div className="border-separator bg-surface rounded-xl border px-3 py-2.5">

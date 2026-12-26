@@ -25,9 +25,7 @@ export default function DashboardInfoShell({
       )}
       <div className="flex h-full items-center gap-8">
         <div className="relative">
-          <div className="absolute top-0 right-0">
-            {editProfilePictureTrigger}
-          </div>
+          <div className="absolute top-0 right-0">{editProfilePictureTrigger}</div>
           <Suspense fallback={<ProfilePictureSkeleton size={profilePicSize} />}>
             {profilePicture}
           </Suspense>

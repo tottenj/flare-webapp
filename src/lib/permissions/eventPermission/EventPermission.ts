@@ -1,6 +1,6 @@
-import { AuthenticatedOrganization } from "@/lib/types/AuthenticatedOrganization";
-import { EventViewer } from "@/lib/types/EventViewer";
-import { EventStatus, OrgStatus } from "../../../../prisma/generated/enums";
+import { AuthenticatedOrganization } from '@/lib/types/AuthenticatedOrganization';
+import { EventViewer } from '@/lib/types/EventViewer';
+import { EventStatus, OrgStatus } from '../../../../prisma/generated/enums';
 
 export default class EventPermission {
   static canView(

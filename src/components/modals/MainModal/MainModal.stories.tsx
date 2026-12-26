@@ -18,7 +18,7 @@ export const Default: Story = {
     modalProps: {
       size: 'xl',
     },
-    defaultOpen: true
+    defaultOpen: true,
   },
 };
 

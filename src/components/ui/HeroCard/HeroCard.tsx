@@ -4,9 +4,6 @@ import type { ComponentProps } from 'react';
 export type HeroCardProps = ComponentProps<typeof Card>;
 
 function HeroCardRoot(props: HeroCardProps) {
-
-
-
   return <Card {...props} className={`rounded-md ${props.className ?? ''}`} />;
 }
 

@@ -1,6 +1,6 @@
 import type { StoryObj, Meta } from '@storybook/react';
 
-import BaseSkeleton  from './BaseSkeleton';
+import BaseSkeleton from './BaseSkeleton';
 
 export default {
   component: BaseSkeleton,

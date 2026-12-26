@@ -1,5 +1,4 @@
-import Skeleton from "@/components/skeletons/BaseSkeleton/BaseSkeleton";
-
+import Skeleton from '@/components/skeletons/BaseSkeleton/BaseSkeleton';
 
 export default function EventCardSkeleton() {
   return (

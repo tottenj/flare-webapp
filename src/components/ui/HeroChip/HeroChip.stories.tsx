@@ -10,8 +10,6 @@ export default {
 
 type Story = StoryObj<typeof HeroChip>;
 
-
-
 export const AllTagColors: Story = {
   render: () => (
     <div className="flex flex-wrap gap-3">

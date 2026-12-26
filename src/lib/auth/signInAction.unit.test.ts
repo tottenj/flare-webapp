@@ -21,9 +21,11 @@ jest.mock('@/lib/services/userLifecycleService/userLifecycleService', () => ({
 describe('signInAction', () => {
   const idToken = 'fakeToken';
   const setMock = jest.fn();
- 
+
   const signInMock = AuthService.signIn as jest.MockedFunction<typeof AuthService.signIn>;
-  const verifiedSignInMock = UserLifecycleService.onVerifiedSignIn as jest.MockedFunction<typeof UserLifecycleService.onVerifiedSignIn>
+  const verifiedSignInMock = UserLifecycleService.onVerifiedSignIn as jest.MockedFunction<
+    typeof UserLifecycleService.onVerifiedSignIn
+  >;
 
   beforeEach(() => {
     jest.clearAllMocks();
@@ -35,11 +37,11 @@ describe('signInAction', () => {
   it('Successfully signs in user', async () => {
     signInMock.mockResolvedValueOnce({
       sessionToken: 'sessionToken',
-      uid: "uid123"
+      uid: 'uid123',
     });
     const result = await signInAction({ idToken });
     expect(signInMock).toHaveBeenCalledWith({ idToken });
-    expect(verifiedSignInMock).toHaveBeenCalledWith('uid123')
+    expect(verifiedSignInMock).toHaveBeenCalledWith('uid123');
     expect(setMock).toHaveBeenCalledWith(
       'session',
       'sessionToken',
@@ -60,7 +62,7 @@ describe('signInAction', () => {
     if (result.ok) throw new Error('Expected failure');
     expect(result.ok).toBe(false);
     expect(setMock).not.toHaveBeenCalled();
-    expect(verifiedSignInMock).not.toHaveBeenCalled()
+    expect(verifiedSignInMock).not.toHaveBeenCalled();
     expect(result.error?.code).toBe('AUTH_INVALID_INPUT');
     expect(logger.error).not.toHaveBeenCalled();
   });
@@ -72,7 +74,7 @@ describe('signInAction', () => {
     if (result.ok) throw new Error('Expected failure');
     expect(logger.error).not.toHaveBeenCalled();
     expect(setMock).not.toHaveBeenCalled();
-    expect(verifiedSignInMock).not.toHaveBeenCalled()
+    expect(verifiedSignInMock).not.toHaveBeenCalled();
     expect(result.ok).toBe(false);
     expect(result.error.code).toBe('UNVERIFIED_EMAIL');
   });
@@ -84,9 +86,8 @@ describe('signInAction', () => {
 
     if (result.ok) throw new Error('Expected failure');
     expect(setMock).not.toHaveBeenCalled();
-    expect(verifiedSignInMock).not.toHaveBeenCalled()
+    expect(verifiedSignInMock).not.toHaveBeenCalled();
     expect(result.error.code).toBe('UNKNOWN');
     expect(logger.error).toHaveBeenCalled();
   });
-
 });

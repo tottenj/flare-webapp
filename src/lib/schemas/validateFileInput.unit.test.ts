@@ -1,4 +1,4 @@
-import validateFileInput from "@/lib/schemas/validateFileInput";
+import validateFileInput from '@/lib/schemas/validateFileInput';
 
 describe('validateFileInput', () => {
   const makeFile = (type: string, size: number) => new File(['x'.repeat(size)], 'test', { type });

@@ -19,8 +19,8 @@ export const StorageErrors = {
   ForbiddenPath: () =>
     new AppError({
       code: 'STORAGE_PATH_FORBIDDEN',
-      clientMessage: "Unable to delete at this path",
-      status: 403
+      clientMessage: 'Unable to delete at this path',
+      status: 403,
     }),
 
   NotFound: () =>
