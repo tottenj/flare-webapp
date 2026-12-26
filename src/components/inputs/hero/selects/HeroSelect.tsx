@@ -6,7 +6,7 @@ export interface HeroSelectProps extends SelectHTMLAttributes<HTMLSelectElement>
   isRequired?: boolean;
 }
 
-interface HeroSelectComponent {
+export interface HeroSelectComponent {
   (props: HeroSelectProps): ReactElement;
   Item: (props: { children?: ReactNode; value?: string; textValue?: string }) => ReactElement;
 }

@@ -1,6 +1,6 @@
-import { useEffect, useState, type ComponentType } from 'react';
+import { useEffect, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { fn } from 'storybook/test';
+import { expect, fn, waitFor } from 'storybook/test';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import OrganizationFormPresentational from './OrganizationFormPresentational';
@@ -95,7 +95,7 @@ const meta = {
     onValidSubmit: fn(),
   },
   decorators: [
-    (Story: ComponentType) => (
+    (Story) => (
       <div className="mx-auto w-full max-w-2xl">
         <Story />
       </div>
@@ -138,6 +138,29 @@ export const FormLevelError: Story = {
 
 export const Submitting: Story = {
   args: { initialStep: 2, defaultValues: filledIn, isSubmitting: true },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('button', { name: 'Submit' })).toBeDisabled();
+  },
+};
+
+export const NextNeedsValidFields: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Next' }));
+    await expect(await canvas.findByText('Organization name is required')).toBeVisible();
+    await expect(canvas.getByRole('heading', { name: 'Organization Details' })).toBeVisible();
+  },
+};
+
+export const CompletesEveryStep: Story = {
+  args: { defaultValues: filledIn },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Next' }));
+    await canvas.findByRole('heading', { name: 'Contact Information' });
+    await userEvent.click(canvas.getByRole('button', { name: 'Next' }));
+    await canvas.findByRole('heading', { name: 'Social Proof' });
+    await userEvent.click(canvas.getByRole('button', { name: 'Submit' }));
+    await waitFor(() => expect(args.onValidSubmit).toHaveBeenCalledOnce());
+  },
 };
 
 export const Dark: Story = {

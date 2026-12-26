@@ -69,26 +69,6 @@
       "count": 2
     }
   },
-  "src/components/admin/adminOrgContainer/AdminOrgPresentational.stories.tsx": {
-    "storybook/no-renderer-packages": {
-      "count": 1
-    }
-  },
-  "src/components/buttons/editProfilePictureButton/EditProfilePictureButtonPresentational.stories.tsx": {
-    "storybook/no-renderer-packages": {
-      "count": 1
-    }
-  },
-  "src/components/buttons/heroButton/HeroButton.stories.tsx": {
-    "storybook/no-renderer-packages": {
-      "count": 1
-    }
-  },
-  "src/components/buttons/primaryButton/PrimaryButton.stories.tsx": {
-    "storybook/no-renderer-packages": {
-      "count": 1
-    }
-  },
   "src/components/buttons/primaryButton/PrimaryButton.tsx": {
     "@typescript-eslint/no-explicit-any": {
       "count": 1
@@ -96,11 +76,6 @@
   },
   "src/components/buttons/saveEventButton/SaveEventButtonContainer.tsx": {
     "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
-  "src/components/buttons/saveEventButton/SaveEventButtonPresentational.stories.tsx": {
-    "storybook/no-renderer-packages": {
       "count": 1
     }
   },
@@ -112,60 +87,8 @@
       "count": 3
     }
   },
-  "src/components/dashboard/dashboardInfoShell/DashboardInfoShell.stories.tsx": {
-    "storybook/no-renderer-packages": {
-      "count": 1
-    }
-  },
-  "src/components/events/EventCard/presentational/EventCard.stories.tsx": {
-    "@typescript-eslint/no-explicit-any": {
-      "count": 1
-    },
-    "storybook/no-renderer-packages": {
-      "count": 1
-    }
-  },
-  "src/components/events/EventList/presentational/EventList.stories.tsx": {
-    "@typescript-eslint/no-explicit-any": {
-      "count": 1
-    },
-    "storybook/no-renderer-packages": {
-      "count": 1
-    }
-  },
-  "src/components/events/eventListCard/EventListCardPresentational.stories.tsx": {
-    "@typescript-eslint/no-explicit-any": {
-      "count": 1
-    },
-    "storybook/no-renderer-packages": {
-      "count": 1
-    },
-    "storybook/use-storybook-testing-library": {
-      "count": 1
-    }
-  },
-  "src/components/events/filters/FilterModalPresentational.stories.tsx": {
-    "storybook/no-renderer-packages": {
-      "count": 1
-    }
-  },
   "src/components/events/filters/FilterModalPresentational.tsx": {
     "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
-  "src/components/flare/logoWithText/LogoWithText.stories.tsx": {
-    "storybook/no-renderer-packages": {
-      "count": 1
-    }
-  },
-  "src/components/inputs/hero/input/HeroInput.stories.tsx": {
-    "storybook/no-renderer-packages": {
-      "count": 1
-    }
-  },
-  "src/components/inputs/hero/selects/HeroSelect.stories.tsx": {
-    "storybook/no-renderer-packages": {
       "count": 1
     }
   },
@@ -174,33 +97,13 @@
       "count": 1
     }
   },
-  "src/components/inputs/hero/selects/eventCategorySelect/EventCategorySelect.stories.tsx": {
-    "storybook/no-renderer-packages": {
-      "count": 1
-    }
-  },
   "src/components/inputs/hero/selects/organizationTypeSelect/OrganizationTypeSelect.unit.test.tsx": {
     "jest-dom/prefer-in-document": {
       "count": 1
     }
   },
-  "src/components/inputs/placeSearch/PlaceSearch.stories.tsx": {
-    "storybook/no-renderer-packages": {
-      "count": 1
-    }
-  },
   "src/components/inputs/placeSearch/PlaceSearch.tsx": {
     "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
-  "src/components/misc/iconText/IconText.stories.tsx": {
-    "storybook/no-renderer-packages": {
-      "count": 1
-    }
-  },
-  "src/components/modals/MainModal/MainModal.stories.tsx": {
-    "storybook/no-renderer-packages": {
       "count": 1
     }
   },
@@ -224,31 +127,8 @@
       "count": 5
     }
   },
-  "src/components/org/orgCard/OrgCard.stories.tsx": {
-    "storybook/no-renderer-packages": {
-      "count": 1
-    }
-  },
-  "src/components/profiles/profilePicture/presentational/ProfilePicture.stories.tsx": {
-    "@typescript-eslint/no-explicit-any": {
-      "count": 2
-    },
-    "storybook/no-renderer-packages": {
-      "count": 1
-    }
-  },
   "src/components/profiles/profilePicture/presentational/ProfilePicture.tsx": {
     "prefer-const": {
-      "count": 1
-    }
-  },
-  "src/components/skeletons/BaseSkeleton/BaseSkeleton.stories.tsx": {
-    "storybook/no-renderer-packages": {
-      "count": 1
-    }
-  },
-  "src/components/ui/HeroChip/HeroChip.stories.tsx": {
-    "storybook/no-renderer-packages": {
       "count": 1
     }
   },
@@ -400,11 +280,6 @@
   "src/lib/utils/ui/formatEventPrice/formatEventPrice.unit.test.ts": {
     "@typescript-eslint/ban-ts-comment": {
       "count": 1
-    }
-  },
-  "src/types/storybook.d.ts": {
-    "@typescript-eslint/no-explicit-any": {
-      "count": 2
     }
   }
 }
