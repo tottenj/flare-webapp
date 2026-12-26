@@ -42,6 +42,17 @@ describe('HeroButton', () => {
     expect(screen.getByRole('button', { name: 'Delete' })).toHaveClass('bg-danger', 'w-full');
   });
 
+  it('lets className override the variant color', () => {
+    render(
+      <HeroButton variant="secondary" className="bg-accent">
+        Save
+      </HeroButton>
+    );
+    const button = screen.getByRole('button', { name: 'Save' });
+    expect(button).toHaveClass('bg-accent');
+    expect(button).not.toHaveClass('bg-default');
+  });
+
   it('is primary by default', () => {
     render(<HeroButton>Next</HeroButton>);
     expect(screen.getByRole('button', { name: 'Next' })).toHaveClass('bg-accent');

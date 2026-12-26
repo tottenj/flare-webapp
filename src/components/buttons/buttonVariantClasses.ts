@@ -2,8 +2,8 @@ import type { ButtonVariants } from '@heroui/styles';
 
 export type ButtonVariant = NonNullable<ButtonVariants['variant']>;
 
-// Button colors, shared by HeroButton and LinkButton. HeroUI handles size, focus and disabled styles,
-// and merges these with a caller's className so the caller wins.
+// Button colors, shared by HeroButton and LinkButton. HeroUI handles size, focus and disabled styles.
+// Both components merge these with a caller's className so the caller wins.
 export const buttonVariantClasses: Record<ButtonVariant, string> = {
   primary:
     'bg-accent text-accent-foreground hover:bg-accent-hover active:bg-accent-hover data-pressed:bg-accent-hover',
