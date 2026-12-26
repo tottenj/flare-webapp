@@ -21,6 +21,7 @@ export default async function EventList({
           description={withDescription ? event.description : undefined}
           ageRestriction={event.ageRestriction}
           startDate={event.startsAt}
+          timezone={event.timezone}
           actions={renderActions?.(event)}
         />
       ))}

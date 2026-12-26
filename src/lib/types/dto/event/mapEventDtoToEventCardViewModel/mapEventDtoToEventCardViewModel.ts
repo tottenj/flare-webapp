@@ -19,10 +19,10 @@ export default async function mapEventDtoToEventCardViewModel(
       imgUrl = null;
     }
   }
-  const startDateTimeLabels = formatDateTime(event.startsAt);
+  const startDateTimeLabels = formatDateTime(event.startsAt, event.timezone);
   let endDateTimeLabels: EventDateTimeLabels | null | undefined = null;
   if (event.endsAt) {
-    endDateTimeLabels = formatDateTime(event.endsAt);
+    endDateTimeLabels = formatDateTime(event.endsAt, event.timezone);
   }
 
   let tags: string[] = [];

@@ -1,41 +1,32 @@
-import { parseZonedDateTime } from '@internationalized/date';
-
 export type EventDateTimeLabels = {
   dateLabel: string;
   timeLabel: string;
   timezoneLabel: string;
 };
 
-export function formatDateTime(input: string): EventDateTimeLabels {
-  if (input.includes('[')) {
-    const zoned = parseZonedDateTime(input);
-    return {
-      dateLabel: zoned.toDate().toLocaleDateString(undefined, {
-        weekday: 'short',
-        month: 'short',
-        day: 'numeric',
-      }),
-      timeLabel: zoned.toDate().toLocaleTimeString(undefined, {
-        hour: 'numeric',
-        minute: '2-digit',
-      }),
-      timezoneLabel: zoned.timeZone,
-    };
-  }
+// Fixed so the server and browser produce the same text.
+const LOCALE = 'en-US';
 
-  // ISO string case: "2026-02-09T21:37:..."
-  const date = new Date(input);
+/** Formats a UTC ISO date as it reads on a clock in the event's own timezone. */
+export function formatDateTime(isoDate: string, timeZone: string): EventDateTimeLabels {
+  const date = new Date(isoDate);
 
   return {
-    dateLabel: date.toLocaleDateString(undefined, {
+    dateLabel: date.toLocaleDateString(LOCALE, {
+      timeZone,
       weekday: 'short',
       month: 'short',
       day: 'numeric',
     }),
-    timeLabel: date.toLocaleTimeString(undefined, {
+    timeLabel: date.toLocaleTimeString(LOCALE, {
+      timeZone,
       hour: 'numeric',
       minute: '2-digit',
     }),
-    timezoneLabel: 'Local Time',
+    // Short name for that date, such as "EST" in winter and "EDT" in summer.
+    timezoneLabel:
+      new Intl.DateTimeFormat(LOCALE, { timeZone, timeZoneName: 'short' })
+        .formatToParts(date)
+        .find((part) => part.type === 'timeZoneName')?.value ?? timeZone,
   };
 }

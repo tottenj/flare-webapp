@@ -13,6 +13,7 @@ interface eventListCardPresentationalProps {
   description?: string;
   ageRestriction: AgeRangeValue;
   startDate: string;
+  timezone: string;
 
   actions?: React.ReactNode;
 }
@@ -24,11 +25,12 @@ export default function EventListCardPresentational({
   description,
   ageRestriction,
   startDate,
+  timezone,
   actions,
 }: eventListCardPresentationalProps) {
   const { color } = EVENT_CATEGORY_META[category];
   const ageRestrictionLabel = formatAgeRange(ageRestriction);
-  const { dateLabel } = formatDateTime(startDate);
+  const { dateLabel } = formatDateTime(startDate, timezone);
 
   return (
     <div

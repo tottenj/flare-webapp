@@ -43,8 +43,8 @@ describe('mapEventDtoToEventCardViewModel', () => {
     });
     const res = await mapEventDtoToEventCardViewModel(input);
     expect(ImageService.getDownloadUrl).toHaveBeenCalledWith('images/test.png');
-    expect(formatDateTime).toHaveBeenCalledWith(input.startsAt);
-    expect(formatDateTime).toHaveBeenCalledWith(input.endsAt);
+    expect(formatDateTime).toHaveBeenCalledWith(input.startsAt, input.timezone);
+    expect(formatDateTime).toHaveBeenCalledWith(input.endsAt, input.timezone);
     expect(formatEventPrice).toHaveBeenCalledWith({
       priceType: input.pricing.type,
       minPrice: input.pricing.minCents,

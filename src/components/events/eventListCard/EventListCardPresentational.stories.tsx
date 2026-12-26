@@ -14,7 +14,8 @@ const meta = {
     category: 'SOCIAL',
     description: 'Join us for games, laughs, and community vibes.',
     ageRestriction: 'ALL_AGES',
-    startDate: '2026-02-15T19:00:00Z',
+    startDate: '2026-02-16T00:00:00Z',
+    timezone: 'America/Toronto',
   },
 } satisfies Meta<typeof EventListCardPresentational>;
 
