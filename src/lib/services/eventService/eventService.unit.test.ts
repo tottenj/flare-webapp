@@ -1125,21 +1125,21 @@ describe('EventService.getPublicFilterData', () => {
     expect(locationDal.getByPlaceId).toHaveBeenCalledWith(filters.placeId);
   });
 
-  it("returns null for location if placeid doesn't return data", () => {
+  it("returns null for location if placeid doesn't return data", async () => {
     const filters = { placeId: 'placeId123' };
 
     (locationDal.getByPlaceId as jest.Mock).mockResolvedValueOnce(null);
 
-    expect(EventService.getPublicFilterData(filters)).resolves.toEqual({
+    await expect(EventService.getPublicFilterData(filters)).resolves.toEqual({
       location: null,
     });
     expect(locationDal.getByPlaceId).toHaveBeenCalled();
   });
 
-  it('returns null for location if placeid not provided', () => {
+  it('returns null for location if placeid not provided', async () => {
     const filters = { placeId: undefined };
 
-    expect(EventService.getPublicFilterData(filters)).resolves.toEqual({
+    await expect(EventService.getPublicFilterData(filters)).resolves.toEqual({
       location: null,
     });
     expect(locationDal.getByPlaceId).not.toHaveBeenCalled();
