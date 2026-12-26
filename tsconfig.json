@@ -30,13 +30,11 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
-    "cypress/support/commands/commands.ts",
-    "cypress/support/e2e.ts",
     "jest.setup.ts",
     "jest.setup.integration.ts",
     "tsconfig.jest.json",
     ".next/dev/types/**/*.ts",
     "functions/jest.config.js"
   ],
-  "exclude": ["node_modules", "functions"]
+  "exclude": ["node_modules", "functions", "cypress", "cypress.config.ts", "__tests__/e2e"]
 }

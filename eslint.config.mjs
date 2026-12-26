@@ -25,7 +25,7 @@ const eslintConfig = [
     files: ['**/*.ts', '**/*.tsx'],
     languageOptions: {
       parserOptions: {
-        project: './tsconfig.json',
+        project: ['./tsconfig.json', './cypress/tsconfig.json'],
       },
     },
     env: {
