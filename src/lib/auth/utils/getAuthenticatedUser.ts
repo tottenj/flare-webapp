@@ -20,7 +20,7 @@ export default async function getAuthenticatedUser(): Promise<AuthUser | null> {
     return await AuthGateway.verifySession(session);
   } catch (err) {
     if (err instanceof AppError) {
-        console.log(err.code)
+      console.log(err.code);
       return null;
     }
     logger.error('Failed to verify session', { err });

@@ -1,15 +1,13 @@
-import type { StoryObj, Meta } from '@storybook/react';
-import type { AdminOrgDetailsViewModel } from '@/lib/schemas/admin/AdminOrgDetailsDto';
-
-import AdminOrgPresentational from './AdminOrgPresentational';
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import VerifyOrgButton from '@/components/buttons/verifyOrgButton/VerifyOrgButton';
+import type { AdminOrgDetailsViewModel } from '@/lib/schemas/admin/AdminOrgDetailsDto';
+import AdminOrgPresentational from './AdminOrgPresentational';
 
-const mockOrg: AdminOrgDetailsViewModel = {
+const org: AdminOrgDetailsViewModel = {
   id: 'org_123',
   orgName: 'Flare Community',
   email: 'admin@flare.test',
   location: 'Chicago, IL',
-  profilePicPath: null,
   socials: {
     instagramHandle: '@flarecommunity',
     facebookHandle: null,
@@ -22,21 +20,33 @@ const mockOrg: AdminOrgDetailsViewModel = {
       platform: 'INSTAGRAM',
       storagePath: 'users/demo/proofs/instagram-proof.png',
       createdAt: new Date('2026-01-01T12:00:00.000Z'),
-      imageUrl: null,
+      imageUrl: '/sampleEvent2.jpg',
     },
   ],
 };
 
-export default {
-  component: AdminOrgPresentational,
+const meta = {
   title: 'Admin/AdminOrgPresentational',
+  component: AdminOrgPresentational,
+  args: {
+    org,
+    actions: <VerifyOrgButton orgId={org.id} />,
+  },
 } satisfies Meta<typeof AdminOrgPresentational>;
 
-type Story = StoryObj<typeof AdminOrgPresentational>;
+export default meta;
+type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
+export const Default: Story = {};
+
+export const ProofPreviewUnavailable: Story = {
   args: {
-    org: mockOrg,
-    actions: <VerifyOrgButton orgId={mockOrg.id} />,
+    org: { ...org, proofs: org.proofs.map((proof) => ({ ...proof, imageUrl: null })) },
+  },
+};
+
+export const NoSocialsOrProofs: Story = {
+  args: {
+    org: { ...org, socials: null, proofs: [] },
   },
 };

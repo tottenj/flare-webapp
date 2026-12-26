@@ -1,7 +1,7 @@
 // tests/factories/integration/user.factory.ts
-import { prisma } from "../../../prisma/prismaClient"
+import { prisma } from '../../../prisma/prismaClient';
 import { Prisma } from '#prisma/generated/client';
-import deepMerge from "../utils/deepMerge";
+import deepMerge from '../utils/deepMerge';
 
 let counter = 1;
 

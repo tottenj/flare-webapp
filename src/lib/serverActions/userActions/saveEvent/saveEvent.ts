@@ -1,14 +1,12 @@
 'use server';
 
 import { AppError } from '@/lib/errors/AppError';
-import { AuthErrors } from '@/lib/errors/authError';
 import { extractFieldErrors } from '@/lib/errors/extractError';
 import fail from '@/lib/errors/fail';
 import { GeneralErrors } from '@/lib/errors/GeneralErrors';
 import { EventService } from '@/lib/services/eventService/eventService';
 import { UserContextService } from '@/lib/services/userContextService/userContextService';
-import { AuthenticatedOrganization } from '@/lib/types/AuthenticatedOrganization';
-import { AuthenticatedUser } from '@/lib/types/AuthenticatedUser';
+import { toEventViewer } from '@/lib/types/EventViewer';
 import { ActionResult } from '@/lib/types/responses/ActionResult';
 import z from 'zod';
 
@@ -29,24 +27,9 @@ export default async function saveEvent(input: {
   }
 
   const ctx = await UserContextService.requireUser();
-  let actor: AuthenticatedUser | AuthenticatedOrganization;
-
-  if (ctx.flags.isOrg && ctx.profile.orgProfile) {
-    actor = {
-      orgId: ctx.profile.orgProfile.id,
-      userId: ctx.user.id,
-      firebaseUid: ctx.user.firebaseUid,
-    };
-  } else {
-    actor = UserContextService.getUserActor(ctx);
-  }
-
-  if (!actor) {
-    return fail(AuthErrors.Unauthorized());
-  }
 
   try {
-    await EventService.saveEvent(sanitized.data.eventId, actor, sanitized.data.save);
+    await EventService.saveEvent(sanitized.data.eventId, toEventViewer(ctx), sanitized.data.save);
   } catch (error) {
     if (error instanceof AppError) {
       return fail(error);

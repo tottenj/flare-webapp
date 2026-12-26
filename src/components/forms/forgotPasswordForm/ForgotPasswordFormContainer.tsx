@@ -4,15 +4,12 @@ import ForgotPasswordFormPresentational from '@/components/forms/forgotPasswordF
 import mapFirebaseAuthError from '@/lib/errors/firebaseErrors/mapFirebaseAuthError';
 import { auth } from '@/lib/firebase/auth/configs/clientApp';
 import { sendPasswordResetEmail } from 'firebase/auth';
-import {  useState } from 'react';
+import { useState } from 'react';
 import { toast } from 'react-toastify';
-
 
 export default function ForgotPasswordFormContainer() {
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
-
- 
 
   const onSubmit = async (formData: FormData) => {
     setPending(true);

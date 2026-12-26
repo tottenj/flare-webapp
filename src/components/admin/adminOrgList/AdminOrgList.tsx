@@ -9,7 +9,6 @@ export default function AdminOrgList({ cards }: { cards: OrgCardDto[] }) {
           key={card.id}
           name={card.orgName}
           location={card.location}
-          profilePicturePath={card.profilePicPath}
           href={`/admin/org/${card.id}?returnTo=/dashboard`}
           dataCy={`admin-org-card-${card.id}`}
         />

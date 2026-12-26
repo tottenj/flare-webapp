@@ -70,8 +70,7 @@ export default function EventCardPresentational({ event }: { event: EventCardVie
     { text: priceLabel, icon: faDollarSign },
   ];
 
-
-  console.log("Imge URL in EventCardPresentational:", imageUrl);
+  console.log('Imge URL in EventCardPresentational:', imageUrl);
 
   return (
     <div data-cy={`${title}-event-modal`} className="@container relative">
@@ -99,7 +98,6 @@ export default function EventCardPresentational({ event }: { event: EventCardVie
                   </div>
                 }
               >
-             
                 <div className="relative aspect-[2/3] w-full">
                   <Image
                     src={imageUrl}

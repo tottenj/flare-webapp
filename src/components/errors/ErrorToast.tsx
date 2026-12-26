@@ -3,7 +3,6 @@
 import { useEffect } from 'react';
 import { toast } from 'react-toastify';
 
-
 export default function ErrorToast({ message }: { message: string }) {
   useEffect(() => {
     toast.error(message);

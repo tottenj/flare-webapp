@@ -9,7 +9,7 @@ export interface UserProps {
 export class UserDomain {
   constructor(public readonly props: UserProps) {}
 
-  static onSignUp(input: { firebaseUid: string; email: string; }) {
+  static onSignUp(input: { firebaseUid: string; email: string }) {
     return new UserDomain({
       firebaseUid: input.firebaseUid,
       email: input.email,

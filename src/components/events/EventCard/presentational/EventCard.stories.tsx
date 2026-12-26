@@ -1,16 +1,7 @@
-import type { StoryObj, Meta } from '@storybook/react';
-import EventCardPresentational, {
-  EventCardViewModel,
-} from '@/components/events/EventCard/presentational/EventCardPresentational';
-import EventCardSkeleton from '@/components/events/EventCard/presentational/EventCardSkeleton';
-
-export default {
-  component: EventCardPresentational,
-  title: 'Events/Event Card',
-  tags: ['autodocs'],
-} satisfies Meta<typeof EventCardPresentational>;
-
-type Story = StoryObj<typeof EventCardPresentational>;
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { expect } from 'storybook/test';
+import EventCardPresentational, { type EventCardViewModel } from './EventCardPresentational';
+import EventCardSkeleton from './EventCardSkeleton';
 
 const sampleEvent: EventCardViewModel = {
   id: 'event1',
@@ -33,30 +24,30 @@ const sampleEvent: EventCardViewModel = {
   isSaved: false,
 };
 
-export const Default: Story = {
+const meta = {
+  title: 'Events/Event Card',
+  component: EventCardPresentational,
+  tags: ['autodocs'],
+  args: { event: sampleEvent },
   decorators: [
-    (Story: Story, context: any) => (
-      <div className="max-w-5xl">{context.args.loading ? <EventCardSkeleton /> : <Story />}</div>
+    (Story) => (
+      <div className="max-w-5xl">
+        <Story />
+      </div>
     ),
   ],
-  args: {
-    event: sampleEvent,
-    loading: false,
-  },
-};
+} satisfies Meta<typeof EventCardPresentational>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
 
 export const Loading: Story = {
   render: () => <EventCardSkeleton />,
 };
 
 export const RealFlyer: Story = {
-  decorators: [
-    (Story: Story) => (
-      <div className="max-w-5xl">
-        <Story />
-      </div>
-    ),
-  ],
   args: {
     event: {
       id: 'event2',
@@ -80,5 +71,27 @@ export const RealFlyer: Story = {
       canSave: true,
       isSaved: false,
     },
+  },
+};
+
+export const FlyerOpened: Story = {
+  parameters: {
+    // Keeps the open dialog from covering the docs page.
+    docs: { story: { inline: false, height: '600px' } },
+  },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('img', { name: sampleEvent.title }));
+    await expect(canvas.getByRole('dialog')).toBeVisible();
+  },
+};
+
+export const NoImage: Story = {
+  args: { event: { ...sampleEvent, imageUrl: null } },
+};
+
+export const SavingUnavailable: Story = {
+  args: { event: { ...sampleEvent, canSave: false } },
+  play: async ({ canvas }) => {
+    await expect(canvas.queryByRole('button', { name: /saved? event/i })).not.toBeInTheDocument();
   },
 };

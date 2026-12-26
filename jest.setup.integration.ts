@@ -8,9 +8,8 @@ beforeAll(async () => {
 });
 
 beforeEach(async () => {
-  await resetTestDbFast()
-})
-
+  await resetTestDbFast();
+});
 
 // Disconnect after all tests finish
 afterAll(async () => {
@@ -23,10 +22,6 @@ jest.mock('@/lib/auth/authGateway', () => ({
   deleteUser: jest.fn(),
 }));
 
-
-
 (AuthGateway.createSession as jest.Mock).mockResolvedValue({
   sessionCookie: 'sessionCookie',
 });
-
-

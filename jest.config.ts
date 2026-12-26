@@ -20,12 +20,7 @@ export default async (): Promise<Config> => {
     testEnvironment: 'jsdom',
     setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
     coveragePathIgnorePatterns: ['node_modules', '/src/app/generated/prisma/', '/src/lib/dal/'],
-    testPathIgnorePatterns: [
-      '/node_modules/',
-      '/app/generated/prisma/',
-      '/src/lib/auth/',
-      '/src/lib/dal/',
-    ],
+    testPathIgnorePatterns: ['/node_modules/', '/app/generated/prisma/'],
   })();
 
   const apiConfig = await createJestConfig({
@@ -47,6 +42,12 @@ export default async (): Promise<Config> => {
   })();
 
   // next/jest appends defaults when passed in, so override on the resolved config.
+  // HeroUI only ships ES modules, which Jest has to transform. The rest are next/jest's defaults.
+  unitConfig.transformIgnorePatterns = [
+    '/node_modules/(?!\\.pnpm/)(?!(@heroui|tailwind-variants|geist|next/dist/client|next/dist/shared/lib)/)',
+    '^.+\\.module\\.(css|sass|scss)$',
+  ];
+
   integrationConfig.transformIgnorePatterns = [
     '/node_modules/(?!.pnpm)(?!(geist|@prisma/client|@prisma/debug|@prisma/engines)/)',
     '/node_modules/.pnpm/(?!(geist|@prisma\\+client|@prisma\\+debug|@prisma\\+engines)@)',

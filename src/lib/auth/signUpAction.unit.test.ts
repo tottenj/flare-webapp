@@ -3,7 +3,6 @@ import { AuthErrors } from '../errors/authError';
 import { logger } from '../logger';
 import { AuthService } from '../services/authService/AuthService';
 import { signUpAction } from './signUpAction';
-import { expect } from '@jest/globals';
 import { RequiresCleanupError } from '@/lib/errors/CleanupError';
 
 jest.mock('../services/authService/AuthService');

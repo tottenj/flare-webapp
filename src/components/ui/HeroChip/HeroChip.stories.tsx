@@ -1,16 +1,26 @@
-import type { StoryObj, Meta } from '@storybook/react';
-
-import HeroChip from './HeroChip';
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { expect, fn } from 'storybook/test';
 import { TAG_COLORS, tagClasses } from '@/lib/types/TagColour';
+import HeroChip from './HeroChip';
 
-export default {
+const meta = {
+  title: 'UI/Hero Chip',
   component: HeroChip,
-  title: 'Ui/Hero Chip',
+  args: { children: 'Community' },
 } satisfies Meta<typeof HeroChip>;
 
-type Story = StoryObj<typeof HeroChip>;
+export default meta;
+type Story = StoryObj<typeof meta>;
 
+export const Default: Story = {};
 
+export const Removable: Story = {
+  args: { onClose: fn() },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Remove filter' }));
+    await expect(args.onClose).toHaveBeenCalledOnce();
+  },
+};
 
 export const AllTagColors: Story = {
   render: () => (

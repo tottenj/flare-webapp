@@ -1,6 +1,5 @@
 import { AuthErrors } from '../errors/authError';
 import AuthGateway from './authGateway';
-import { expect } from '@jest/globals';
 
 beforeAll(() => {
   jest.spyOn(console, 'error').mockImplementation(() => {});

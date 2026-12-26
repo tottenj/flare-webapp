@@ -1,10 +1,8 @@
-import SVGLogo from "../svglogo/SVGLogo";
+import SVGLogo from '../svglogo/SVGLogo';
 
-interface logoProps{
-    size: number
+interface logoProps {
+  size: number;
 }
-export default function Logo({size}: logoProps) {
-  return (
-    <SVGLogo size={size}/>
-  )
+export default function Logo({ size }: logoProps) {
+  return <SVGLogo size={size} />;
 }

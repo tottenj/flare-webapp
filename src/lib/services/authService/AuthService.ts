@@ -28,8 +28,8 @@ export class AuthService {
     }
   }
 
-  static async signIn(input: AuthTokenInput): Promise<{ sessionToken: string, uid: string }> {
-    const {sessionCookie, uid} = await AuthGateway.createSession(input.idToken);
+  static async signIn(input: AuthTokenInput): Promise<{ sessionToken: string; uid: string }> {
+    const { sessionCookie, uid } = await AuthGateway.createSession(input.idToken);
     return { sessionToken: sessionCookie, uid };
   }
 }

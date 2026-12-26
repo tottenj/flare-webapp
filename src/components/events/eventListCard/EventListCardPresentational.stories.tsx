@@ -1,53 +1,46 @@
-import type { StoryObj, Meta } from '@storybook/react';
-
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { expect, fn } from 'storybook/test';
+import SaveEventButtonPresentational from '@/components/buttons/saveEventButton/SaveEventButtonPresentational';
 import EventListCardPresentational from './EventListCardPresentational';
 import EventListCardSkeleton from './EventListCardSkeleton';
-import { render } from '@testing-library/react';
 
 const meta = {
-  component: EventListCardPresentational,
   title: 'Events/Event List Card',
+  component: EventListCardPresentational,
   tags: ['autodocs'],
-
-  argTypes: {
-    loading: {
-      control: 'boolean',
-    },
-  },
-} satisfies Meta<typeof EventListCardPresentational>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
   args: {
     eventId: 'event-123',
     title: 'Queer Trivia Night',
     category: 'SOCIAL',
     description: 'Join us for games, laughs, and community vibes.',
     ageRestriction: 'ALL_AGES',
-    startDate: '2026-02-15',
-    loading: false,
+    startDate: '2026-02-15T19:00:00Z',
   },
+} satisfies Meta<typeof EventListCardPresentational>;
 
-  render: (args: any) =>
-    args.loading ? <EventListCardSkeleton /> : <EventListCardPresentational {...args} />,
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('link', { name: 'Queer Trivia Night' })).toHaveAttribute(
+      'href',
+      expect.stringContaining('/event/event-123')
+    );
+  },
+};
+
+export const WithoutDescription: Story = {
+  args: { description: undefined },
 };
 
 export const Loading: Story = {
   render: () => <EventListCardSkeleton />,
 };
 
+// The actions appear when you hover over the card.
 export const WithActions: Story = {
   args: {
-    eventId: 'event-123',
-    title: 'Queer Trivia Night',
-    category: 'SOCIAL',
-    description: 'Join us for games, laughs, and community vibes.',
-    ageRestriction: 'ALL_AGES',
-    startDate: '2026-02-15',
-    loading: false,
-    actions: <div></div>,
+    actions: <SaveEventButtonPresentational filled={false} onClickAction={fn()} />,
   },
 };

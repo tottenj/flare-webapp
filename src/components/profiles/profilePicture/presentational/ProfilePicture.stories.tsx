@@ -1,26 +1,22 @@
-import type { StoryObj, Meta } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import ProfilePicture from './ProfilePicture';
-import ProfilePictureSkeleton from '@/components/profiles/profilePicture/presentational/ProfilePictureSkeleton';
+import ProfilePictureSkeleton from './ProfilePictureSkeleton';
 
-const meta: Meta<typeof ProfilePicture> = {
-  component: ProfilePicture,
+const meta = {
   title: 'UI/Profile Picture',
-  args: {
-    size: 200,
-    src: undefined,
-    loading: false,
-  },
-};
+  component: ProfilePicture,
+  args: { size: 200 },
+} satisfies Meta<typeof ProfilePicture>;
 
 export default meta;
+type Story = StoryObj<typeof meta>;
 
-type Story = StoryObj<typeof ProfilePicture>;
+export const Default: Story = {};
 
-export const Default: Story = {
-  render: (args: any) =>
-    args.loading ? <ProfilePictureSkeleton size={args.size} /> : <ProfilePicture {...args} />,
+export const WithPhoto: Story = {
+  args: { src: '/stockEvent.jpg' },
 };
 
 export const Loading: Story = {
-  render: (args: any) => <ProfilePictureSkeleton size={args.size} />,
+  render: ({ size }) => <ProfilePictureSkeleton size={size} />,
 };

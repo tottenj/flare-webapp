@@ -32,4 +32,3 @@ export const EVENT_CATEGORIES = Object.entries(EVENT_CATEGORY_META).map(([key, v
   key: key as EventCategory,
   ...value,
 }));
-

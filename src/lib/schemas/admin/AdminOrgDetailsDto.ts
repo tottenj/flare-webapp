@@ -20,7 +20,6 @@ export const AdminOrgDetailsSchema = z.object({
   orgName: z.string(),
   email: z.string(),
   location: z.string().nullable(),
-  profilePicPath: z.string().nullable(),
   socials: AdminOrgSocialsSchema.nullable(),
   proofs: z.array(AdminOrgProofSchema),
 });

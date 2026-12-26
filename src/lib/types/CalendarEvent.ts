@@ -6,7 +6,7 @@ interface CalendarEvent {
   type: string; // oklch(...) string
   ageGroup: string;
   startDate: string; // ISO string
-  endDate:string
+  endDate: string;
   location: {
     id: string;
     name?: string | null;

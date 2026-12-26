@@ -164,20 +164,6 @@ Cypress.Commands.add('loginUser', (email: string, password: string) => {
   });
 });
 
-Cypress.Commands.add('clientLogin', (email: string, password: string) => {
-  cy.window().its('auth').should('exist');
-
-  cy.window().then(async (win: any) => {
-    await win.signInWithEmailAndPassword(win.auth, email, password);
-  });
-
-  cy.window({ timeout: 10000 }).then((win: any) => {
-    const user = win.auth?.currentUser;
-    expect(user).to.not.be.null;
-    cy.log(`UID: ${user.uid}`);
-  });
-});
-
 Cypress.Commands.add('logoutUser', (): Cypress.Chainable => {
   return cy.request({
     method: 'POST',

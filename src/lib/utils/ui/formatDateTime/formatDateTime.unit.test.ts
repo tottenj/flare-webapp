@@ -1,5 +1,4 @@
 import { formatDateTime } from '@/lib/utils/ui/formatDateTime/formatDateTime';
-import { expect } from '@jest/globals';
 
 describe('formatDateTime', () => {
   it('formats ISO date correctly', () => {

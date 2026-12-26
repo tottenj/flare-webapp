@@ -5,6 +5,6 @@ export function mapUrlFiltersToUserEventFilters(filters: UserEventUrlFilter): Us
   return {
     category: filters.category,
     placeId: filters.placeId,
-    distance: filters.distance
+    distance: filters.distance,
   };
 }

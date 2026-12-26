@@ -1,6 +1,4 @@
-import { UserDomain } from "./UserDomain";
-import {expect} from "@jest/globals"
-
+import { UserDomain } from './UserDomain';
 
 describe('UserDomain.onSignUp', () => {
   it('creates a pending user with correct defaults', () => {

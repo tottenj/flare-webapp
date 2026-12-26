@@ -1,5 +1,4 @@
 import { parseZonedToISO, parseZonedToUTC } from '@/lib/utils/dateTime/dateTimeHelpers';
-import {expect} from "@jest/globals"
 
 describe('parseZonedToUTC', () => {
   it('correctly converts America/Toronto time to UTC', () => {
@@ -18,12 +17,11 @@ describe('parseZonedToUTC', () => {
   });
 });
 
-
 describe('parseZonedToISO', () => {
   it('returns correct ISO string and formatted time', () => {
     const input = '2026-02-26T18:00[America/Toronto]';
 
-    const result = parseZonedToISO(input, );
+    const result = parseZonedToISO(input);
 
     expect(result.isoDate).toBe('2026-02-26T23:00:00.000Z');
     expect(result.timeZone).toBe('America/Toronto');

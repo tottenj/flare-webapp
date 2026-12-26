@@ -1,13 +1,27 @@
-import { Button, ButtonProps } from '@heroui/react';
+import { buttonVariantClasses } from '@/components/buttons/buttonVariantClasses';
+import { Button } from '@heroui/react';
+import { cn } from '@heroui/styles';
+import type { ComponentProps } from 'react';
 
-interface HeroButtonProps extends ButtonProps {
-  children: React.ReactNode;
-}
+export type HeroButtonProps = ComponentProps<typeof Button>;
 
-export default function HeroButton({ children, className, ...props }: HeroButtonProps) {
+export default function HeroButton({
+  className,
+  variant = 'primary',
+  ...buttonProps
+}: HeroButtonProps) {
+  const variantClasses = buttonVariantClasses[variant];
+
   return (
-    <Button className={`transition-transform hover:scale-105 ${className ?? ''}`} {...props}>
-      {children}
-    </Button>
+    <Button
+      {...buttonProps}
+      variant={variant}
+      // Button only joins class names, so merge here to let className override the variant.
+      className={
+        typeof className === 'function'
+          ? (state) => cn(variantClasses, className(state)) ?? ''
+          : cn(variantClasses, className)
+      }
+    />
   );
 }

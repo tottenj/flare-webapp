@@ -1,40 +1,36 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { expect, fn } from 'storybook/test';
 import PrimaryButton from './PrimaryButton';
 
-const meta: Meta<typeof PrimaryButton> = {
+const meta = {
   title: 'Buttons/Primary Button',
   component: PrimaryButton,
-};
-
-export default meta;
-
-type Story = StoryObj<typeof PrimaryButton>;
-
-export const Default: Story = {
   args: {
     text: 'Submit',
-    type: 'button',
-    disabled: false,
-    styleOver: undefined,
     size: 'small',
-    action: undefined,
-    click: undefined,
-    form: '',
-    datacy: '',
-    state: 'initial',
+    click: fn(),
+  },
+} satisfies Meta<typeof PrimaryButton>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Submit' }));
+    await expect(args.click).toHaveBeenCalledOnce();
   },
 };
 
+// A disabled button shows a loader in place of its text.
 export const Disabled: Story = {
-  args: {
-    ...Default.args,
-    disabled: true,
+  args: { disabled: true },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('button')).toBeDisabled();
+    await expect(canvas.queryByText('Submit')).not.toBeInTheDocument();
   },
 };
 
 export const Full: Story = {
-  args: {
-    ...Default.args,
-    size: 'full',
-  },
+  args: { size: 'full' },
 };

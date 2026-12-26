@@ -3,7 +3,6 @@ import { createEventIntegration } from '../../factories/integration/event.factor
 import { createOrgIntegration } from '../../factories/integration/org.factory';
 import { createUserIntegration } from '../../factories/integration/user.factory';
 import { AuthenticatedUser } from '@/lib/types/AuthenticatedUser';
-import { expect } from '@jest/globals';
 import { prisma } from '../../../prisma/prismaClient';
 
 describe('saveEvent (integration)', () => {
@@ -12,11 +11,7 @@ describe('saveEvent (integration)', () => {
     const organization = await createOrgIntegration();
     const event = await createEventIntegration({ organizationId: organization.org.id });
 
-    const actor: AuthenticatedUser = {
-      userId: user.id,
-      firebaseUid: user.firebaseUid,
-    };
-    await EventService.saveEvent(event.id, actor, true);
+    await EventService.saveEvent(event.id, { userId: user.id, orgIds: [] }, true);
 
     const userProfile = await prisma.user.findUnique({
       where: { id: user.id },
@@ -33,12 +28,7 @@ describe('saveEvent (integration)', () => {
     const event = await createEventIntegration({ organizationId: organization.org.id });
     const user = await createUserIntegration({ savedEvents: { create: { eventId: event.id } } });
 
-    const actor: AuthenticatedUser = {
-      userId: user.id,
-      firebaseUid: user.firebaseUid,
-    };
-
-    await EventService.saveEvent(event.id, actor, false);
+    await EventService.saveEvent(event.id, { userId: user.id, orgIds: [] }, false);
 
     const userProfile = await prisma.user.findUnique({
       where: { id: user.id },
@@ -51,11 +41,8 @@ describe('saveEvent (integration)', () => {
 
   it('throws if event does not exist', async () => {
     const user = await createUserIntegration();
-    const actor: AuthenticatedUser = {
-      userId: user.id,
-      firebaseUid: user.firebaseUid,
-    };
-    await expect(EventService.saveEvent('non-existent-event-id', actor, true)).rejects.toThrow(
+    const viewer = { userId: user.id, orgIds: [] };
+    await expect(EventService.saveEvent('non-existent-event-id', viewer, true)).rejects.toThrow(
       expect.objectContaining({
         code: 'EVENT_NOT_FOUND',
       })
@@ -66,13 +53,9 @@ describe('saveEvent (integration)', () => {
     const organization = await createOrgIntegration();
     const event = await createEventIntegration({ organizationId: organization.org.id });
 
-    const actor = {
-      orgId: organization.org.id,
-      userId: organization.user.id,
-      firebaseUid: organization.user.firebaseUid,
-    };
+    const viewer = { userId: organization.user.id, orgIds: [organization.org.id] };
 
-    await expect(EventService.saveEvent(event.id, actor, true)).rejects.toThrow(
+    await expect(EventService.saveEvent(event.id, viewer, true)).rejects.toThrow(
       expect.objectContaining({
         code: 'CANNOT_SAVE_OWN_EVENT',
       })

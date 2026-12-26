@@ -1,36 +1,69 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Autocomplete, AutocompleteItem } from '@heroui/react';
 import { useAsyncList } from '@react-stately/data';
-import { LocationInput } from '@/lib/schemas/LocationInputSchema';
+import type { ReactNode } from 'react';
+import type { LocationInput } from '@/lib/schemas/LocationInputSchema';
+import HeroAutocomplete, {
+  type HeroAutocompleteOption,
+} from '@/components/inputs/hero/autocomplete/HeroAutocomplete';
 
-interface placeOption {
+interface PlaceOption {
   label: string;
   value: string;
 }
 
-interface placeSearchProps {
+type GetPlaces = typeof import('@/lib/utils/places/getPlaces/getPlaces').default;
+type GetPlaceDetails =
+  typeof import('@/lib/utils/places/getPlaceDetails/getPlaceDetails').getPlaceDetails;
+
+interface PlaceSearchProps {
   label?: string;
+  description?: ReactNode;
   required?: boolean;
+  isInvalid?: boolean;
+  errorMessage?: string;
   z?: string;
   value?: LocationInput | null;
   onChange: (location: LocationInput) => void;
+  onClear?: () => void;
 }
 
 export default function PlaceSearch({
   label,
+  description,
   required = true,
+  isInvalid,
+  errorMessage,
   z,
   value,
   onChange,
-}: placeSearchProps) {
+  onClear,
+}: PlaceSearchProps) {
   const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
-  const [getPlaces, setGetPlaces] = useState<null | Function>(null);
-  const [getPlaceDetails, setGetPlaceDetails] = useState<null | Function>(null);
-  const [locationSelect, setLocationSelect] = useState<null | LocationInput>(value ?? null);
-  const [selectedKey, setSelectedKey] = useState<string | null>(value?.placeId ?? null);
+  const [getPlaces, setGetPlaces] = useState<GetPlaces | null>(null);
+  const [getPlaceDetails, setGetPlaceDetails] = useState<GetPlaceDetails | null>(null);
+  const [locationSelect, setLocationSelect] = useState<LocationInput | null>(value ?? null);
+  const [selectedKey, setSelectedKey] = useState<string | null>(
+    value ? JSON.stringify(value) : null
+  );
   const [selectedLabel, setSelectedLabel] = useState<string>(value?.address ?? '');
+
+  const list = useAsyncList<PlaceOption>({
+    async load({ filterText }) {
+      if (!getPlaces || !filterText) return { items: [] };
+      const requestId = Date.now();
+      return {
+        items: await getPlaces(
+          filterText,
+          requestId,
+          requestId,
+          userLocation?.lat,
+          userLocation?.lng
+        ),
+      };
+    },
+  });
 
   // Get user location once
   useEffect(() => {
@@ -68,7 +101,7 @@ export default function PlaceSearch({
   useEffect(() => {
     if (value) {
       setLocationSelect(value);
-      setSelectedKey(value.placeId);
+      setSelectedKey(JSON.stringify(value));
       setSelectedLabel(value.address);
       list.setFilterText(value.address);
       return;
@@ -80,32 +113,43 @@ export default function PlaceSearch({
     list.setFilterText('');
   }, [value]);
 
-  // Async list for autocomplete
-  let list = useAsyncList<placeOption>({
-    async load({ filterText }) {
-      if (!getPlaces || !filterText) return { items: [] };
-      const suggestions = await getPlaces(
-        filterText,
-        Date.now(),
-        Date.now(),
-        userLocation?.lat,
-        userLocation?.lng
-      );
-      return { items: suggestions };
-    },
-  });
+  function handleSearchValueChange(searchValue: string) {
+    list.setFilterText(searchValue);
+    if (searchValue !== selectedLabel) {
+      const hadSelection = locationSelect !== null;
+      setLocationSelect(null);
+      setSelectedKey(null);
+      setSelectedLabel('');
+      if (hadSelection) onClear?.();
+    }
+  }
 
-  async function handleSelection(key: React.Key | null) {
-    if (!key || !getPlaceDetails) return;
+  async function handleSelection(key: string | null) {
+    if (!key) {
+      setLocationSelect(null);
+      setSelectedKey(null);
+      setSelectedLabel('');
+      onClear?.();
+      return;
+    }
+
+    if (locationSelect && key === JSON.stringify(locationSelect)) return;
+    if (!getPlaceDetails) return;
     const selected = list.items.find((item) => item.value === key);
     if (!selected) return;
 
-    setSelectedKey(String(key));
+    setSelectedKey(selected.value);
     setSelectedLabel(selected.label);
     list.setFilterText(selected.label);
 
     const place = await getPlaceDetails(selected.value);
-    if (!place || !place.place.location) return;
+    if (!place?.place.location) {
+      setLocationSelect(null);
+      setSelectedKey(null);
+      setSelectedLabel('');
+      onClear?.();
+      return;
+    }
 
     const location: LocationInput = {
       placeId: place.place.id,
@@ -116,44 +160,38 @@ export default function PlaceSearch({
     };
 
     setLocationSelect(location);
+    setSelectedKey(JSON.stringify(location));
     onChange(location);
+  }
+
+  const options: HeroAutocompleteOption[] = list.items.map((item) => ({
+    id: item.value,
+    label: item.label,
+  }));
+  if (selectedKey && !options.some((option) => option.id === selectedKey)) {
+    options.unshift({
+      id: selectedKey,
+      label: locationSelect?.address ?? selectedLabel,
+    });
   }
 
   return (
     <>
-      <Autocomplete
-        required={required}
-        label={label ? label : 'Select Location'}
+      <HeroAutocomplete
+        label={label}
+        name={locationSelect ? 'location' : undefined}
         placeholder="Type to search..."
-        inputValue={list.filterText}
-        isLoading={list.isLoading}
-        items={list.items}
-        variant="flat"
-        data-cy={'location-input'}
+        description={description}
+        isInvalid={isInvalid}
+        errorMessage={errorMessage}
+        searchValue={list.filterText}
         selectedKey={selectedKey}
-        onInputChange={(val) => {
-          list.setFilterText(val);
-          if (val === selectedLabel) {
-            return;
-          }
-          setSelectedKey(null);
-          setSelectedLabel('');
-          setLocationSelect(null);
-        }}
-        onSelectionChange={handleSelection}
-        radius="sm"
-        classNames={{
-          popoverContent: 'rounded-none',
-          listbox: 'outline-none focus:outline-none',
-        }}
-      >
-        {(item) => (
-          <AutocompleteItem key={item.value} className="capitalize">
-            {item.label}
-          </AutocompleteItem>
-        )}
-      </Autocomplete>
-      <input type="hidden" name="location" value={JSON.stringify(locationSelect)} />
+        options={options}
+        required={required}
+        isLoading={list.isLoading}
+        onSearchValueChange={handleSearchValueChange}
+        onSelectionChange={(key) => void handleSelection(key)}
+      />
     </>
   );
 }

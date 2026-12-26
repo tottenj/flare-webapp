@@ -14,7 +14,7 @@ export interface primaryButtonProps {
   form?: string;
   datacy?: string;
   state?: 'initial' | 'hover' | 'tap';
-  centered?:boolean
+  centered?: boolean;
 }
 
 export default function PrimaryButton({
@@ -28,7 +28,7 @@ export default function PrimaryButton({
   form,
   datacy,
   state,
-  centered
+  centered,
 }: primaryButtonProps) {
   const sizeClass = {
     full: 'w-full',
@@ -36,8 +36,6 @@ export default function PrimaryButton({
     medium: 'w-1/2',
     small: 'w-1/4',
   }[size];
-
-
 
   const buttonVariants = {
     initial: { scale: 1 },
@@ -58,7 +56,7 @@ export default function PrimaryButton({
       style={styleOver}
       type={type}
       disabled={disabled}
-      className={`relative overflow-hidden ${sizeClass} ${centered ? "ml-auto mr-auto" : ""} font-nunito bg-primary mt-4 cursor-pointer rounded-full px-6 py-3 font-bold text-white max-w-11/12`}
+      className={`relative overflow-hidden ${sizeClass} ${centered ? 'mr-auto ml-auto' : ''} font-nunito bg-primary mt-4 max-w-11/12 cursor-pointer rounded-full px-6 py-3 font-bold text-white`}
       variants={buttonVariants}
       initial="initial"
       whileHover="hover"
@@ -69,10 +67,12 @@ export default function PrimaryButton({
       <motion.span
         variants={gradientVariants}
         transition={{ duration: 0.2, ease: 'easeOut' }}
-        className="absolute inset-0 origin-left bg-gradient-to-r from-pink-500 via-red-500 to-orange-500 pointer-events-none"
+        className="pointer-events-none absolute inset-0 origin-left bg-gradient-to-r from-pink-500 via-red-500 to-orange-500"
         style={{ transformOrigin: 'left', zIndex: 20 }}
       />
-      <span className="relative z-30">{disabled ? <GeneralLoader color='white' size="30px" /> : text}</span>
+      <span className="relative z-30">
+        {disabled ? <GeneralLoader color="white" size="30px" /> : text}
+      </span>
     </motion.button>
   );
 }

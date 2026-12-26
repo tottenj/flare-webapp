@@ -50,10 +50,9 @@ export default defineConfig({
     baseUrl: 'http://localhost:3000',
     chromeWebSecurity: false,
   },
+  // Only for the database tasks above. Values the tests use live in cypress/support/commands/env.ts.
   env: {
-    FIREBASE_AUTH_EMULATOR_HOST: '127.0.0.1:9099',
-    FIRESTORE_EMULATOR_HOST: '127.0.0.1:8080',
-    FIREBASE_STORAGE_EMULATOR_HOST: '127.0.0.1:9199',
+    DATABASE_URL: 'postgresql://test:tester@localhost:5434/flare_test?schema=public',
   },
   video: true,
   videosFolder: 'reports/cypress/videos',

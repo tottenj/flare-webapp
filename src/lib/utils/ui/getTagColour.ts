@@ -1,4 +1,4 @@
-import { TAG_COLORS, TagColor } from "@/lib/types/TagColour";
+import { TAG_COLORS, TagColor } from '@/lib/types/TagColour';
 
 export function getTagColor(tagKey: string): TagColor {
   let hash = 0;

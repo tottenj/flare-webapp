@@ -1,16 +1,13 @@
-import type { StoryObj, Meta } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import BaseSkeleton from './BaseSkeleton';
 
-import BaseSkeleton  from './BaseSkeleton';
-
-export default {
-  component: BaseSkeleton,
+const meta = {
   title: 'UI/Skeletons/BaseSkeleton',
+  component: BaseSkeleton,
+  args: { className: 'w-48 h-48' },
 } satisfies Meta<typeof BaseSkeleton>;
 
-type Story = StoryObj<typeof BaseSkeleton>;
+export default meta;
+type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  args: {
-    className: 'w-48 h-48',
-  },
-};
+export const Default: Story = {};

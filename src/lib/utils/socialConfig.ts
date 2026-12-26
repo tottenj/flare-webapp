@@ -1,6 +1,5 @@
 import { ProofPlatform } from '@/lib/domain/ProofPlatform';
 
-
 export const SOCIAL_CONFIG = {
   instagram: {
     label: 'Instagram',

@@ -1,5 +1,4 @@
 import { renderHook, act } from '@testing-library/react';
-import { expect } from '@jest/globals';
 import { toast } from 'react-toastify';
 import { ClientError } from '@/lib/errors/clientErrors/ClientError';
 import useFileMap from '@/lib/hooks/useFileMap/useFileMap';
@@ -70,7 +69,7 @@ describe('useFileMap', () => {
   });
 
   it('handles unknown errors with specific message', async () => {
-    const error = new Error("Thrown Error")
+    const error = new Error('Thrown Error');
     const onFileChange = jest.fn().mockRejectedValue(error);
     const { result } = renderHook(() =>
       useFileMap({
@@ -84,8 +83,8 @@ describe('useFileMap', () => {
     });
 
     expect(toast.error).toHaveBeenCalledWith('Sorry Something Went Wrong Please Try Again Later');
-    expect(result.current.files.avatar).toBeNull()
-    expect(result.current.isBusy).toBe(false)
+    expect(result.current.files.avatar).toBeNull();
+    expect(result.current.isBusy).toBe(false);
   });
 
   it('clear() resets files to initial state', () => {

@@ -10,9 +10,7 @@ const MainModal = ((props: MainModalProps) => {
 }) as MainModalComponent;
 
 MainModal.Trigger = ({ children }) => (
-  <MainModalTrigger __mainModalTrigger>
-    {children}
-  </MainModalTrigger>
+  <MainModalTrigger __mainModalTrigger>{children}</MainModalTrigger>
 );
 
 export type { MainModalProps, ForwardedModalProps } from './MainModalClient';

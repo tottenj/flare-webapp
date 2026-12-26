@@ -25,7 +25,6 @@ before(() => {
   cy.seedStorageEmulator();
 });
 
-
 Cypress.on('uncaught:exception', (err) => {
   if (err.message.includes('Performance') || err.message.includes('negative time stamp')) {
     return false;

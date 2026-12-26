@@ -35,6 +35,36 @@ jobs:
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
 
+  type-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.18.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Creates the route types (PageProps, LayoutProps) that a fresh checkout doesn't have.
+      - run: pnpm exec next typegen
+      - run: pnpm run type-check
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.18.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run lint
+
   unit-tests:
     runs-on: ubuntu-latest
     steps:
@@ -127,7 +157,6 @@ jobs:
       FIRESTORE_EMULATOR_HOST: '127.0.0.1:8080'
       FIREBASE_STORAGE_EMULATOR_HOST: '127.0.0.1:9199'
       FUNCTIONS_URL: 'http://127.0.0.1:5001'
-      INTERNAL_API_KEY: '4d522cbb22ae4ad19fe69211623a3a6bf8e9c098a16593b0ca0e0c0359c6f2d0'
 
     steps:
       - uses: actions/checkout@v4
@@ -175,8 +204,6 @@ jobs:
       FIREBASE_STORAGE_EMULATOR_HOST: 127.0.0.1:9199
       STORAGE_EMULATOR_HOST: 127.0.0.1:9199
 
-      INTERNAL_API_KEY: 4d522cbb22ae4ad19fe69211623a3a6bf8e9c098a16593b0ca0e0c0359c6f2d0
-
       NEXT_PUBLIC_USE_PLACES_MOCK: true
       NEXT_DISABLE_FAST_REFRESH: true
       NEXT_TELEMETRY_DISABLED: 1
@@ -193,6 +220,14 @@ jobs:
       NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID: 'G-JR9NDGTPV9'
 
     steps:
+      # The app and the emulated functions must share a key. This one only lives for this run.
+      - name: Generate internal API key
+        run: |
+          KEY=$(openssl rand -hex 32)
+          echo "::add-mask::$KEY"
+          echo "INTERNAL_API_KEY=$KEY" >> "$GITHUB_ENV"
+          echo "INTERNAL_API_KEY_DEV=$KEY" >> "$GITHUB_ENV"
+
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
         with:
