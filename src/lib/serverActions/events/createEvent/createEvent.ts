@@ -8,6 +8,7 @@ import { CreateEvent, CreateEventSchema } from '@/lib/schemas/event/createEventF
 import ImageService from '@/lib/services/imageService/ImageService';
 import { EventService } from '@/lib/services/eventService/eventService';
 import { UserContextService } from '@/lib/services/userContextService/userContextService';
+import isOwnEventImagePath from '@/lib/storage/isOwnEventImagePath';
 import { ActionResult } from '@/lib/types/responses/ActionResult';
 import { updateTag } from 'next/cache';
 import z from 'zod';
@@ -22,7 +23,7 @@ export default async function createEvent(
   if (!sanitized.success) {
     const fieldErrors = extractFieldErrors(z.treeifyError(sanitized.error));
     const possiblePath = input.image?.storagePath;
-    if (possiblePath && possiblePath.startsWith(`events/${actor.firebaseUid}`)) {
+    if (possiblePath && isOwnEventImagePath(possiblePath, actor.firebaseUid)) {
       await ImageService.deleteByStoragePath(possiblePath).catch((error) => {
         logger.error('STORAGE_ERROR', { error });
       });

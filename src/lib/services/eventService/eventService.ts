@@ -24,6 +24,7 @@ import { EventErrors } from '@/lib/errors/eventErrors/EventErrors';
 import { EditEventData } from '@/lib/schemas/event/editEventDataSchema';
 import { EditEventInput } from '@/lib/schemas/event/editEventInputSchema';
 import { logger } from '@/lib/logger';
+import isOwnEventImagePath from '@/lib/storage/isOwnEventImagePath';
 import { AuthenticatedUser } from '@/lib/types/AuthenticatedUser';
 import {
   EventFilterDataDto,
@@ -50,7 +51,7 @@ export class EventService {
   static async createEvent(authenticatedUser: AuthenticatedOrganization, eventData: CreateEvent) {
     if (!EventPermission.canCreate(authenticatedUser)) throw AuthErrors.Unauthorized();
     ensure(
-      eventData.image.storagePath.startsWith(`events/${authenticatedUser.firebaseUid}`),
+      isOwnEventImagePath(eventData.image.storagePath, authenticatedUser.firebaseUid),
       AuthErrors.Unauthorized()
     );
     try {
@@ -197,7 +198,7 @@ export class EventService {
 
       if (eventData.image && eventData.image.isNew) {
         ensure(
-          eventData.image.metadata.storagePath.startsWith(`events/${actor.firebaseUid}`),
+          isOwnEventImagePath(eventData.image.metadata.storagePath, actor.firebaseUid),
           AuthErrors.Unauthorized()
         );
         const imageAsset = await imageAssetDal.create(eventData.image.metadata, tx);
