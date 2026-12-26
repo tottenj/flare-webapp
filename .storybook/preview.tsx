@@ -3,9 +3,8 @@ import { sb } from 'storybook/test';
 import '../src/app/globals.css';
 import './fonts.css';
 
-// Each of these uses the file of the same name in the __mocks__ folder beside it.
+// Uses the file of the same name in the __mocks__ folder beside it.
 sb.mock(import('../src/lib/firebase/auth/configs/clientApp.ts'));
-sb.mock(import('../src/components/profiles/profilePicture/ProfilePictureContainer.tsx'));
 
 type Theme = 'light' | 'dark';
 

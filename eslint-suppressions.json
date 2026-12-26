@@ -97,11 +97,6 @@
       "count": 5
     }
   },
-  "src/components/profiles/profilePicture/presentational/ProfilePicture.tsx": {
-    "prefer-const": {
-      "count": 1
-    }
-  },
   "src/components/ui/HeroDropdown/HeroDropdown.unit.test.tsx": {
     "testing-library/no-node-access": {
       "count": 1
