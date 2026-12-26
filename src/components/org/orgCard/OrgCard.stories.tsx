@@ -13,7 +13,6 @@ export const Default: Story = {
   args: {
     name: 'Flare Community Center',
     location: 'Chicago, IL',
-    profilePicturePath: null,
     href: '/admin/org/org_123',
   },
 };

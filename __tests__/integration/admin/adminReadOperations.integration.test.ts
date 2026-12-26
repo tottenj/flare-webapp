@@ -32,13 +32,11 @@ describe('AdminService admin read operations (integration)', () => {
             id: olderPending.org.id,
             orgName: 'Older Pending',
             location: olderPending.location.address,
-            profilePicPath: null,
           }),
           expect.objectContaining({
             id: newerPending.org.id,
             orgName: 'Newer Pending',
             location: newerPending.location.address,
-            profilePicPath: null,
           }),
         ])
       );
@@ -72,7 +70,6 @@ describe('AdminService admin read operations (integration)', () => {
         orgName: 'Pending Detail Org',
         email: user.email,
         location: location.address,
-        profilePicPath: null,
         socials: null,
         proofs: [],
       });

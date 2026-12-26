@@ -18,12 +18,7 @@ export default function AdminOrgPresentational({
 
   return (
     <div data-cy="admin-org-details" className="flex flex-col gap-6 p-2">
-      <OrgCard
-        name={org.orgName}
-        location={org.location}
-        profilePicturePath={org.profilePicPath}
-        dataCy="admin-org-details-card"
-      />
+      <OrgCard name={org.orgName} location={org.location} dataCy="admin-org-details-card" />
       <div data-cy="admin-org-contact-section">
         <h2 className="text-xl font-semibold">Contact</h2>
         <p data-cy="admin-org-contact-email">{org.email}</p>

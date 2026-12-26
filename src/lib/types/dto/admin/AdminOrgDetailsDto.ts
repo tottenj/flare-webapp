@@ -20,25 +20,6 @@ export const adminOrgRowInclude = {
       },
     },
   },
-  members: {
-    where: { role: 'OWNER' },
-    take: 1,
-    select: {
-      user: {
-        select: {
-          profilePic: {
-            select: {
-              imageAsset: {
-                select: {
-                  storagePath: true,
-                },
-              },
-            },
-          },
-        },
-      },
-    },
-  },
   socials: {
     select: {
       facebookHandle: true,
@@ -55,7 +36,6 @@ export function mapAdminOrgRowToDto(row: AdminOrgRow): AdminOrgDetailsDto {
     orgName: row.orgName,
     email: row.email,
     location: row.location?.address ?? null,
-    profilePicPath: row.members[0]?.user.profilePic?.imageAsset.storagePath ?? null,
     socials: row.socials
       ? {
           facebookHandle: row.socials.facebookHandle ?? null,

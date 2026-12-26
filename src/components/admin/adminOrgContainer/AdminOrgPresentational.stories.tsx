@@ -9,7 +9,6 @@ const mockOrg: AdminOrgDetailsViewModel = {
   orgName: 'Flare Community',
   email: 'admin@flare.test',
   location: 'Chicago, IL',
-  profilePicPath: null,
   socials: {
     instagramHandle: '@flarecommunity',
     facebookHandle: null,
