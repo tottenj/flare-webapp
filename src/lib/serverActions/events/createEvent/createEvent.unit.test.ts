@@ -11,6 +11,7 @@ import { ActionResult } from '@/lib/types/responses/ActionResult';
 import { PRICE_TYPE } from '@/lib/types/PriceType';
 import { expect } from '@jest/globals';
 import { AgeRestriction, EventCategory } from '#prisma/generated/enums';
+import { authOrgFactory } from '../../../../../__tests__/factories/auth/authOrg.factory';
 
 jest.mock('@/lib/services/userContextService/userContextService', () => ({
   __esModule: true,
@@ -63,40 +64,41 @@ describe('createEvent', () => {
     ticketLink: 'https://example.com/tickets',
   };
 
-  const ctx = {
-    user: {
-      id: 'userId',
-      firebaseUid: 'uid123',
-    },
-    profile: {
-      orgProfile: {
-        id: 'orgId',
-      },
-    },
-  };
+  const orgId = 'org-1';
+  const actor = authOrgFactory({ orgId, firebaseUid: 'uid123', role: 'EDITOR' });
 
   beforeEach(() => {
     jest.clearAllMocks();
-    (UserContextService.requireOrg as jest.Mock).mockResolvedValue(ctx);
+    (UserContextService.requireOrg as jest.Mock).mockResolvedValue({ actor });
   });
 
-  it('successfully creates an event', async () => {
-    const result = await createEvent(input);
+  it('creates the event for the given organization', async () => {
+    const result = await createEvent(orgId, input);
 
     expect(result).toEqual({ ok: true, data: null });
-    expect(EventService.createEvent).toHaveBeenCalledWith(
-      { userId: 'userId', firebaseUid: 'uid123', orgId: 'orgId' },
-      input
-    );
+    expect(UserContextService.requireOrg).toHaveBeenCalledWith(orgId);
+    expect(EventService.createEvent).toHaveBeenCalledWith(actor, input);
     expect(updateTag).toHaveBeenCalledWith('public-events');
   });
 
+  it('does nothing when the user is not a member of the organization', async () => {
+    (UserContextService.requireOrg as jest.Mock).mockRejectedValueOnce(
+      new Error('redirect:/dashboard')
+    );
+
+    await expect(createEvent('org-2', input)).rejects.toThrow('redirect:/dashboard');
+
+    expect(EventService.createEvent).not.toHaveBeenCalled();
+    expect(ImageService.deleteByStoragePath).not.toHaveBeenCalled();
+    expect(updateTag).not.toHaveBeenCalled();
+  });
+
   it('accepts empty ticketLink input and normalizes it to undefined', async () => {
-    const result = await createEvent({ ...input, ticketLink: '' });
+    const result = await createEvent(orgId, { ...input, ticketLink: '' });
 
     expect(result).toEqual({ ok: true, data: null });
     expect(EventService.createEvent).toHaveBeenCalledWith(
-      { userId: 'userId', firebaseUid: 'uid123', orgId: 'orgId' },
+      actor,
       expect.objectContaining({ ticketLink: undefined })
     );
   });
@@ -104,7 +106,7 @@ describe('createEvent', () => {
   it('returns invalid input failure and deletes uploaded image when owned by user', async () => {
     const invalidInput = { ...input, eventName: '' };
 
-    const result = await createEvent(invalidInput);
+    const result = await createEvent(orgId, invalidInput);
 
     expect(result.ok).toBe(false);
     expect(expectFail(result as ActionResult<null>).code).toBe('INVALID_INPUT');
@@ -120,7 +122,7 @@ describe('createEvent', () => {
       image: { ...input.image, storagePath: 'invalid_path/image.jpg' },
     };
 
-    const result = await createEvent(invalidInput);
+    const result = await createEvent(orgId, invalidInput);
 
     expect(result.ok).toBe(false);
     expect(expectFail(result as ActionResult<null>).code).toBe('INVALID_INPUT');
@@ -131,7 +133,7 @@ describe('createEvent', () => {
     (ImageService.deleteByStoragePath as jest.Mock).mockRejectedValue(new Error('Deletion failed'));
     const invalidInput = { ...input, eventName: '' };
 
-    const result = await createEvent(invalidInput);
+    const result = await createEvent(orgId, invalidInput);
 
     expect(result.ok).toBe(false);
     expect(expectFail(result as ActionResult<null>).code).toBe('INVALID_INPUT');
@@ -144,7 +146,7 @@ describe('createEvent', () => {
   it('handles unknown event creation error', async () => {
     (EventService.createEvent as jest.Mock).mockRejectedValue(new Error('Creation failed'));
 
-    const error = expectFail(await createEvent(input));
+    const error = expectFail(await createEvent(orgId, input));
 
     expect(error.code).toBe('UNKNOWN');
     expect(updateTag).not.toHaveBeenCalled();
@@ -154,7 +156,7 @@ describe('createEvent', () => {
     const error = new MoneyError('Money error occurred');
     (EventService.createEvent as jest.Mock).mockRejectedValueOnce(error);
 
-    const result = expectFail(await createEvent(input));
+    const result = expectFail(await createEvent(orgId, input));
 
     expect(result.code).toBe('MONEY_ERROR');
   });
@@ -163,7 +165,7 @@ describe('createEvent', () => {
     const error = EventErrors.UnableToFetchEvents();
     (EventService.createEvent as jest.Mock).mockRejectedValueOnce(error);
 
-    const result = expectFail(await createEvent(input));
+    const result = expectFail(await createEvent(orgId, input));
 
     expect(result.code).toBe('UNABLE_TO_FETCH_EVENTS');
   });

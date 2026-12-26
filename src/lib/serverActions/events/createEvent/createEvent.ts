@@ -12,14 +12,17 @@ import { ActionResult } from '@/lib/types/responses/ActionResult';
 import { updateTag } from 'next/cache';
 import z from 'zod';
 
-export default async function createEvent(input: CreateEvent): Promise<ActionResult<null>> {
-  const ctx = await UserContextService.requireOrg();
+export default async function createEvent(
+  orgId: string,
+  input: CreateEvent
+): Promise<ActionResult<null>> {
+  const { actor } = await UserContextService.requireOrg(orgId);
   const sanitized = CreateEventSchema.safeParse(input);
 
   if (!sanitized.success) {
     const fieldErrors = extractFieldErrors(z.treeifyError(sanitized.error));
     const possiblePath = input.image?.storagePath;
-    if (possiblePath && possiblePath.startsWith(`events/${ctx.user.firebaseUid}`)) {
+    if (possiblePath && possiblePath.startsWith(`events/${actor.firebaseUid}`)) {
       await ImageService.deleteByStoragePath(possiblePath).catch((error) => {
         logger.error('STORAGE_ERROR', { error });
       });
@@ -28,10 +31,7 @@ export default async function createEvent(input: CreateEvent): Promise<ActionRes
   }
 
   try {
-    await EventService.createEvent(
-      { userId: ctx.user.id, firebaseUid: ctx.user.firebaseUid, orgId: ctx.profile.orgProfile?.id },
-      sanitized.data
-    );
+    await EventService.createEvent(actor, sanitized.data);
     updateTag('public-events');
   } catch (error) {
     if (error instanceof AppError) {
