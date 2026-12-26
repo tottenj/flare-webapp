@@ -20,7 +20,7 @@ export default async function Page({
   const searchRaw = await searchParams;
   const search = EventModalSearchParamsSchema.safeParse(searchRaw);
   const returnTo = search.success ? search.data.returnTo : undefined;
-  const ctx = await UserContextService.requireNone();
+  const ctx = await UserContextService.getContext();
   const actor: AuthenticatedOrganization | undefined = ctx?.profile.orgProfile
     ? {
         orgId: ctx.profile.orgProfile.id,

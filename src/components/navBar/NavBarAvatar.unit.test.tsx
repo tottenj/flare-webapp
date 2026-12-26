@@ -7,7 +7,7 @@ import { signOutUser } from '@/lib/firebase/auth/signOutUser';
 import NavBarAvatar from './NavBarAvatar';
 
 jest.mock('@/lib/services/userContextService/userContextService', () => ({
-  UserContextService: { requireNone: jest.fn() },
+  UserContextService: { getContext: jest.fn() },
 }));
 
 jest.mock('@/lib/services/imageService/ImageService', () => ({
@@ -38,9 +38,9 @@ jest.mock('@heroui/react', () => {
 
 describe('NavBarAvatar', () => {
   it('renders the signed-in avatar inside the account trigger', async () => {
-    jest.mocked(UserContextService.requireNone).mockResolvedValue({
+    jest.mocked(UserContextService.getContext).mockResolvedValue({
       user: { email: 'jane.doe@example.com', profilePic: null },
-    } as Awaited<ReturnType<typeof UserContextService.requireNone>>);
+    } as Awaited<ReturnType<typeof UserContextService.getContext>>);
 
     render(await NavBarAvatar());
 
@@ -65,7 +65,7 @@ describe('NavBarAvatar', () => {
   });
 
   it('renders the anonymous avatar without a dropdown', async () => {
-    jest.mocked(UserContextService.requireNone).mockResolvedValue(null);
+    jest.mocked(UserContextService.getContext).mockResolvedValue(null);
 
     render(await NavBarAvatar());
 

@@ -4,7 +4,7 @@ import ProfilePictureContainer from '@/components/profiles/profilePicture/Profil
 import { UserContextService } from '@/lib/services/userContextService/userContextService';
 
 export default async function UserProfilePicture({size}: {size:number}) {
-  const ctx = await UserContextService.requireNone();
+  const ctx = await UserContextService.getContext();
   const profilePic = ctx?.user.profilePic ?? null;
 
 

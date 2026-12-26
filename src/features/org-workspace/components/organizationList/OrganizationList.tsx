@@ -24,7 +24,7 @@ const STATUS_CHIP: Record<
  * Renders nothing when the user has no organizations.
  */
 export default async function OrganizationList() {
-  const ctx = await UserContextService.requireNone();
+  const ctx = await UserContextService.getContext();
   if (!ctx || ctx.organizationMemberships.length === 0) return null;
 
   return (

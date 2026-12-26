@@ -37,7 +37,8 @@ export class UserContextService {
     });
   });
 
-  static async requireNone(): Promise<GetUserContext | null> {
+  /** Returns null when signed out, instead of redirecting. */
+  static async getContext(): Promise<GetUserContext | null> {
     return await this.resolve();
   }
 

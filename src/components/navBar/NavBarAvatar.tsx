@@ -8,7 +8,7 @@ import NavBarAvatarDropdown from './NavBarAvatarDropdown';
 import Link from 'next/link';
 
 export default async function NavBarAvatar() {
-  const context = await UserContextService.requireNone();
+  const context = await UserContextService.getContext();
   if (!context) {
     return (
       <Link href={"/signin"}>

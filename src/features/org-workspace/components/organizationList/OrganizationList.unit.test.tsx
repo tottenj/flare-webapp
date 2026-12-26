@@ -6,14 +6,14 @@ import { UserContextService } from '@/lib/services/userContextService/userContex
 import OrganizationList from './OrganizationList';
 
 jest.mock('@/lib/services/userContextService/userContextService', () => ({
-  UserContextService: { requireNone: jest.fn() },
+  UserContextService: { getContext: jest.fn() },
 }));
 
 jest.mock('@heroui/react', () => ({
   Chip: ({ children }: { children?: ReactNode }) => <span>{children}</span>,
 }));
 
-const requireNone = UserContextService.requireNone as jest.Mock;
+const getContext = UserContextService.getContext as jest.Mock;
 
 function membership(id: string, orgName: string, status: string) {
   return { role: 'OWNER', organization: { id, orgName, status, locationId: null } };
@@ -21,7 +21,7 @@ function membership(id: string, orgName: string, status: string) {
 
 describe('OrganizationList', () => {
   it('links to each workspace and shows its status', async () => {
-    requireNone.mockResolvedValue({
+    getContext.mockResolvedValue({
       organizationMemberships: [
         membership('org-1', 'Queer Arts', 'DRAFT'),
         membership('org-2', 'Pride Runners', 'VERIFIED'),
@@ -40,13 +40,13 @@ describe('OrganizationList', () => {
   });
 
   it('renders nothing when signed out', async () => {
-    requireNone.mockResolvedValue(null);
+    getContext.mockResolvedValue(null);
 
     expect(await OrganizationList()).toBeNull();
   });
 
   it('renders nothing when the user has no organizations', async () => {
-    requireNone.mockResolvedValue({ organizationMemberships: [] });
+    getContext.mockResolvedValue({ organizationMemberships: [] });
 
     expect(await OrganizationList()).toBeNull();
   });
