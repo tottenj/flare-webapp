@@ -260,19 +260,17 @@ export class EventService {
     return mapEventFilterDataToDto({ location });
   }
 
-  static async saveEvent(
-    eventId: string,
-    actor: AuthenticatedOrganization | AuthenticatedUser,
-    save: boolean
-  ) {
+  static async saveEvent(eventId: string, viewer: EventViewer, save: boolean) {
     const event = await eventDal.getEvent(eventId);
     if (!event) throw EventErrors.EventNotFound();
 
-    if ('orgId' in actor && event.organizationId === actor.orgId) {
-      throw EventErrors.CannotSaveOwnEvent();
+    // Removing a saved event is always allowed, even if it was since hidden or you joined its org.
+    if (save) {
+      if (viewer.orgIds.includes(event.organizationId)) throw EventErrors.CannotSaveOwnEvent();
+      if (!EventPermission.canView(event, viewer)) throw EventErrors.EventNotFound();
     }
 
-    await eventDal.saveEvent(eventId, actor.userId, save);
+    await eventDal.saveEvent(eventId, viewer.userId, save);
   }
 
   static async listSavedEvents(actor: AuthenticatedUser) {

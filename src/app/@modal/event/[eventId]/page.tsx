@@ -6,7 +6,7 @@ import {
   EventModalSearchParamsSchema,
 } from '@/lib/schemas/routes/eventModalSearchParamsSchema';
 import { UserContextService } from '@/lib/services/userContextService/userContextService';
-import { EventViewer } from '@/lib/types/EventViewer';
+import { toEventViewer } from '@/lib/types/EventViewer';
 import { Suspense } from 'react';
 
 export default async function Page({
@@ -21,12 +21,7 @@ export default async function Page({
   const search = EventModalSearchParamsSchema.safeParse(searchRaw);
   const returnTo = search.success ? search.data.returnTo : undefined;
   const ctx = await UserContextService.getContext();
-  const viewer: EventViewer | undefined = ctx
-    ? {
-        userId: ctx.actor.userId,
-        orgIds: ctx.organizationMemberships.map(({ organization }) => organization.id),
-      }
-    : undefined;
+  const viewer = ctx ? toEventViewer(ctx) : undefined;
 
   return (
     <>

@@ -55,6 +55,7 @@ jest.mock('@/lib/dal/eventDal/EventDal', () => ({
     edit: jest.fn(),
     getEditData: jest.fn(),
     isSavedByUser: jest.fn(),
+    saveEvent: jest.fn(),
   },
 }));
 
@@ -329,6 +330,54 @@ describe('EventService.getEventById', () => {
     expect(eventDal.getEvent).toHaveBeenCalledWith(mockEventId);
     expect(mapEventRowToDto).not.toHaveBeenCalled();
     expect(res).toBeNull();
+  });
+});
+
+describe('EventService.saveEvent', () => {
+  const visitor = { userId: 'userId', orgIds: ['otherOrg'] };
+  const member = { userId: 'userId', orgIds: ['otherOrg', 'orgId'] };
+
+  const publicEvent = buildEventRow({
+    organizationId: 'orgId',
+    status: 'PUBLISHED',
+    organization: { orgName: 'name', status: 'VERIFIED' },
+  });
+  const draftEvent = buildEventRow({ organizationId: 'orgId', status: 'DRAFT' });
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
+  it('saves a public event', async () => {
+    (eventDal.getEvent as jest.Mock).mockResolvedValueOnce(publicEvent);
+    await EventService.saveEvent('eventId', visitor, true);
+    expect(eventDal.saveEvent).toHaveBeenCalledWith('eventId', 'userId', true);
+  });
+
+  it("refuses to save an event from any of the viewer's organizations", async () => {
+    (eventDal.getEvent as jest.Mock).mockResolvedValueOnce(publicEvent);
+    await expect(EventService.saveEvent('eventId', member, true)).rejects.toMatchObject({
+      code: 'CANNOT_SAVE_OWN_EVENT',
+    });
+    expect(eventDal.saveEvent).not.toHaveBeenCalled();
+  });
+
+  it('treats an event the viewer cannot see as not found', async () => {
+    (eventDal.getEvent as jest.Mock).mockResolvedValueOnce(draftEvent);
+    await expect(EventService.saveEvent('eventId', visitor, true)).rejects.toMatchObject({
+      code: 'EVENT_NOT_FOUND',
+    });
+    expect(eventDal.saveEvent).not.toHaveBeenCalled();
+  });
+
+  it('always lets the viewer remove a saved event', async () => {
+    (eventDal.getEvent as jest.Mock).mockResolvedValueOnce(publicEvent);
+    await EventService.saveEvent('eventId', member, false);
+    (eventDal.getEvent as jest.Mock).mockResolvedValueOnce(draftEvent);
+    await EventService.saveEvent('eventId', visitor, false);
+
+    expect(eventDal.saveEvent).toHaveBeenCalledTimes(2);
+    expect(eventDal.saveEvent).toHaveBeenCalledWith('eventId', 'userId', false);
   });
 });
 
