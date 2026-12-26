@@ -5,7 +5,6 @@ import {
   GetUserContextSchema,
 } from '@/lib/schemas/userContext/GetUserContextSchema';
 import { AuthenticatedOrganization } from '@/lib/types/AuthenticatedOrganization';
-import { AuthenticatedUser } from '@/lib/types/AuthenticatedUser';
 import { redirect } from 'next/navigation';
 import { cache } from 'react';
 
@@ -21,6 +20,7 @@ export class UserContextService {
     const isAdmin = user.role === 'ADMIN';
 
     return GetUserContextSchema.parse({
+      actor: { userId: user.id, firebaseUid: user.firebaseUid },
       user: {
         id: user.id,
         firebaseUid: user.firebaseUid,
@@ -49,9 +49,11 @@ export class UserContextService {
 
   static async requireOrg(organizationId: string) {
     const ctx = await this.requireUser();
-    const membership = this.getMembership(ctx, organizationId);
+    const membership = ctx.organizationMemberships.find(
+      ({ organization }) => organization.id === organizationId
+    );
     if (!membership) redirect('/dashboard');
-    return { ctx, membership };
+    return { ctx, membership, actor: this.getOrgActor(ctx, membership) };
   }
 
   static async requireAdmin(): Promise<GetUserContext> {
@@ -60,27 +62,14 @@ export class UserContextService {
     return ctx;
   }
 
-  static getMembership(ctx: GetUserContext, organizationId: string) {
-    return ctx.organizationMemberships.find(
-      ({ organization }) => organization.id === organizationId
-    );
-  }
-
   static getOrgActor(
     ctx: GetUserContext,
     membership: OrganizationMembership
   ): AuthenticatedOrganization {
     return {
-      ...this.getUserActor(ctx),
+      ...ctx.actor,
       orgId: membership.organization.id,
       role: membership.role,
-    };
-  }
-
-  static getUserActor(ctx: GetUserContext): AuthenticatedUser {
-    return {
-      userId: ctx.user.id,
-      firebaseUid: ctx.user.firebaseUid,
     };
   }
 }

@@ -16,7 +16,6 @@ jest.mock('@/lib/services/adminService/AdminService', () => ({
 jest.mock('@/lib/services/userContextService/userContextService', () => ({
   UserContextService: {
     requireAdmin: jest.fn(),
-    getUserActor: jest.fn(),
   },
 }));
 
@@ -32,10 +31,8 @@ describe('verifyOrganization', () => {
   it('retruns ok true when verification succeeds', async () => {
     const adminActor = authUserFactory();
     const orgId = 'org-1';
-    const adminContext = { user: { firebaseUid: adminActor.firebaseUid } };
 
-    (UserContextService.requireAdmin as jest.Mock).mockResolvedValueOnce(adminContext);
-    (UserContextService.getUserActor as jest.Mock).mockReturnValueOnce(adminActor);
+    (UserContextService.requireAdmin as jest.Mock).mockResolvedValueOnce({ actor: adminActor });
     (AdminService.verifyOrg as jest.Mock).mockResolvedValueOnce(undefined);
     const result = await verifyOrganization(orgId);
 
@@ -45,6 +42,9 @@ describe('verifyOrganization', () => {
   });
 
   it('returns a fail when wrong data passed in', async () => {
+    (UserContextService.requireAdmin as jest.Mock).mockResolvedValueOnce({
+      actor: authUserFactory(),
+    });
     const result = await verifyOrganization(123 as any);
 
     const error = expectFail(result);
@@ -58,10 +58,8 @@ describe('verifyOrganization', () => {
   it('returns a fail when admin service throws an App Error', async () => {
     const adminActor = authUserFactory();
     const orgId = 'org-1';
-    const adminContext = { user: { firebaseUid: adminActor.firebaseUid } };
 
-    (UserContextService.requireAdmin as jest.Mock).mockResolvedValueOnce(adminContext);
-    (UserContextService.getUserActor as jest.Mock).mockReturnValueOnce(adminActor);
+    (UserContextService.requireAdmin as jest.Mock).mockResolvedValueOnce({ actor: adminActor });
     (AdminService.verifyOrg as jest.Mock).mockRejectedValueOnce(
       new AppError({ code: 'APP_ERROR', clientMessage: 'Something went wrong', status: 500 })
     );
@@ -78,10 +76,8 @@ describe('verifyOrganization', () => {
   it('returns a fail with unknown error when admin service throws an unknown error', async () => {
     const adminActor = authUserFactory();
     const orgId = 'org-1';
-    const adminContext = { user: { firebaseUid: adminActor.firebaseUid } };
 
-    (UserContextService.requireAdmin as jest.Mock).mockResolvedValueOnce(adminContext);
-    (UserContextService.getUserActor as jest.Mock).mockReturnValueOnce(adminActor);
+    (UserContextService.requireAdmin as jest.Mock).mockResolvedValueOnce({ actor: adminActor });
     (AdminService.verifyOrg as jest.Mock).mockRejectedValueOnce(new Error('Unknown error'));
     const result = await verifyOrganization(orgId);
 

@@ -44,8 +44,7 @@ function toActionError(err: unknown): ActionResult<never> {
 export default async function submitOrgSignup(
   orgData: orgCreateSubmitInput
 ): Promise<ActionResult<string>> {
-  const ctx = await UserContextService.requireUser();
-  const actor = UserContextService.getUserActor(ctx);
+  const { actor } = await UserContextService.requireUser();
   const parsed = orgCreateSubmitSchema.safeParse(orgData);
   if (!parsed.success) {
     const proofPath = ImageMetadataSchema.safeParse(orgData?.socialProofFile).data?.storagePath;

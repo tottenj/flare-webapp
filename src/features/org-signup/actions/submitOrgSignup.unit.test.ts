@@ -34,7 +34,6 @@ jest.mock('@/lib/services/userContextService/userContextService', () => ({
   __esModule: true,
   UserContextService: {
     requireUser: jest.fn(),
-    getUserActor: jest.fn(),
   },
 }));
 
@@ -70,11 +69,7 @@ describe('submitOrgSignup', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     (UserContextService.requireUser as jest.Mock).mockResolvedValue({
-      user: { id: 'user-123', firebaseUid: 'uid-123' },
-    });
-    (UserContextService.getUserActor as jest.Mock).mockReturnValue({
-      userId: 'user-123',
-      firebaseUid: 'uid-123',
+      actor: { userId: 'user-123', firebaseUid: 'uid-123' },
     });
     (ImageService.getMetadataByStoragePath as jest.Mock).mockImplementation(
       async (storagePath: string) => ({

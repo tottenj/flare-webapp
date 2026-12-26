@@ -38,7 +38,7 @@ export default async function saveEvent(input: {
       firebaseUid: ctx.user.firebaseUid,
     };
   } else {
-    actor = UserContextService.getUserActor(ctx);
+    actor = ctx.actor;
   }
 
   if (!actor) {

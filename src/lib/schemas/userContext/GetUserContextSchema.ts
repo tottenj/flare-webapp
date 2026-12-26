@@ -3,6 +3,10 @@ import { OrganizationMemberRole, UserRole } from '#prisma/generated/enums';
 import z from 'zod';
 
 export const GetUserContextSchema = z.object({
+  actor: z.object({
+    userId: z.string(),
+    firebaseUid: z.string(),
+  }),
   user: z.object({
     id: z.string(),
     firebaseUid: z.string(),

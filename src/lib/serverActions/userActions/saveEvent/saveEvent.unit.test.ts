@@ -9,7 +9,6 @@ jest.mock('@/lib/services/userContextService/userContextService', () => ({
   __esModule: true,
   UserContextService: {
     requireUser: jest.fn(),
-    getUserActor: jest.fn(),
   },
 }));
 
@@ -37,6 +36,7 @@ describe('saveEvent', () => {
     };
 
     const userCtx = {
+      actor,
       user: {
         id: 'user-1',
         firebaseUid: 'firebase-uid-1',
@@ -50,13 +50,11 @@ describe('saveEvent', () => {
     };
 
     (UserContextService.requireUser as jest.Mock).mockResolvedValue(userCtx);
-    (UserContextService.getUserActor as jest.Mock).mockReturnValue(actor);
     (EventService.saveEvent as jest.Mock).mockResolvedValue(undefined);
 
     const result = await saveEvent(input);
 
     expect(UserContextService.requireUser).toHaveBeenCalled();
-    expect(UserContextService.getUserActor).toHaveBeenCalledWith(userCtx);
     expect(EventService.saveEvent).toHaveBeenCalledWith(input.eventId, actor, input.save);
     expect(result).toEqual({ ok: true, data: undefined });
   });
@@ -82,7 +80,6 @@ describe('saveEvent', () => {
 
     const result = await saveEvent(input);
 
-    expect(UserContextService.getUserActor).not.toHaveBeenCalled();
     expect(EventService.saveEvent).toHaveBeenCalledWith(
       input.eventId,
       {
@@ -122,7 +119,6 @@ describe('saveEvent', () => {
     };
 
     (UserContextService.requireUser as jest.Mock).mockResolvedValue(userCtx);
-    (UserContextService.getUserActor as jest.Mock).mockReturnValue(null);
 
     const result = await saveEvent(input);
 
@@ -138,6 +134,7 @@ describe('saveEvent', () => {
     };
 
     const userCtx = {
+      actor,
       user: {
         id: 'user-1',
         firebaseUid: 'firebase-uid-1',
@@ -151,7 +148,6 @@ describe('saveEvent', () => {
     };
 
     (UserContextService.requireUser as jest.Mock).mockResolvedValue(userCtx);
-    (UserContextService.getUserActor as jest.Mock).mockReturnValue(actor);
     (EventService.saveEvent as jest.Mock).mockRejectedValue(EventErrors.CannotSaveOwnEvent());
 
     const result = await saveEvent(input);
@@ -167,6 +163,7 @@ describe('saveEvent', () => {
     };
 
     const userCtx = {
+      actor,
       user: {
         id: 'user-1',
         firebaseUid: 'firebase-uid-1',
@@ -180,7 +177,6 @@ describe('saveEvent', () => {
     };
 
     (UserContextService.requireUser as jest.Mock).mockResolvedValue(userCtx);
-    (UserContextService.getUserActor as jest.Mock).mockReturnValue(actor);
     (EventService.saveEvent as jest.Mock).mockRejectedValue(new Error('oops'));
 
     const result = await saveEvent(input);
