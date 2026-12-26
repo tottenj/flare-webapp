@@ -1,6 +1,5 @@
 import Money from '@/lib/domain/money/Money';
 import formatEventPrice from '@/lib/utils/ui/formatEventPrice/formatEventPrice';
-import { expect } from '@jest/globals';
 
 describe('formatEventPrice', () => {
   it('Returns FREE label', () => {

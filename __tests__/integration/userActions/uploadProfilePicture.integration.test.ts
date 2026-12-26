@@ -1,12 +1,10 @@
 import { ImageMetadata } from '@/lib/schemas/proof/ImageMetadata';
 import AccountService from '@/lib/services/accountService/AccountService';
-import { expect } from '@jest/globals';
 import { prisma } from '../../../prisma/prismaClient';
 import { AuthErrors } from '@/lib/errors/authError';
 import ImageService from '@/lib/services/imageService/ImageService';
 import { imageAssetDal } from '@/lib/dal/imageAssetDal/ImageAssetDal';
 import { createUserIntegration } from '../../factories/integration/user.factory';
-
 
 jest.mock('@/lib/services/imageService/ImageService', () => ({
   __esModule: true,

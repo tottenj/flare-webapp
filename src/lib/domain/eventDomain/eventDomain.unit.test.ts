@@ -1,6 +1,5 @@
 import { CreateEventResolved, EventDomain } from '@/lib/domain/eventDomain/EventDomain';
 import { EventErrors } from '@/lib/errors/eventErrors/EventErrors';
-import { expect } from '@jest/globals';
 
 function eventDomainCreateFactory(overrides?: Partial<CreateEventResolved>): CreateEventResolved {
   const base = {

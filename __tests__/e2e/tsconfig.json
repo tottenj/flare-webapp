@@ -1,0 +1,4 @@
+{
+  // Lets editors use the Cypress types here. `type-check` runs cypress/tsconfig.json.
+  "extends": "../../cypress/tsconfig.json"
+}

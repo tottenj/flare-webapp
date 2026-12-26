@@ -3,7 +3,6 @@ import { auth } from '@/lib/firebase/auth/configs/clientApp';
 import uploadProfilePicture from '@/lib/serverActions/uploadProfilePicture';
 import uploadFile from '@/lib/storage/uploadFile';
 import { createProfilePicOnFileChange } from '@/lib/utils/other/profilePicOnFileChange/createProfilePicOnFileChange';
-import { expect } from '@jest/globals';
 import { toast } from 'react-toastify';
 
 jest.mock('@/lib/storage/uploadFile');

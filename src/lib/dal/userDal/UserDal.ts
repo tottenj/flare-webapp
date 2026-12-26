@@ -20,7 +20,19 @@ export class UserDal {
     return await client.user.findUnique({
       where: { firebaseUid },
       include: {
-        organizationProfile: true,
+        organizationMemberships: {
+          select: {
+            role: true,
+            organization: {
+              select: {
+                id: true,
+                orgName: true,
+                status: true,
+                locationId: true,
+              },
+            },
+          },
+        },
         profilePic: {
           include: { imageAsset: true },
         },
@@ -61,16 +73,6 @@ export class UserDal {
     });
   }
 
-  async markOrg(userId: string, tx?: Prisma.TransactionClient): Promise<User> {
-    const client = tx ?? prisma;
-    return await client.user.update({
-      where: { id: userId },
-      data: {
-        role: 'ORG',
-      },
-    });
-  }
-
   async deleteUser(userId: string, tx?: Prisma.TransactionClient): Promise<DeletedImageAsset[]> {
     const client = tx ?? prisma;
 
@@ -84,48 +86,16 @@ export class UserDal {
             },
           },
         },
-        organizationProfile: {
-          select: {
-            proofs: {
-              select: {
-                imageAsset: {
-                  select: { id: true, storagePath: true },
-                },
-              },
-            },
-            events: {
-              select: {
-                image: {
-                  select: { id: true, storagePath: true },
-                },
-              },
-            },
-          },
-        },
       },
     });
 
     if (!user) return [];
 
-    const assets: DeletedImageAsset[] = [];
-
-    if (user.profilePic?.imageAsset) {
-      assets.push(user.profilePic.imageAsset);
-    }
-
-    user.organizationProfile?.proofs.forEach((p) => {
-      if (p.imageAsset) assets.push(p.imageAsset);
-    });
-
-    user.organizationProfile?.events.forEach((e) => {
-      if (e.image) assets.push(e.image);
-    });
-
     await client.user.delete({
       where: { id: userId },
     });
 
-    return assets;
+    return user.profilePic ? [user.profilePic.imageAsset] : [];
   }
 }
 

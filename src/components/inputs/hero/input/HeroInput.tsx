@@ -1,20 +1,47 @@
-import { Input, InputProps } from '@heroui/react';
+import { FieldError, Input, TextField } from '@heroui/react';
+import type { ComponentProps, ReactNode } from 'react';
 
-export interface HeroInputProps extends InputProps {}
+import Label, { type LabelProps } from '../label/Label';
+import HeroDescription from '../description/HeroDescription';
 
-export default function HeroInput(props: HeroInputProps) {
+export type HeroInputProps = ComponentProps<typeof Input> & {
+  label?: string;
+  labelProps?: LabelProps;
+  isRequired?: boolean;
+  isInvalid?: boolean;
+  errorMessage?: string;
+  description?: ReactNode;
+};
+
+export default function HeroInput({
+  label,
+  labelProps,
+  isRequired,
+  isInvalid,
+  errorMessage,
+  description,
+  ...props
+}: HeroInputProps) {
+  const { name, type, required: nativeRequired, ...inputProps } = props;
+  const required = nativeRequired ?? isRequired;
+
   return (
-    <Input
-      variant={props.variant || 'flat'}
-      radius={props.radius || 'md'}
-      labelPlacement={props.labelPlacement || 'inside'}
-      data-cy={`${props.name}-input`}
-      classNames={{
-        label: "justify-self: start",
-        inputWrapper:'rounded-2xl focus-within:ring-2 focus-within:ring-secondary focus-within:ring-offset-0 focus-within:outline-none',
-        input: 'outline-none focus:outline-none', // kill native blue outline
-      }}
-      {...props}
-    />
+    <TextField
+      className="flex w-full flex-col gap-1"
+      name={name}
+      type={type}
+      isRequired={required}
+      isInvalid={isInvalid ?? (errorMessage != null ? true : undefined)}
+    >
+      <Label {...labelProps}>{labelProps?.children ?? label}</Label>
+      <Input
+        fullWidth
+        data-cy={`${name ?? 'input'}-input`}
+        {...inputProps}
+        className={`rounded-md ${props.className ?? ''}`}
+      />
+      {description != null && <HeroDescription>{description}</HeroDescription>}
+      <FieldError>{errorMessage}</FieldError>
+    </TextField>
   );
 }

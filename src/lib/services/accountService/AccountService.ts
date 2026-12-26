@@ -8,6 +8,7 @@ import ImageService from '@/lib/services/imageService/ImageService';
 import { prisma } from '../../../../prisma/prismaClient';
 import { AuthenticatedUser } from '@/lib/types/AuthenticatedUser';
 import { userDal } from '@/lib/dal/userDal/UserDal';
+import { orgProfileDal } from '@/lib/dal/orgProfileDal/OrgProfileDal';
 
 export default class AccountService {
   static async updateProfilePicture({
@@ -56,9 +57,23 @@ export default class AccountService {
     idTokenUID: string;
   }) {
     ensure(idTokenUID === authenticatedUser.firebaseUid, AuthErrors.Unauthorized());
-    const assets = await userDal.deleteUser(authenticatedUser.userId);
+    const { userId } = authenticatedUser;
+
+    const assets = await prisma.$transaction(async (tx) => {
+      // Orgs go first: deleting the user also deletes the memberships that show who owns them.
+      const orgAssets = await orgProfileDal.deleteSolelyOwnedBy(userId, tx);
+      const userAssets = await userDal.deleteUser(userId, tx);
+      const deleted = [...userAssets, ...orgAssets];
+      if (deleted.length > 0) {
+        await imageAssetDal.deleteMany(
+          deleted.map((asset) => asset.id),
+          tx
+        );
+      }
+      return deleted;
+    });
+
     if (assets.length === 0) return;
-    await imageAssetDal.deleteMany(assets.map((asset) => asset.id));
     await ImageService.deleteManyByStoragePaths(assets.map((asset) => asset.storagePath));
   }
 }

@@ -9,6 +9,21 @@
 * 🟢 You can import this file directly.
 */
 
+export const OrganizationType = {
+  INDEPENDENT_ORGANIZER: 'INDEPENDENT_ORGANIZER',
+  NONPROFIT_COMMUNITY_ORGANIZATION: 'NONPROFIT_COMMUNITY_ORGANIZATION',
+  GRASSROOTS_COLLECTIVE_MUTUAL_AID: 'GRASSROOTS_COLLECTIVE_MUTUAL_AID',
+  NIGHTLIFE_PROMOTER: 'NIGHTLIFE_PROMOTER',
+  VENUE_COMMUNITY_SPACE: 'VENUE_COMMUNITY_SPACE',
+  STUDENT_GROUP: 'STUDENT_GROUP',
+  SPORTS_RECREATION_GROUP: 'SPORTS_RECREATION_GROUP',
+  ARTS_CULTURE_GROUP: 'ARTS_CULTURE_GROUP',
+  OTHER: 'OTHER'
+} as const
+
+export type OrganizationType = (typeof OrganizationType)[keyof typeof OrganizationType]
+
+
 export const AgeRestriction = {
   ALL_AGES: 'ALL_AGES',
   AGE_18_PLUS: 'AGE_18_PLUS',
@@ -48,6 +63,7 @@ export type UserStatus = (typeof UserStatus)[keyof typeof UserStatus]
 
 
 export const OrgStatus = {
+  DRAFT: 'DRAFT',
   PENDING: 'PENDING',
   VERIFIED: 'VERIFIED',
   REJECTED: 'REJECTED'
@@ -58,8 +74,7 @@ export type OrgStatus = (typeof OrgStatus)[keyof typeof OrgStatus]
 
 export const UserRole = {
   USER: 'USER',
-  ADMIN: 'ADMIN',
-  ORG: 'ORG'
+  ADMIN: 'ADMIN'
 } as const
 
 export type UserRole = (typeof UserRole)[keyof typeof UserRole]
@@ -85,3 +100,12 @@ export const EventCategory = {
 } as const
 
 export type EventCategory = (typeof EventCategory)[keyof typeof EventCategory]
+
+
+export const OrganizationMemberRole = {
+  OWNER: 'OWNER',
+  ADMIN: 'ADMIN',
+  EDITOR: 'EDITOR'
+} as const
+
+export type OrganizationMemberRole = (typeof OrganizationMemberRole)[keyof typeof OrganizationMemberRole]

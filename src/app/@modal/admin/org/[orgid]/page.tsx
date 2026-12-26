@@ -17,8 +17,7 @@ export default async function Page({
   const searchRaw = await searchParams;
   const search = BaseModalSearchParamsSchema.safeParse(searchRaw);
   const returnTo = search.success ? search.data.returnTo : undefined;
-  const ctx = await UserContextService.requireAdmin();
-  const actor = UserContextService.getUserActor(ctx);
+  const { actor } = await UserContextService.requireAdmin();
 
   return (
     <>

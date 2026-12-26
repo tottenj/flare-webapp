@@ -94,7 +94,7 @@ export default function DeleteAccountFormContainer({ onClose }: { onClose?: () =
     } catch (error) {
       if (error instanceof FirebaseError) {
         const mapped = mapFirebaseAuthError(error);
-        if(!mapped.ok) toast.error(mapped.error.message);
+        if (!mapped.ok) toast.error(mapped.error.message);
         return;
       }
       toast.error('An unexpected error occurred. Please try again later.');

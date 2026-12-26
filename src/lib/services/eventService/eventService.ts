@@ -24,7 +24,9 @@ import { EventErrors } from '@/lib/errors/eventErrors/EventErrors';
 import { EditEventData } from '@/lib/schemas/event/editEventDataSchema';
 import { EditEventInput } from '@/lib/schemas/event/editEventInputSchema';
 import { logger } from '@/lib/logger';
+import isOwnEventImagePath from '@/lib/storage/isOwnEventImagePath';
 import { AuthenticatedUser } from '@/lib/types/AuthenticatedUser';
+import { EventViewer } from '@/lib/types/EventViewer';
 import {
   EventFilterDataDto,
   mapEventFilterDataToDto,
@@ -50,7 +52,7 @@ export class EventService {
   static async createEvent(authenticatedUser: AuthenticatedOrganization, eventData: CreateEvent) {
     if (!EventPermission.canCreate(authenticatedUser)) throw AuthErrors.Unauthorized();
     ensure(
-      eventData.image.storagePath.startsWith(`events/${authenticatedUser.firebaseUid}`),
+      isOwnEventImagePath(eventData.image.storagePath, authenticatedUser.firebaseUid),
       AuthErrors.Unauthorized()
     );
     try {
@@ -95,35 +97,22 @@ export class EventService {
     return events.map((event) => mapEventRowToDto(event));
   }
 
-  static async getEventById(
-    eventId: string,
-    actor?: AuthenticatedOrganization,
-    viewerUserId?: string
-  ): Promise<EventDto | null> {
+  static async getEventById(eventId: string, viewer?: EventViewer): Promise<EventDto | null> {
     const event = await eventDal.getEvent(eventId);
     if (!event) return null;
-    if (!EventPermission.canView(event, actor)) return null;
-    const dto = mapEventRowToDto(event);
-    if (viewerUserId) {
-      await this.attatchSavedStatus(dto, viewerUserId);
-    }
-    return dto;
+    if (!EventPermission.canView(event, viewer)) return null;
+    return await this.attatchSavedStatus(mapEventRowToDto(event), viewer?.userId);
   }
 
   static async getOrgUpcomingEvent(
     orgId: string,
-    actor?: AuthenticatedOrganization,
-    viewerUserId?: string,
+    viewer?: EventViewer,
     startsAfter: Date = new Date()
   ): Promise<EventDto | null> {
     const event = await eventDal.getUpcomingOrgEvent(orgId, startsAfter);
     if (!event) return null;
-    if (!EventPermission.canView(event, actor)) return null;
-    const dto = mapEventRowToDto(event);
-    if (viewerUserId) {
-      await this.attatchSavedStatus(dto, viewerUserId);
-    }
-    return dto;
+    if (!EventPermission.canView(event, viewer)) return null;
+    return await this.attatchSavedStatus(mapEventRowToDto(event), viewer?.userId);
   }
 
   static async getEditData(eventId: string, actor: AuthenticatedOrganization) {
@@ -197,7 +186,7 @@ export class EventService {
 
       if (eventData.image && eventData.image.isNew) {
         ensure(
-          eventData.image.metadata.storagePath.startsWith(`events/${actor.firebaseUid}`),
+          isOwnEventImagePath(eventData.image.metadata.storagePath, actor.firebaseUid),
           AuthErrors.Unauthorized()
         );
         const imageAsset = await imageAssetDal.create(eventData.image.metadata, tx);
@@ -271,19 +260,17 @@ export class EventService {
     return mapEventFilterDataToDto({ location });
   }
 
-  static async saveEvent(
-    eventId: string,
-    actor: AuthenticatedOrganization | AuthenticatedUser,
-    save: boolean
-  ) {
+  static async saveEvent(eventId: string, viewer: EventViewer, save: boolean) {
     const event = await eventDal.getEvent(eventId);
     if (!event) throw EventErrors.EventNotFound();
 
-    if ('orgId' in actor && event.organizationId === actor.orgId) {
-      throw EventErrors.CannotSaveOwnEvent();
+    // Removing a saved event is always allowed, even if it was since hidden or you joined its org.
+    if (save) {
+      if (viewer.orgIds.includes(event.organizationId)) throw EventErrors.CannotSaveOwnEvent();
+      if (!EventPermission.canView(event, viewer)) throw EventErrors.EventNotFound();
     }
 
-    await eventDal.saveEvent(eventId, actor.userId, save);
+    await eventDal.saveEvent(eventId, viewer.userId, save);
   }
 
   static async listSavedEvents(actor: AuthenticatedUser) {

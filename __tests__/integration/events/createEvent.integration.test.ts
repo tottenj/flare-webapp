@@ -1,6 +1,5 @@
 import ImageService from '@/lib/services/imageService/ImageService';
 import { EventService } from '@/lib/services/eventService/eventService';
-import { expect } from '@jest/globals';
 import { imageAssetDal } from '@/lib/dal/imageAssetDal/ImageAssetDal';
 import { eventRowInclude } from '@/lib/types/dto/event/EventDto';
 import { eventInputFactory } from '../../factories/service/eventInput.factory';

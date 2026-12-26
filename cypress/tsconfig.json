@@ -1,0 +1,12 @@
+{
+  // Separate from the main config because Cypress and Jest both define a global `expect`.
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "composite": false,
+    "incremental": false,
+    "types": ["node", "cypress"],
+    "plugins": []
+  },
+  "include": ["./**/*.ts", "../cypress.config.ts", "../__tests__/e2e/**/*.ts"],
+  "exclude": ["../node_modules"]
+}

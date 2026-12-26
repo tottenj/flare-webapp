@@ -3,13 +3,11 @@ import { EventErrors } from '@/lib/errors/eventErrors/EventErrors';
 import { EventService } from '@/lib/services/eventService/eventService';
 import { UserContextService } from '@/lib/services/userContextService/userContextService';
 import { expectFail } from '@/lib/test/expectFail';
-import { expect } from '@jest/globals';
 
 jest.mock('@/lib/services/userContextService/userContextService', () => ({
   __esModule: true,
   UserContextService: {
     requireUser: jest.fn(),
-    getUserActor: jest.fn(),
   },
 }));
 
@@ -28,68 +26,23 @@ describe('saveEvent', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
+    (UserContextService.requireUser as jest.Mock).mockResolvedValue({
+      actor: { userId: 'user-1', firebaseUid: 'firebase-uid-1' },
+      organizationMemberships: [
+        { role: 'OWNER', organization: { id: 'org-1' } },
+        { role: 'EDITOR', organization: { id: 'org-2' } },
+      ],
+    });
   });
 
-  it('successfully saves an event as a regular user', async () => {
-    const actor = {
-      userId: 'user-1',
-      firebaseUid: 'firebase-uid-1',
-    };
-
-    const userCtx = {
-      user: {
-        id: 'user-1',
-        firebaseUid: 'firebase-uid-1',
-      },
-      profile: {
-        orgProfile: null,
-      },
-      flags: {
-        isOrg: false,
-      },
-    };
-
-    (UserContextService.requireUser as jest.Mock).mockResolvedValue(userCtx);
-    (UserContextService.getUserActor as jest.Mock).mockReturnValue(actor);
+  it('saves the event with every organization the user belongs to', async () => {
     (EventService.saveEvent as jest.Mock).mockResolvedValue(undefined);
 
     const result = await saveEvent(input);
 
-    expect(UserContextService.requireUser).toHaveBeenCalled();
-    expect(UserContextService.getUserActor).toHaveBeenCalledWith(userCtx);
-    expect(EventService.saveEvent).toHaveBeenCalledWith(input.eventId, actor, input.save);
-    expect(result).toEqual({ ok: true, data: undefined });
-  });
-
-  it('successfully saves an event as an org user', async () => {
-    const userCtx = {
-      user: {
-        id: 'user-1',
-        firebaseUid: 'firebase-uid-1',
-      },
-      profile: {
-        orgProfile: {
-          id: 'org-1',
-        },
-      },
-      flags: {
-        isOrg: true,
-      },
-    };
-
-    (UserContextService.requireUser as jest.Mock).mockResolvedValue(userCtx);
-    (EventService.saveEvent as jest.Mock).mockResolvedValue(undefined);
-
-    const result = await saveEvent(input);
-
-    expect(UserContextService.getUserActor).not.toHaveBeenCalled();
     expect(EventService.saveEvent).toHaveBeenCalledWith(
       input.eventId,
-      {
-        orgId: 'org-1',
-        userId: 'user-1',
-        firebaseUid: 'firebase-uid-1',
-      },
+      { userId: 'user-1', orgIds: ['org-1', 'org-2'] },
       input.save
     );
     expect(result).toEqual({ ok: true, data: undefined });
@@ -107,85 +60,26 @@ describe('saveEvent', () => {
     expect(EventService.saveEvent).not.toHaveBeenCalled();
   });
 
-  it('returns AUTH_UNAUTHORIZED when no actor can be derived', async () => {
-    const userCtx = {
-      user: {
-        userId: 'user-1',
-        firebaseUid: 'firebase-uid-1',
-      },
-      profile: {
-        orgProfile: null,
-      },
-      flags: {
-        isOrg: false,
-      },
-    };
+  it('does nothing when signed out', async () => {
+    (UserContextService.requireUser as jest.Mock).mockRejectedValueOnce(
+      new Error('redirect:/signin')
+    );
 
-    (UserContextService.requireUser as jest.Mock).mockResolvedValue(userCtx);
-    (UserContextService.getUserActor as jest.Mock).mockReturnValue(null);
-
-    const result = await saveEvent(input);
-
-    const failed = expectFail(result);
-    expect(failed.code).toBe('AUTH_UNAUTHORIZED');
+    await expect(saveEvent(input)).rejects.toThrow('redirect:/signin');
     expect(EventService.saveEvent).not.toHaveBeenCalled();
   });
 
   it('returns AppError from EventService when save fails with known error', async () => {
-    const actor = {
-      userId: 'user-1',
-      firebaseUid: 'firebase-uid-1',
-    };
-
-    const userCtx = {
-      user: {
-        id: 'user-1',
-        firebaseUid: 'firebase-uid-1',
-      },
-      profile: {
-        orgProfile: null,
-      },
-      flags: {
-        isOrg: false,
-      },
-    };
-
-    (UserContextService.requireUser as jest.Mock).mockResolvedValue(userCtx);
-    (UserContextService.getUserActor as jest.Mock).mockReturnValue(actor);
     (EventService.saveEvent as jest.Mock).mockRejectedValue(EventErrors.CannotSaveOwnEvent());
 
-    const result = await saveEvent(input);
-
-    const failed = expectFail(result);
+    const failed = expectFail(await saveEvent(input));
     expect(failed.code).toBe('CANNOT_SAVE_OWN_EVENT');
   });
 
   it('returns UNKNOWN when save fails with unexpected error', async () => {
-    const actor = {
-      userId: 'user-1',
-      firebaseUid: 'firebase-uid-1',
-    };
-
-    const userCtx = {
-      user: {
-        id: 'user-1',
-        firebaseUid: 'firebase-uid-1',
-      },
-      profile: {
-        orgProfile: null,
-      },
-      flags: {
-        isOrg: false,
-      },
-    };
-
-    (UserContextService.requireUser as jest.Mock).mockResolvedValue(userCtx);
-    (UserContextService.getUserActor as jest.Mock).mockReturnValue(actor);
     (EventService.saveEvent as jest.Mock).mockRejectedValue(new Error('oops'));
 
-    const result = await saveEvent(input);
-
-    const failed = expectFail(result);
+    const failed = expectFail(await saveEvent(input));
     expect(failed.code).toBe('UNKNOWN');
   });
 });

@@ -6,14 +6,14 @@ const loader = new Loader({
 });
 
 export async function getPlaceDetails(placeId: string) {
-  const placesLib = (await loader.importLibrary('places'))
-  const place = new placesLib.Place({ id: placeId});
-  
+  const placesLib = await loader.importLibrary('places');
+  const place = new placesLib.Place({ id: placeId });
+
   try {
     const result = await place.fetchFields({
       fields: ['location', 'displayName'],
     });
-    
+
     return result;
   } catch (error) {
     console.error('Error fetching place details:', error);

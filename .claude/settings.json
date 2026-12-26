@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(STORAGE_EMULATOR_HOST=127.0.0.1:9199 FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 pnpm exec dotenv -e .env.emulator -- firebase emulators:start --import=localTest)",
+      "Bash(docker compose *)",
+      "Bash(docker volume *)"
+    ],
+    "additionalDirectories": [
+      "/Users/joshtotten/.claude/plans"
+    ]
+  }
+}

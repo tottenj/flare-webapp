@@ -1,34 +1,25 @@
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import LogoWithText from './LogoWithText';
 
-import LogoWithText from '@/components/flare/logoWithText/LogoWithText';
-import type { StoryObj, Meta } from '@storybook/react';
-
-export default {
+const meta = {
+  title: 'Brand Assets/Logo With Text',
   component: LogoWithText,
-  title: "Brand Assets/Logo With Text"
+  args: { size: 'small' },
 } satisfies Meta<typeof LogoWithText>;
 
-type Story = StoryObj<typeof LogoWithText>;
+export default meta;
+type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  args: {
-    size: 'small',
-  },
-};
+export const Default: Story = {};
 
 export const Medium: Story = {
-  args: {
-    size: 'medium',
-  },
+  args: { size: 'medium' },
 };
 
 export const Large: Story = {
-  args: {
-    size: 'large',
-  },
+  args: { size: 'large' },
 };
 
 export const XLarge: Story = {
-  args: {
-    size: 'xLarge',
-  },
+  args: { size: 'xLarge' },
 };

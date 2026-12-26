@@ -1,9 +1,7 @@
 import { AdminService } from '@/lib/services/adminService/AdminService';
 import { AuthenticatedUser } from '@/lib/types/AuthenticatedUser';
-import { expect } from '@jest/globals';
 import { createAdminIntegration } from '../../factories/integration/admin.factory';
 import { createOrgIntegration } from '../../factories/integration/org.factory';
-import { card } from '@heroui/react';
 
 describe('AdminService admin read operations (integration)', () => {
   describe('getUnverifiedOrgCards', () => {
@@ -14,7 +12,9 @@ describe('AdminService admin read operations (integration)', () => {
       const olderPending = await createOrgIntegration({
         org: { status: 'PENDING', orgName: 'Older Pending' },
       });
-      await createOrgIntegration({ org: { status: 'VERIFIED', orgName: 'Verified Org', id: "notToBeIncluded" } });
+      await createOrgIntegration({
+        org: { status: 'VERIFIED', orgName: 'Verified Org', id: 'notToBeIncluded' },
+      });
       const newerPending = await createOrgIntegration({
         org: { status: 'PENDING', orgName: 'Newer Pending' },
       });
@@ -25,7 +25,7 @@ describe('AdminService admin read operations (integration)', () => {
       expect(cards.map((card) => card.id)).toEqual([newerPending.org.id, olderPending.org.id]);
 
       const ids = cards.map((card) => card.id);
-      expect(ids).not.toContain("notToBeIncluded");
+      expect(ids).not.toContain('notToBeIncluded');
 
       expect(cards).toEqual(
         expect.arrayContaining([
@@ -33,13 +33,11 @@ describe('AdminService admin read operations (integration)', () => {
             id: olderPending.org.id,
             orgName: 'Older Pending',
             location: olderPending.location.address,
-            profilePicPath: null,
           }),
           expect.objectContaining({
             id: newerPending.org.id,
             orgName: 'Newer Pending',
             location: newerPending.location.address,
-            profilePicPath: null,
           }),
         ])
       );
@@ -73,7 +71,6 @@ describe('AdminService admin read operations (integration)', () => {
         orgName: 'Pending Detail Org',
         email: user.email,
         location: location.address,
-        profilePicPath: null,
         socials: null,
         proofs: [],
       });

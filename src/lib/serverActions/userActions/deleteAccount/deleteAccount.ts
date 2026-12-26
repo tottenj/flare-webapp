@@ -10,6 +10,7 @@ import { DeleteAccountInput, deleteAccountSchema } from '@/lib/schemas/auth/dele
 import { UserContextService } from '@/lib/services/userContextService/userContextService';
 import { ActionResult } from '@/lib/types/responses/ActionResult';
 import deleteUserUseCase from '@/lib/useCase/deleteUserUseCase';
+import { updateTag } from 'next/cache';
 import { cookies } from 'next/headers';
 import z from 'zod';
 
@@ -33,6 +34,8 @@ export default async function deleteAccount(
       },
       firebaseUid: token.uid,
     });
+    // Orgs only this user owned are deleted too, along with their events.
+    updateTag('public-events');
     (await cookies()).delete('session');
   } catch (error) {
     if (error instanceof AppError) {

@@ -1,6 +1,5 @@
 import { EventPriceDomain } from '@/lib/domain/eventPriceDomain/EventPriceDomain';
 import { EventErrors } from '@/lib/errors/eventErrors/EventErrors';
-import { expect } from '@jest/globals';
 
 describe('EveentPriceDomain.fromInput', () => {
   it('creates free price correctly', () => {

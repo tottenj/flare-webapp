@@ -1,4 +1,4 @@
-'use client'
+'use client';
 import { Loader } from '@googlemaps/js-api-loader';
 
 const loader = new Loader({
@@ -13,8 +13,8 @@ export default async function getPlaces(
   lat?: number,
   long?: number
 ) {
-  const placesLib = (await loader.importLibrary('places'))
-  
+  const placesLib = await loader.importLibrary('places');
+
   try {
     const autosug = placesLib.AutocompleteSuggestion;
     const response = await autosug.fetchAutocompleteSuggestions({
@@ -22,7 +22,7 @@ export default async function getPlaces(
       locationBias: { center: { lat: lat || 43.5448, lng: long || -80.2482 }, radius: 50000 },
     });
     if (requestId !== newestRequestId) return [];
-    return response.suggestions.map((suggestion:any) => ({
+    return response.suggestions.map((suggestion: any) => ({
       label: suggestion.placePrediction?.text.text || '', // safely convert to string
       value: suggestion.placePrediction?.placeId || '', // fallback to empty string
     }));

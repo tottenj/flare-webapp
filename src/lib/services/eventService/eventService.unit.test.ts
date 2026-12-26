@@ -1,7 +1,6 @@
 import { eventDal } from '@/lib/dal/eventDal/EventDal';
 import { imageAssetDal } from '@/lib/dal/imageAssetDal/ImageAssetDal';
 import { locationDal } from '@/lib/dal/locationDal/LocationDal';
-import { expect } from '@jest/globals';
 import { EventService } from '@/lib/services/eventService/eventService';
 import ImageService from '@/lib/services/imageService/ImageService';
 import { mapEventRowToDto } from '@/lib/types/dto/event/EventDto';
@@ -54,6 +53,8 @@ jest.mock('@/lib/dal/eventDal/EventDal', () => ({
     getOwnerInfo: jest.fn(),
     edit: jest.fn(),
     getEditData: jest.fn(),
+    isSavedByUser: jest.fn(),
+    saveEvent: jest.fn(),
   },
 }));
 
@@ -232,15 +233,11 @@ describe('EventService.getEventById', () => {
       organizationId: 'orgId',
       status: 'DRAFT',
     });
-    const mockActor = {
-      userId: 'userId',
-      orgId: 'orgId',
-      firebaseUid: 'uid',
-    };
+    const viewer = { userId: 'userId', orgIds: ['otherOrg', 'orgId'] };
 
     (eventDal.getEvent as jest.Mock).mockResolvedValueOnce(mockEvent);
     (mapEventRowToDto as jest.Mock).mockReturnValueOnce(mappedDto);
-    const res = await EventService.getEventById(mockEventId, mockActor);
+    const res = await EventService.getEventById(mockEventId, viewer);
     expect(eventDal.getEvent).toHaveBeenCalledWith(mockEventId);
     expect(mapEventRowToDto).toHaveBeenCalledWith(mockEvent);
     expect(res).toEqual(mappedDto);
@@ -265,15 +262,11 @@ describe('EventService.getEventById', () => {
       organizationId: 'orgId',
       status: 'DRAFT',
     });
-    const mockActor = {
-      userId: 'userId',
-      orgId: 'orgId2',
-      firebaseUid: 'uid',
-    };
+    const viewer = { userId: 'userId', orgIds: ['orgId2'] };
 
     (eventDal.getEvent as jest.Mock).mockResolvedValueOnce(mockEvent);
     (mapEventRowToDto as jest.Mock).mockReturnValueOnce(mappedDto);
-    const res = await EventService.getEventById(mockEventId, mockActor);
+    const res = await EventService.getEventById(mockEventId, viewer);
     expect(eventDal.getEvent).toHaveBeenCalledWith(mockEventId);
     expect(mapEventRowToDto).not.toHaveBeenCalled();
     expect(res).toBeNull();
@@ -306,18 +299,28 @@ describe('EventService.getEventById', () => {
         status: 'PENDING',
       },
     });
-    const mockActor = {
-      userId: 'userId',
-      orgId: 'orgId',
-      firebaseUid: 'uid',
-    };
+    const viewer = { userId: 'userId', orgIds: ['otherOrg', 'orgId'] };
 
     (eventDal.getEvent as jest.Mock).mockResolvedValueOnce(mockEvent);
     (mapEventRowToDto as jest.Mock).mockReturnValueOnce(mappedDto);
-    const res = await EventService.getEventById(mockEventId, mockActor);
+    const res = await EventService.getEventById(mockEventId, viewer);
     expect(eventDal.getEvent).toHaveBeenCalledWith(mockEventId);
     expect(mapEventRowToDto).toHaveBeenCalledWith(mockEvent);
     expect(res).toEqual(mappedDto);
+  });
+
+  it('includes whether the signed-in viewer saved the event', async () => {
+    (eventDal.getEvent as jest.Mock).mockResolvedValueOnce(
+      buildEventRow({ status: 'PUBLISHED', organization: { orgName: 'name', status: 'VERIFIED' } })
+    );
+    // clearAllMocks keeps unused "once" values from earlier tests, so reset before queueing one.
+    (mapEventRowToDto as jest.Mock).mockReset().mockReturnValueOnce({ id: 'event-id-1' });
+    (eventDal.isSavedByUser as jest.Mock).mockResolvedValueOnce(true);
+
+    const res = await EventService.getEventById(mockEventId, { userId: 'userId', orgIds: [] });
+
+    expect(eventDal.isSavedByUser).toHaveBeenCalledWith('event-id-1', 'userId');
+    expect(res?.viewer).toEqual({ isSaved: true });
   });
 
   it('returns null if no event returned from getEvent', async () => {
@@ -326,6 +329,54 @@ describe('EventService.getEventById', () => {
     expect(eventDal.getEvent).toHaveBeenCalledWith(mockEventId);
     expect(mapEventRowToDto).not.toHaveBeenCalled();
     expect(res).toBeNull();
+  });
+});
+
+describe('EventService.saveEvent', () => {
+  const visitor = { userId: 'userId', orgIds: ['otherOrg'] };
+  const member = { userId: 'userId', orgIds: ['otherOrg', 'orgId'] };
+
+  const publicEvent = buildEventRow({
+    organizationId: 'orgId',
+    status: 'PUBLISHED',
+    organization: { orgName: 'name', status: 'VERIFIED' },
+  });
+  const draftEvent = buildEventRow({ organizationId: 'orgId', status: 'DRAFT' });
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
+  it('saves a public event', async () => {
+    (eventDal.getEvent as jest.Mock).mockResolvedValueOnce(publicEvent);
+    await EventService.saveEvent('eventId', visitor, true);
+    expect(eventDal.saveEvent).toHaveBeenCalledWith('eventId', 'userId', true);
+  });
+
+  it("refuses to save an event from any of the viewer's organizations", async () => {
+    (eventDal.getEvent as jest.Mock).mockResolvedValueOnce(publicEvent);
+    await expect(EventService.saveEvent('eventId', member, true)).rejects.toMatchObject({
+      code: 'CANNOT_SAVE_OWN_EVENT',
+    });
+    expect(eventDal.saveEvent).not.toHaveBeenCalled();
+  });
+
+  it('treats an event the viewer cannot see as not found', async () => {
+    (eventDal.getEvent as jest.Mock).mockResolvedValueOnce(draftEvent);
+    await expect(EventService.saveEvent('eventId', visitor, true)).rejects.toMatchObject({
+      code: 'EVENT_NOT_FOUND',
+    });
+    expect(eventDal.saveEvent).not.toHaveBeenCalled();
+  });
+
+  it('always lets the viewer remove a saved event', async () => {
+    (eventDal.getEvent as jest.Mock).mockResolvedValueOnce(publicEvent);
+    await EventService.saveEvent('eventId', member, false);
+    (eventDal.getEvent as jest.Mock).mockResolvedValueOnce(draftEvent);
+    await EventService.saveEvent('eventId', visitor, false);
+
+    expect(eventDal.saveEvent).toHaveBeenCalledTimes(2);
+    expect(eventDal.saveEvent).toHaveBeenCalledWith('eventId', 'userId', false);
   });
 });
 
@@ -369,15 +420,11 @@ describe('EventService.getOrgUpcomingEvent', () => {
         orgName: 'name',
       },
     });
-    const actor = {
-      userId: 'userId',
-      orgId: 'orgId',
-      firebaseUid: 'uid',
-    };
+    const viewer = { userId: 'userId', orgIds: ['otherOrg', 'orgId'] };
 
     (eventDal.getUpcomingOrgEvent as jest.Mock).mockResolvedValue(mockRow);
     (mapEventRowToDto as jest.Mock).mockReturnValue(mappedDto);
-    const res = await EventService.getOrgUpcomingEvent(orgId, actor);
+    const res = await EventService.getOrgUpcomingEvent(orgId, viewer);
     expect(eventDal.getUpcomingOrgEvent).toHaveBeenCalledWith(orgId, expect.any(Date));
     expect(mapEventRowToDto).toHaveBeenCalledWith(mockRow);
     expect(res).toEqual(mappedDto);
@@ -409,15 +456,11 @@ describe('EventService.getOrgUpcomingEvent', () => {
       },
     });
 
-    const actor = {
-      userId: 'userId',
-      orgId: 'orgId2',
-      firebaseUid: 'uid',
-    };
+    const viewer = { userId: 'userId', orgIds: ['orgId2'] };
 
     (eventDal.getUpcomingOrgEvent as jest.Mock).mockResolvedValue(mockRow);
     (mapEventRowToDto as jest.Mock).mockReturnValue(mappedDto);
-    const res = await EventService.getOrgUpcomingEvent(orgId, actor);
+    const res = await EventService.getOrgUpcomingEvent(orgId, viewer);
     expect(eventDal.getUpcomingOrgEvent).toHaveBeenCalledWith(orgId, expect.any(Date));
     expect(mapEventRowToDto).not.toHaveBeenCalled();
     expect(res).toBeNull();
@@ -432,11 +475,11 @@ describe('EventService.getEditData', () => {
 
   it('successfully gets edit data', async () => {
     const eventId = 'eventId';
-    const actor = {
+    const actor = authOrgFactory({
       userId: 'userId',
       orgId: 'orgId',
       firebaseUid: 'uid',
-    };
+    });
     const eventRow = buildEventRow({
       id: eventId,
       organizationId: actor.orgId,
@@ -495,11 +538,11 @@ describe('EventService.getEditData', () => {
 
   it('throws error if no event found', async () => {
     const eventId = 'eventId';
-    const actor = {
+    const actor = authOrgFactory({
       userId: 'userId',
       orgId: 'orgId',
       firebaseUid: 'uid',
-    };
+    });
     (eventDal.getEvent as jest.Mock).mockResolvedValueOnce(null);
     await expect(EventService.getEditData(eventId, actor)).rejects.toMatchObject({
       code: 'EVENT_NOT_FOUND',
@@ -513,11 +556,11 @@ describe('EventService.getEditData', () => {
 
   it('returns edit data with placeholder image when storage file is missing', async () => {
     const eventId = 'eventId';
-    const actor = {
+    const actor = authOrgFactory({
       userId: 'userId',
       orgId: 'orgId',
       firebaseUid: 'uid',
-    };
+    });
     const eventRow = buildEventRow({
       id: eventId,
       organizationId: actor.orgId,
@@ -568,11 +611,11 @@ describe('EventService.getEditData', () => {
 
   it("throws error if user can't edit image", async () => {
     const eventId = 'eventId';
-    const actor = {
+    const actor = authOrgFactory({
       userId: 'userId',
       orgId: 'orgId',
       firebaseUid: 'uid',
-    };
+    });
     (EventService as any).assertCanEdit.mockRejectedValueOnce(new Error('Cannot edit event'));
     await expect(EventService.getEditData(eventId, actor)).rejects.toThrow('Cannot edit event');
     expect(eventDal.getEvent).not.toHaveBeenCalled();
@@ -1082,21 +1125,21 @@ describe('EventService.getPublicFilterData', () => {
     expect(locationDal.getByPlaceId).toHaveBeenCalledWith(filters.placeId);
   });
 
-  it("returns null for location if placeid doesn't return data", () => {
+  it("returns null for location if placeid doesn't return data", async () => {
     const filters = { placeId: 'placeId123' };
 
     (locationDal.getByPlaceId as jest.Mock).mockResolvedValueOnce(null);
 
-    expect(EventService.getPublicFilterData(filters)).resolves.toEqual({
+    await expect(EventService.getPublicFilterData(filters)).resolves.toEqual({
       location: null,
     });
     expect(locationDal.getByPlaceId).toHaveBeenCalled();
   });
 
-  it('returns null for location if placeid not provided', () => {
+  it('returns null for location if placeid not provided', async () => {
     const filters = { placeId: undefined };
 
-    expect(EventService.getPublicFilterData(filters)).resolves.toEqual({
+    await expect(EventService.getPublicFilterData(filters)).resolves.toEqual({
       location: null,
     });
     expect(locationDal.getByPlaceId).not.toHaveBeenCalled();

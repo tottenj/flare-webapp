@@ -11,26 +11,12 @@ export const OrgCardInclude = {
       address: true,
     },
   },
-  user: {
-    select: {
-      profilePic: {
-        select: {
-          imageAsset: {
-            select: {
-              storagePath: true,
-            },
-          },
-        },
-      },
-    },
-  },
 } satisfies Prisma.OrganizationProfileInclude;
 
 export function mapOrgCardRowToDto(row: OrgCardRow): OrgCardDto {
   return {
     id: row.id,
     orgName: row.orgName,
-    location: row.location.address,
-    profilePicPath: row.user.profilePic?.imageAsset.storagePath ?? null,
+    location: row.location?.address ?? null,
   };
 }

@@ -6,7 +6,6 @@ export const PRICE_TYPE = {
   'Pay What You Can': 'PWYC',
 } as const;
 
-
 //Price Type label map
 export const PRICE_TYPE_LABEL: Record<PriceTypeValue, string> = {
   FREE: 'Free',
@@ -22,8 +21,7 @@ export const PRICE_TYPE_VALUES = Object.values(PRICE_TYPE) as [PriceTypeValue, .
 export const PRICE_TYPE_OPTIONS = Object.entries(PRICE_TYPE).map(([label, value]) => ({
   label,
   value,
-}))
-
+}));
 
 //Type Tuple of the PRICE_TYPE
 export type PriceTypeValue = (typeof PRICE_TYPE)[keyof typeof PRICE_TYPE];

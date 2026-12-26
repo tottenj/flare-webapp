@@ -2,7 +2,6 @@ import { StorageErrors } from '@/lib/errors/StorageError';
 import ImageService from '@/lib/services/imageService/ImageService';
 import { imageAssetDal } from '@/lib/dal/imageAssetDal/ImageAssetDal';
 import { logger } from '@/lib/logger';
-import { expect, it } from '@jest/globals';
 import { kMaxLength } from 'buffer';
 
 jest.mock('react', () => ({

@@ -1,155 +1,152 @@
-import AuthGateway from '@/lib/auth/authGateway';
 import { locationDal } from '@/lib/dal/locationDal/LocationDal';
 import { orgProfileDal } from '@/lib/dal/orgProfileDal/OrgProfileDal';
 import { orgProofDal } from '@/lib/dal/orgProofDal/OrgProofDal';
 import { orgSocialDal } from '@/lib/dal/orgSocialDal/OrgSocialDal';
-import { userDal } from '@/lib/dal/userDal/UserDal';
 import { ProofPlatform } from '@/lib/domain/ProofPlatform';
-import { AuthErrors } from '@/lib/errors/authError';
-import { RequiresCleanupError } from '@/lib/errors/CleanupError';
-import { UniqueConstraintError } from '@/lib/errors/DalErrors';
-import { OrgSignUpInput } from '@/lib/schemas/auth/orgSignUpSchema';
+import { RequiresStorageCleanupError } from '@/lib/errors/CleanupError';
+import ImageService from '@/lib/services/imageService/ImageService';
 import { OrgProfileService } from '@/lib/services/orgProfileService.ts/orgProfileService';
-import { expect } from '@jest/globals';
+import type { orgCreateSubmitValues } from '@/features/org-signup/schemas/orgCreateSchema';
 
-jest.mock('@/lib/auth/authGateway', () => ({
-  __esModule: true,
-  default: {
-    verifyIdToken: jest.fn(),
-  },
+const TX = { tx: true };
+
+jest.mock('../../../../prisma/prismaClient', () => ({
+  prisma: { $transaction: jest.fn(async (fn: (tx: object) => unknown) => fn({ tx: true })) },
 }));
 
-jest.mock('@/lib/dal/userDal/UserDal', () => ({
+jest.mock('@/lib/services/imageService/ImageService', () => ({
   __esModule: true,
-  userDal: {
-    findByFirebaseUid: jest.fn(),
-    markOrg: jest.fn(),
+  default: {
+    deleteByStoragePath: jest.fn(() => Promise.resolve()),
+    getMetadataByStoragePath: jest.fn(),
   },
 }));
 
 jest.mock('@/lib/dal/locationDal/LocationDal', () => ({
   __esModule: true,
-  locationDal: {
-    create: jest.fn(),
-  },
+  locationDal: { create: jest.fn() },
 }));
 
 jest.mock('@/lib/dal/orgProfileDal/OrgProfileDal', () => ({
   __esModule: true,
-  orgProfileDal: {
-    create: jest.fn(),
-  },
+  orgProfileDal: { create: jest.fn() },
 }));
 
 jest.mock('@/lib/dal/orgSocialDal/OrgSocialDal', () => ({
   __esModule: true,
-  orgSocialDal: {
-    create: jest.fn(),
-  },
+  orgSocialDal: { create: jest.fn() },
 }));
 
 jest.mock('@/lib/dal/orgProofDal/OrgProofDal', () => ({
   __esModule: true,
-  orgProofDal: {
-    create: jest.fn(),
-  },
+  orgProofDal: { create: jest.fn() },
 }));
 
-describe('OrgProfileService.signup (unit)', () => {
-  const mockVerify = AuthGateway.verifyIdToken as jest.Mock;
-  const mockFindUser = userDal.findByFirebaseUid as jest.Mock;
-  const mockMarkOrg = userDal.markOrg as jest.Mock;
-  const mockCreateLocation = locationDal.create as jest.Mock;
-  const mockCreateOrg = orgProfileDal.create as jest.Mock;
+const actor = { userId: 'user-1', firebaseUid: 'uid-1' };
+const proofPath = 'org/proofs/uid-1/proof.pdf';
 
-  const input: OrgSignUpInput = {
-    idToken: 'token',
-    org: {
-      name: 'Flare Org',
-      email: 'example@gmail.com',
-      location: { placeId: 'placeId', address: '123 St', lat: 1, lng: 2 },
-    },
-    socials: [{ platform: ProofPlatform.INSTAGRAM, handle: '@flare' }],
-    proofs: [{ platform: ProofPlatform.INSTAGRAM, storagePath: 'path' }],
+function input(overrides: Partial<orgCreateSubmitValues> = {}): orgCreateSubmitValues {
+  return {
+    name: '  Flare Collective ',
+    description: 'Queer community events',
+    email: 'Hello@Flare.org',
+    phone: '+14165550100',
+    website: undefined,
+    location: { placeId: 'place-1', address: '123 St', lat: 1, lng: 2 },
+    socialProofType: 'instagram',
+    socialProofDetails: '@flare',
+    ...overrides,
   };
+}
 
+describe('OrgProfileService.create (unit)', () => {
   beforeEach(() => {
     jest.clearAllMocks();
-  });
-
-  function mockHappyPath() {
-    mockVerify.mockResolvedValue({
-      uid: 'uid123',
-      email: 'example@gmail.com',
-    });
-    mockFindUser.mockResolvedValue({ id: 'userId' });
-    mockMarkOrg.mockResolvedValue({ id: 'userId', role: 'ORG' });
-    mockCreateLocation.mockResolvedValue({ id: 'locationId' });
-    mockCreateOrg.mockResolvedValue({ id: 'orgId' });
-  }
-
-  it('successfully creates org, socials, and proofs', async () => {
-    mockHappyPath();
-
-    await OrgProfileService.signup(input);
-
-    expect(mockVerify).toHaveBeenCalledWith('token');
-    expect(mockFindUser).toHaveBeenCalledWith('uid123', undefined);
-    expect(mockCreateLocation).toHaveBeenCalledWith(input.org.location, undefined);
-    expect(mockCreateOrg).toHaveBeenCalledTimes(1);
-    expect(mockMarkOrg).toHaveBeenCalledWith('userId', undefined);
-    expect(orgSocialDal.create).toHaveBeenCalledWith('orgId', input.socials, undefined);
-    expect(orgProofDal.create).toHaveBeenCalledWith('orgId', input.proofs, undefined);
-  });
-
-  it('throws AUTH_EMAIL_REQUIRED when email is missing', async () => {
-    mockVerify.mockResolvedValueOnce({
-      uid: 'uid123',
-      email: null,
-    });
-
-    await expect(OrgProfileService.signup(input)).rejects.toMatchObject({
-      code: 'AUTH_EMAIL_REQUIRED',
+    (locationDal.create as jest.Mock).mockResolvedValue({ id: 'location-1' });
+    (orgProfileDal.create as jest.Mock).mockResolvedValue({ id: 'org-1' });
+    (ImageService.getMetadataByStoragePath as jest.Mock).mockResolvedValue({
+      storagePath: proofPath,
+      contentType: 'application/pdf',
+      sizeBytes: 100,
     });
   });
 
-  it('throws RequiresCleanupError when user does not exist', async () => {
-    mockVerify.mockResolvedValueOnce({
-      uid: 'uid123',
-      email: 'example@gmail.com',
-    });
+  it('creates a draft org owned by the actor with its location and social proof', async () => {
+    await expect(OrgProfileService.create(input(), actor)).resolves.toEqual({ id: 'org-1' });
 
-    mockFindUser.mockResolvedValueOnce(null);
-
-    await expect(OrgProfileService.signup(input)).rejects.toBeInstanceOf(RequiresCleanupError);
-  });
-
-  it('maps UniqueConstraintError to AUTH_USER_EXISTS', async () => {
-    mockHappyPath();
-    mockCreateOrg.mockRejectedValueOnce(new UniqueConstraintError());
-
-    await expect(OrgProfileService.signup(input)).rejects.toMatchObject({
-      code: 'AUTH_USER_EXISTS',
-    });
-  });
-
-  it('wraps unknown errors in RequiresCleanupError', async () => {
-    mockHappyPath();
-    mockCreateOrg.mockRejectedValueOnce(new Error('unexpected'));
-
-    await expect(OrgProfileService.signup(input)).rejects.toBeInstanceOf(RequiresCleanupError);
-  });
-
-  it('does not create socials or proofs when none provided', async () => {
-    mockHappyPath();
-
-    await OrgProfileService.signup({
-      ...input,
-      socials: undefined,
-      proofs: undefined,
-    });
-
-    expect(orgSocialDal.create).not.toHaveBeenCalled();
+    expect(locationDal.create).toHaveBeenCalledWith(input().location, TX);
+    expect(orgProfileDal.create).toHaveBeenCalledWith(
+      {
+        orgName: 'Flare Collective',
+        description: 'Queer community events',
+        email: 'hello@flare.org',
+        phone: '+14165550100',
+        website: null,
+        status: 'DRAFT',
+        locationId: 'location-1',
+        ownerUserId: 'user-1',
+      },
+      TX
+    );
+    expect(orgSocialDal.create).toHaveBeenCalledWith(
+      'org-1',
+      [{ platform: ProofPlatform.INSTAGRAM, handle: '@flare' }],
+      TX
+    );
     expect(orgProofDal.create).not.toHaveBeenCalled();
+  });
+
+  it('skips the location when none is given', async () => {
+    await OrgProfileService.create(input({ location: undefined }), actor);
+
+    expect(locationDal.create).not.toHaveBeenCalled();
+    expect(orgProfileDal.create).toHaveBeenCalledWith(
+      expect.objectContaining({ locationId: null }),
+      TX
+    );
+  });
+
+  it('stores the verified proof file with the selected platform', async () => {
+    await OrgProfileService.create(
+      input({
+        socialProofType: 'other',
+        socialProofFile: { storagePath: proofPath, originalName: ' proof.pdf ' },
+      }),
+      actor
+    );
+
+    expect(orgProofDal.create).toHaveBeenCalledWith(
+      'org-1',
+      {
+        platform: ProofPlatform.OTHER,
+        file: {
+          storagePath: proofPath,
+          contentType: 'application/pdf',
+          sizeBytes: 100,
+          originalName: 'proof.pdf',
+        },
+      },
+      TX
+    );
+  });
+
+  it('asks the caller to clean up the proof when the transaction fails', async () => {
+    const dbError = new Error('db down');
+    (orgProfileDal.create as jest.Mock).mockRejectedValueOnce(dbError);
+
+    const err = await OrgProfileService.create(
+      input({ socialProofFile: { storagePath: proofPath } }),
+      actor
+    ).catch((e) => e);
+
+    expect(err).toBeInstanceOf(RequiresStorageCleanupError);
+    expect(err).toMatchObject({ storagePath: proofPath, cause: dbError });
+  });
+
+  it('rethrows the original error when there is no proof to clean up', async () => {
+    const dbError = new Error('db down');
+    (orgProfileDal.create as jest.Mock).mockRejectedValueOnce(dbError);
+
+    await expect(OrgProfileService.create(input(), actor)).rejects.toBe(dbError);
   });
 });

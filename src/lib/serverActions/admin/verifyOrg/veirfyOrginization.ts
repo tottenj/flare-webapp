@@ -10,8 +10,7 @@ import { updateTag } from 'next/cache';
 import z from 'zod';
 
 export default async function verifyOrganization(orgId: string): Promise<ActionResult<null>> {
-  const ctx = await UserContextService.requireAdmin();
-  const actor = UserContextService.getUserActor(ctx);
+  const { actor } = await UserContextService.requireAdmin();
   const sanitized = z
     .object({
       orgId: z.string(),

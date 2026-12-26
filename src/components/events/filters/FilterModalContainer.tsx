@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import FilterModalPresentational from '@/components/events/filters/FilterModalPresentational';
 import useQueryFilters from '@/lib/hooks/useQueryFilters';
 import { EventCategory } from '#prisma/generated/enums';
@@ -20,20 +20,21 @@ export default function FilterModalContainer({ location }: EventFilterDataDto) {
     : undefined;
 
   const serverSelectedLocation = location && placeId === location.placeId ? location : undefined;
+  // Holds a newly picked location until the URL and server data catch up.
   const [selectedLocation, setSelectedLocation] = useState<LocationInput | undefined>(
-    serverSelectedLocation ?? undefined
+    serverSelectedLocation
   );
+  const [synced, setSynced] = useState({ placeId, serverSelectedLocation });
 
-  useEffect(() => {
+  // Set during render, not in an effect, so an outdated location never shows.
+  if (placeId !== synced.placeId || serverSelectedLocation !== synced.serverSelectedLocation) {
+    setSynced({ placeId, serverSelectedLocation });
     if (!placeId) {
       setSelectedLocation(undefined);
-      return;
-    }
-
-    if (serverSelectedLocation) {
+    } else if (serverSelectedLocation) {
       setSelectedLocation(serverSelectedLocation);
     }
-  }, [placeId, serverSelectedLocation]);
+  }
 
   const parsedDistance = distance != null ? Number(distance) : undefined;
   const selectedDistance =
