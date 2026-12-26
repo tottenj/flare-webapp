@@ -1,4 +1,3 @@
-import { expect } from '@jest/globals';
 import ImageService from '@/lib/services/imageService/ImageService';
 import { createEventIntegration } from '../../factories/integration/event.factory';
 import { createImageIntegration } from '../../factories/integration/image.factory';

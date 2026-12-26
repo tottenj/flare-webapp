@@ -1,6 +1,5 @@
 import { userDal } from '@/lib/dal/userDal/UserDal';
 import { UserLifecycleService } from '@/lib/services/userLifecycleService/userLifecycleService';
-import { expect } from '@jest/globals';
 
 jest.mock('@/lib/dal/userDal/UserDal', () => ({
   __esModule: true,

@@ -1,6 +1,4 @@
-import { expect } from '@jest/globals';
 import { render, screen } from '@testing-library/react';
-import '@testing-library/jest-dom/jest-globals';
 
 import LinkButton from './LinkButton';
 

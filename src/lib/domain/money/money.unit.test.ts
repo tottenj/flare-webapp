@@ -1,6 +1,5 @@
 import Money from '@/lib/domain/money/Money';
 import { MoneyError } from '@/lib/errors/moneyError/MoneyError';
-import { expect } from '@jest/globals';
 
 describe('Money.fromCents', () => {
   it('successfully creates from cents', () => {

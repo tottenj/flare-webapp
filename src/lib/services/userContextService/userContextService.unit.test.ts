@@ -1,4 +1,3 @@
-import { expect } from '@jest/globals';
 import getAuthenticatedUser from '@/lib/auth/utils/getAuthenticatedUser';
 import { userDal } from '@/lib/dal/userDal/UserDal';
 import { UserContextService } from '@/lib/services/userContextService/userContextService';

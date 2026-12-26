@@ -1,7 +1,6 @@
 
 import { orgProfileDal } from '@/lib/dal/orgProfileDal/OrgProfileDal';
 import { userDal } from '@/lib/dal/userDal/UserDal';
-import { expect } from '@jest/globals';
 import { AdminService } from '@/lib/services/adminService/AdminService';
 import { mapAdminOrgRowToDto } from '@/lib/types/dto/admin/AdminOrgDetailsDto';
 import { mapOrgCardRowToDto } from '@/lib/types/dto/org/OrgCardDto';

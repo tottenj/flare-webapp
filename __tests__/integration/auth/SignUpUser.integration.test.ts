@@ -1,7 +1,6 @@
 import AuthGateway from '@/lib/auth/authGateway';
 import { AuthService } from '@/lib/services/authService/AuthService';
 import { prisma } from '../../../prisma/prismaClient';
-import { expect } from '@jest/globals';
 import { AuthErrors } from '@/lib/errors/authError';
 import { RequiresCleanupError } from '@/lib/errors/CleanupError';
 import { userDal } from '@/lib/dal/userDal/UserDal';

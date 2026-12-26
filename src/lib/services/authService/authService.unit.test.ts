@@ -1,7 +1,6 @@
 import AuthGateway from '@/lib/auth/authGateway';
 import { userDal } from '@/lib/dal/userDal/UserDal';
 import { AuthService } from './AuthService';
-import { expect } from '@jest/globals';
 import { AuthErrors } from '@/lib/errors/authError';
 import { UniqueConstraintError } from '@/lib/errors/DalErrors';
 import { RequiresCleanupError } from '@/lib/errors/CleanupError';

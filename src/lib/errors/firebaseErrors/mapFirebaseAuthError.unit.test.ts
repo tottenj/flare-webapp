@@ -1,6 +1,5 @@
 import mapFirebaseAuthError from '@/lib/errors/firebaseErrors/mapFirebaseAuthError';
 import { FirebaseError } from 'firebase/app';
-import { expect } from '@jest/globals';
 
 describe('mapFirebaseAuthError', () => {
   it('explains when an email is already registered with another provider', () => {

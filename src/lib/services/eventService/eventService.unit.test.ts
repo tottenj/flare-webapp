@@ -1,7 +1,6 @@
 import { eventDal } from '@/lib/dal/eventDal/EventDal';
 import { imageAssetDal } from '@/lib/dal/imageAssetDal/ImageAssetDal';
 import { locationDal } from '@/lib/dal/locationDal/LocationDal';
-import { expect } from '@jest/globals';
 import { EventService } from '@/lib/services/eventService/eventService';
 import ImageService from '@/lib/services/imageService/ImageService';
 import { mapEventRowToDto } from '@/lib/types/dto/event/EventDto';

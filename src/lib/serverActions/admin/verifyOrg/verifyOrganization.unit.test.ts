@@ -2,7 +2,6 @@ import { AdminService } from '@/lib/services/adminService/AdminService';
 import { UserContextService } from '@/lib/services/userContextService/userContextService';
 import verifyOrganization from './veirfyOrginization';
 import { authUserFactory } from '../../../../../__tests__/factories/auth/authUser.factory';
-import { expect } from '@jest/globals';
 import { expectFail } from '@/lib/test/expectFail';
 import { AppError } from '@/lib/errors/AppError';
 import { updateTag } from 'next/cache';

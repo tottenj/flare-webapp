@@ -2,7 +2,6 @@ import { EventService } from '@/lib/services/eventService/eventService';
 import ImageService from '@/lib/services/imageService/ImageService';
 import { createEventIntegration } from '../../factories/integration/event.factory';
 import { createOrgIntegration } from '../../factories/integration/org.factory';
-import { expect } from '@jest/globals';
 import { createAuthOrgIntegration } from '../../factories/integration/helpers/createAuthOrgIntegration';
 import { EventStatus } from '#prisma/generated/enums';
 import { OrgEventFilter } from '@/lib/types/OrgEventFilter';

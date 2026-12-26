@@ -1,6 +1,4 @@
-import { expect } from '@jest/globals';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import '@testing-library/jest-dom/jest-globals';
 import type { ComponentProps, ReactNode } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 

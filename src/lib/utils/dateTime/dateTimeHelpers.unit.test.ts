@@ -1,5 +1,4 @@
 import { parseZonedToISO, parseZonedToUTC } from '@/lib/utils/dateTime/dateTimeHelpers';
-import {expect} from "@jest/globals"
 
 describe('parseZonedToUTC', () => {
   it('correctly converts America/Toronto time to UTC', () => {

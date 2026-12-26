@@ -1,6 +1,5 @@
 import z from 'zod';
 import { extractFieldErrors } from './extractError';
-import {expect} from "@jest/globals"
 
 describe('extractFieldErrors', () => {
   it('returns empty object when tree has no properties', () => {

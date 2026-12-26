@@ -4,7 +4,6 @@ import { expectFail } from '@/lib/test/expectFail';
 import deleteUserUseCase from '@/lib/useCase/deleteUserUseCase';
 import { updateTag } from 'next/cache';
 import { cookies } from 'next/headers';
-import { expect, it } from '@jest/globals';
 
 jest.mock('@/lib/services/userContextService/userContextService', () => ({
   UserContextService: {

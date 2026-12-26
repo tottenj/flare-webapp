@@ -1,5 +1,4 @@
 import { UserDomain } from "./UserDomain";
-import {expect} from "@jest/globals"
 
 
 describe('UserDomain.onSignUp', () => {

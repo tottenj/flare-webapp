@@ -1,7 +1,6 @@
 import { logger } from '@/lib/logger';
 import ImageService from '@/lib/services/imageService/ImageService';
 import cleanupUploadedImageOnFailure from '@/lib/storage/cleanupUploadedImageOnFailure';
-import { expect } from '@jest/globals';
 
 jest.mock('@/lib/services/imageService/ImageService', () => ({
   deleteByStoragePath: jest.fn().mockResolvedValue(undefined),

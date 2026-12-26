@@ -1,7 +1,6 @@
 import AuthGateway from "@/lib/auth/authGateway";
 import getAuthenticatedUser from "@/lib/auth/utils/getAuthenticatedUser"
 import { cookies } from "next/headers";
-import {expect} from "@jest/globals"
 import { logger } from "@/lib/logger";
 
 

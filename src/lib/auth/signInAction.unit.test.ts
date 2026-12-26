@@ -1,6 +1,5 @@
 import { cookies } from 'next/headers';
 import { AuthService } from '../services/authService/AuthService';
-import { expect } from '@jest/globals';
 import signInAction from './signInAction';
 import { logger } from '../logger';
 import { AuthErrors } from '../errors/authError';

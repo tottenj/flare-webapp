@@ -1,6 +1,5 @@
 import { ImageMetadata } from '@/lib/schemas/proof/ImageMetadata';
 import AccountService from '@/lib/services/accountService/AccountService';
-import { expect } from '@jest/globals';
 import { prisma } from '../../../prisma/prismaClient';
 import { AuthErrors } from '@/lib/errors/authError';
 import ImageService from '@/lib/services/imageService/ImageService';

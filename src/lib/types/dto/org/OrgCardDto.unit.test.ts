@@ -1,5 +1,4 @@
 import { mapOrgCardRowToDto, OrgCardRow } from '@/lib/types/dto/org/OrgCardDto';
-import { expect } from '@jest/globals';
 
 const row: OrgCardRow = {
   id: 'org-1',

@@ -1,6 +1,4 @@
-import { expect } from '@jest/globals';
 import { fireEvent, render, screen } from '@testing-library/react';
-import '@testing-library/jest-dom/jest-globals';
 import type { ComponentProps, ReactNode } from 'react';
 import { UserContextService } from '@/lib/services/userContextService/userContextService';
 import { signOutUser } from '@/lib/firebase/auth/signOutUser';

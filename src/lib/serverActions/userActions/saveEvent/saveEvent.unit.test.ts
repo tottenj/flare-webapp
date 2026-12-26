@@ -3,7 +3,6 @@ import { EventErrors } from '@/lib/errors/eventErrors/EventErrors';
 import { EventService } from '@/lib/services/eventService/eventService';
 import { UserContextService } from '@/lib/services/userContextService/userContextService';
 import { expectFail } from '@/lib/test/expectFail';
-import { expect } from '@jest/globals';
 
 jest.mock('@/lib/services/userContextService/userContextService', () => ({
   __esModule: true,

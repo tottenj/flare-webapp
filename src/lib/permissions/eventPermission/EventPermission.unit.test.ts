@@ -1,4 +1,3 @@
-import { describe, expect, it } from '@jest/globals';
 import EventPermission from '@/lib/permissions/eventPermission/EventPermission';
 import { EventStatus, OrganizationMemberRole, OrgStatus } from '#prisma/generated/enums';
 import { authOrgFactory } from '../../../../__tests__/factories/auth/authOrg.factory';

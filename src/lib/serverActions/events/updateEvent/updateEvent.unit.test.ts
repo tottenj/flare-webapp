@@ -3,7 +3,6 @@ import { authOrgFactory } from '../../../../../__tests__/factories/auth/authOrg.
 import { EventService } from '@/lib/services/eventService/eventService';
 import { editEventInputFactory } from '../../../../../__tests__/factories/service/editEventInput.factory';
 import editEvent from '@/lib/serverActions/events/updateEvent/updateEvent';
-import { expect } from '@jest/globals';
 import cleanupUploadedImageOnFailure from '@/lib/storage/cleanupUploadedImageOnFailure';
 import { AppError } from '@/lib/errors/AppError';
 import { expectFail } from '@/lib/test/expectFail';

@@ -1,5 +1,4 @@
 import getPlaces from "./getPlaces";
-import { expect } from '@jest/globals';
 
 describe('getPlaces', () =>{
     it('returns place suggestions if requestId matches', async () =>{

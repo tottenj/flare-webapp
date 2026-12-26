@@ -3,7 +3,6 @@ import { profilePicDal } from '@/lib/dal/profiePicDal/ProfilePicDal';
 import { ImageMetadata } from '@/lib/schemas/proof/ImageMetadata';
 import AccountService from '@/lib/services/accountService/AccountService';
 import ImageService from '@/lib/services/imageService/ImageService';
-import { expect } from '@jest/globals';
 import { prisma } from '../../../../prisma/prismaClient';
 import { userDal } from '@/lib/dal/userDal/UserDal';
 import { orgProfileDal } from '@/lib/dal/orgProfileDal/OrgProfileDal';

@@ -3,7 +3,6 @@ import { createEventIntegration } from '../../factories/integration/event.factor
 import { createOrgIntegration } from '../../factories/integration/org.factory';
 import { createUserIntegration } from '../../factories/integration/user.factory';
 import { AuthenticatedUser } from '@/lib/types/AuthenticatedUser';
-import { expect } from '@jest/globals';
 import { prisma } from '../../../prisma/prismaClient';
 
 describe('saveEvent (integration)', () => {

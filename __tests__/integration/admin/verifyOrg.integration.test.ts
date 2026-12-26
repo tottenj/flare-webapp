@@ -1,7 +1,6 @@
 import { AdminService } from '@/lib/services/adminService/AdminService';
 import { createAdminIntegration } from '../../factories/integration/admin.factory';
 import { createOrgIntegration } from '../../factories/integration/org.factory';
-import { expect } from '@jest/globals';
 import { AuthenticatedUser } from '@/lib/types/AuthenticatedUser';
 import { prisma } from '../../../prisma/prismaClient';
 

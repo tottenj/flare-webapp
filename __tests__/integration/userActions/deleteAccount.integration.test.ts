@@ -1,6 +1,5 @@
 import { createUserIntegration } from '../../factories/integration/user.factory';
 import AuthGateway from '@/lib/auth/authGateway';
-import { expect } from '@jest/globals';
 import deleteUserUseCase from '@/lib/useCase/deleteUserUseCase';
 import ImageService from '@/lib/services/imageService/ImageService';
 import { createOrgIntegration } from '../../factories/integration/org.factory';

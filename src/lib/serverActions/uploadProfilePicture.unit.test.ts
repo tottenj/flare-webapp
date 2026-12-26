@@ -4,7 +4,6 @@ import uploadProfilePicture from '@/lib/serverActions/uploadProfilePicture';
 import AccountService from '@/lib/services/accountService/AccountService';
 import { UserContextService } from '@/lib/services/userContextService/userContextService';
 import { expectFail } from '@/lib/test/expectFail';
-import { expect } from '@jest/globals';
 
 jest.mock('@/lib/services/accountService/AccountService', () => ({
   __esModule: true,

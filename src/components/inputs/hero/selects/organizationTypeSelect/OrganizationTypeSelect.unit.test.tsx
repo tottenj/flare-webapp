@@ -1,5 +1,4 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { expect } from '@jest/globals';
 import OrganizationTypeSelect from './OrganizationTypeSelect';
 import { OrganizationTypeSchema } from '@/lib/schemas/org/OrganizationTypeSchema';
 import { ORGANIZATION_TYPE_OPTIONS } from '@/lib/types/OrganizationType';

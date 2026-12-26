@@ -9,7 +9,6 @@ import { UserContextService } from '@/lib/services/userContextService/userContex
 import { expectFail } from '@/lib/test/expectFail';
 import { ActionResult } from '@/lib/types/responses/ActionResult';
 import { PRICE_TYPE } from '@/lib/types/PriceType';
-import { expect } from '@jest/globals';
 import { AgeRestriction, EventCategory } from '#prisma/generated/enums';
 import { authOrgFactory } from '../../../../../__tests__/factories/auth/authOrg.factory';
 
