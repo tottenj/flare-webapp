@@ -35,6 +35,20 @@ describe('HeroButton', () => {
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 
+  it('styles the variant and keeps the className it is given', () => {
+    render(
+      <HeroButton variant="danger" className="w-full">
+        Delete
+      </HeroButton>
+    );
+    expect(screen.getByRole('button', { name: 'Delete' })).toHaveClass('bg-danger', 'w-full');
+  });
+
+  it('is primary by default', () => {
+    render(<HeroButton>Next</HeroButton>);
+    expect(screen.getByRole('button', { name: 'Next' })).toHaveClass('bg-accent');
+  });
+
   it('forwards the disabled state', () => {
     render(<HeroButton isDisabled>Cancel</HeroButton>);
     expect(screen.getByRole('button', { name: 'Cancel' })).toBeDisabled();

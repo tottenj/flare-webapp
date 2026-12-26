@@ -1,6 +1,5 @@
-import { buttonVariants } from '@heroui/react';
+import LinkButton from '@/components/buttons/linkButton/LinkButton';
 import FlareLogo from '@/components/flare/configurableLogo/ConfigurableLogo';
-import Link from 'next/link';
 import HeroCard from '@/components/ui/HeroCard/HeroCard';
 
 export default function Confirmation() {
@@ -18,9 +17,7 @@ export default function Confirmation() {
           </p>
         </div>
 
-        <Link href="/signin" className={buttonVariants({ variant: 'primary' })}>
-          Go to Login
-        </Link>
+        <LinkButton href="/signin">Go to Login</LinkButton>
       </HeroCard.Content>
     </HeroCard>
   );
