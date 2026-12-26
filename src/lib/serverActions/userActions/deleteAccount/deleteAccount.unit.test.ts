@@ -2,6 +2,7 @@ import AuthGateway from '@/lib/auth/authGateway';
 import deleteAccount from '@/lib/serverActions/userActions/deleteAccount/deleteAccount';
 import { expectFail } from '@/lib/test/expectFail';
 import deleteUserUseCase from '@/lib/useCase/deleteUserUseCase';
+import { updateTag } from 'next/cache';
 import { cookies } from 'next/headers';
 import { expect, it } from '@jest/globals';
 
@@ -30,6 +31,10 @@ jest.mock('@/lib/auth/authGateway', () => ({
 
 jest.mock('next/headers', () => ({
   cookies: jest.fn(),
+}));
+
+jest.mock('next/cache', () => ({
+  updateTag: jest.fn(),
 }));
 
 const mockedAuthGateway = jest.mocked(AuthGateway);
@@ -62,6 +67,7 @@ describe('delete Account', () => {
       },
       firebaseUid: 'firebaseUid',
     });
+    expect(updateTag).toHaveBeenCalledWith('public-events');
     expect(deleteCookieMock).toHaveBeenCalledWith('session');
     expect(res).toEqual({ ok: true, data: null });
   });
@@ -85,6 +91,7 @@ describe('delete Account', () => {
     const res = await deleteAccount({ idToken: 'validToken' });
     const failed = expectFail(res);
     expect(failed.code).toBe('UNKNOWN');
+    expect(updateTag).not.toHaveBeenCalled();
     expect(deleteCookieMock).not.toHaveBeenCalled();
   });
 });

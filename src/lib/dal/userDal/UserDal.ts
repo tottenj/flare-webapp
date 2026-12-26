@@ -86,48 +86,16 @@ export class UserDal {
             },
           },
         },
-        organizationProfile: {
-          select: {
-            proofs: {
-              select: {
-                imageAsset: {
-                  select: { id: true, storagePath: true },
-                },
-              },
-            },
-            events: {
-              select: {
-                image: {
-                  select: { id: true, storagePath: true },
-                },
-              },
-            },
-          },
-        },
       },
     });
 
     if (!user) return [];
 
-    const assets: DeletedImageAsset[] = [];
-
-    if (user.profilePic?.imageAsset) {
-      assets.push(user.profilePic.imageAsset);
-    }
-
-    user.organizationProfile?.proofs.forEach((p) => {
-      if (p.imageAsset) assets.push(p.imageAsset);
-    });
-
-    user.organizationProfile?.events.forEach((e) => {
-      if (e.image) assets.push(e.image);
-    });
-
     await client.user.delete({
       where: { id: userId },
     });
 
-    return assets;
+    return user.profilePic ? [user.profilePic.imageAsset] : [];
   }
 }
 

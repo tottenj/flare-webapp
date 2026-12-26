@@ -1,6 +1,7 @@
 import { OrgProfileDomainProps } from '@/lib/domain/orgProfileDomain/OrgProfileDomain';
 import { prisma } from '../../../../prisma/prismaClient';
 import { Prisma } from '#prisma/generated/client';
+import { DeletedImageAsset } from '@/lib/dal/imageAssetDal/ImageAssetDal';
 import { OrgCardInclude, OrgCardRow } from '@/lib/types/dto/org/OrgCardDto';
 import { AdminOrgRow, adminOrgRowInclude } from '@/lib/types/dto/admin/AdminOrgDetailsDto';
 
@@ -64,6 +65,41 @@ export class OrgProfileDal {
     });
 
     return result.count > 0;
+  }
+
+  // Deletes orgs that would have no owner left without this user, even if they have other members.
+  // Returns their images, which the cascade leaves behind.
+  async deleteSolelyOwnedBy(
+    userId: string,
+    tx?: Prisma.TransactionClient
+  ): Promise<DeletedImageAsset[]> {
+    const client = tx ?? prisma;
+    const imageSelect = { select: { id: true, storagePath: true } };
+
+    const orgs = await client.organizationProfile.findMany({
+      where: {
+        members: {
+          some: { userId, role: 'OWNER' },
+          none: { userId: { not: userId }, role: 'OWNER' },
+        },
+      },
+      select: {
+        id: true,
+        proofs: { select: { imageAsset: imageSelect } },
+        events: { select: { image: imageSelect } },
+      },
+    });
+
+    if (orgs.length === 0) return [];
+
+    await client.organizationProfile.deleteMany({
+      where: { id: { in: orgs.map((org) => org.id) } },
+    });
+
+    return orgs.flatMap((org) => [
+      ...org.proofs.map((proof) => proof.imageAsset),
+      ...org.events.flatMap((event) => event.image ?? []),
+    ]);
   }
 }
 

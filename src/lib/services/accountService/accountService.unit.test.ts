@@ -6,6 +6,7 @@ import ImageService from '@/lib/services/imageService/ImageService';
 import { expect } from '@jest/globals';
 import { prisma } from '../../../../prisma/prismaClient';
 import { userDal } from '@/lib/dal/userDal/UserDal';
+import { orgProfileDal } from '@/lib/dal/orgProfileDal/OrgProfileDal';
 
 jest.mock('../../../../prisma/prismaClient', () => {
   return {
@@ -46,6 +47,13 @@ jest.mock('@/lib/dal/userDal/UserDal', () => ({
   __esModule: true,
   userDal: {
     deleteUser: jest.fn(),
+  },
+}));
+
+jest.mock('@/lib/dal/orgProfileDal/OrgProfileDal', () => ({
+  __esModule: true,
+  orgProfileDal: {
+    deleteSolelyOwnedBy: jest.fn(),
   },
 }));
 
@@ -165,11 +173,14 @@ describe('AccountService.deleteAccount', () => {
     jest.clearAllMocks();
     (ImageService.deleteByStoragePath as jest.Mock).mockResolvedValue(undefined);
     (ImageService.deleteManyByStoragePaths as jest.Mock).mockResolvedValue(undefined);
+    (orgProfileDal.deleteSolelyOwnedBy as jest.Mock).mockResolvedValue([]);
   });
 
-  it("successfully deletes user's account and images", async () => {
+  it("deletes the user's orgs, then the user, then their images", async () => {
     (userDal.deleteUser as jest.Mock).mockResolvedValueOnce([
       { id: 'id1', storagePath: 'users/firebaseUid/profile-pic/cryptoId' },
+    ]);
+    (orgProfileDal.deleteSolelyOwnedBy as jest.Mock).mockResolvedValueOnce([
       { id: 'id2', storagePath: 'users/firebaseUid/proof-images/proof1/cryptoId' },
     ]);
     const authUser = {
@@ -179,8 +190,12 @@ describe('AccountService.deleteAccount', () => {
     const idTokenUID = 'firebaseUid';
 
     await AccountService.deleteAccount({ authenticatedUser: authUser, idTokenUID });
-    expect(userDal.deleteUser).toHaveBeenCalledWith('userId');
-    expect(imageAssetDal.deleteMany).toHaveBeenCalledWith(['id1', 'id2']);
+    expect(orgProfileDal.deleteSolelyOwnedBy).toHaveBeenCalledWith('userId', expect.any(Object));
+    expect(userDal.deleteUser).toHaveBeenCalledWith('userId', expect.any(Object));
+    expect(
+      (orgProfileDal.deleteSolelyOwnedBy as jest.Mock).mock.invocationCallOrder[0]
+    ).toBeLessThan((userDal.deleteUser as jest.Mock).mock.invocationCallOrder[0]);
+    expect(imageAssetDal.deleteMany).toHaveBeenCalledWith(['id1', 'id2'], expect.any(Object));
     expect(ImageService.deleteManyByStoragePaths).toHaveBeenCalledWith([
       'users/firebaseUid/profile-pic/cryptoId',
       'users/firebaseUid/proof-images/proof1/cryptoId',
@@ -196,8 +211,20 @@ describe('AccountService.deleteAccount', () => {
     const idTokenUID = 'firebaseUid';
 
     await AccountService.deleteAccount({ authenticatedUser: authUser, idTokenUID });
-    expect(userDal.deleteUser).toHaveBeenCalledWith('userId');
+    expect(userDal.deleteUser).toHaveBeenCalledWith('userId', expect.any(Object));
     expect(imageAssetDal.deleteMany).not.toHaveBeenCalled();
+    expect(ImageService.deleteManyByStoragePaths).not.toHaveBeenCalled();
+  });
+
+  it('keeps the stored files when the database deletion fails', async () => {
+    (userDal.deleteUser as jest.Mock).mockRejectedValueOnce(new Error('Error'));
+
+    await expect(
+      AccountService.deleteAccount({
+        authenticatedUser: { userId: 'userId', firebaseUid: 'firebaseUid' },
+        idTokenUID: 'firebaseUid',
+      })
+    ).rejects.toThrow();
     expect(ImageService.deleteManyByStoragePaths).not.toHaveBeenCalled();
   });
 
@@ -213,6 +240,7 @@ describe('AccountService.deleteAccount', () => {
     ).rejects.toMatchObject({
       code: 'AUTH_UNAUTHORIZED',
     });
+    expect(orgProfileDal.deleteSolelyOwnedBy).not.toHaveBeenCalled();
     expect(userDal.deleteUser).not.toHaveBeenCalled();
     expect(imageAssetDal.deleteMany).not.toHaveBeenCalled();
     expect(ImageService.deleteManyByStoragePaths).not.toHaveBeenCalled();
