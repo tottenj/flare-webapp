@@ -4,6 +4,5 @@ import { UserContextService } from '@/lib/services/userContextService/userContex
 
 export default async function DashboardShell() {
   const context = await UserContextService.requireUser();
-
   return context.flags.isAdmin ? <AdminDashboardShell /> : <UserDashboardShell />;
 }
