@@ -232,11 +232,11 @@ describe('EventService.getEventById', () => {
       organizationId: 'orgId',
       status: 'DRAFT',
     });
-    const mockActor = {
+    const mockActor = authOrgFactory({
       userId: 'userId',
       orgId: 'orgId',
       firebaseUid: 'uid',
-    };
+    });
 
     (eventDal.getEvent as jest.Mock).mockResolvedValueOnce(mockEvent);
     (mapEventRowToDto as jest.Mock).mockReturnValueOnce(mappedDto);
@@ -265,11 +265,11 @@ describe('EventService.getEventById', () => {
       organizationId: 'orgId',
       status: 'DRAFT',
     });
-    const mockActor = {
+    const mockActor = authOrgFactory({
       userId: 'userId',
       orgId: 'orgId2',
       firebaseUid: 'uid',
-    };
+    });
 
     (eventDal.getEvent as jest.Mock).mockResolvedValueOnce(mockEvent);
     (mapEventRowToDto as jest.Mock).mockReturnValueOnce(mappedDto);
@@ -306,11 +306,11 @@ describe('EventService.getEventById', () => {
         status: 'PENDING',
       },
     });
-    const mockActor = {
+    const mockActor = authOrgFactory({
       userId: 'userId',
       orgId: 'orgId',
       firebaseUid: 'uid',
-    };
+    });
 
     (eventDal.getEvent as jest.Mock).mockResolvedValueOnce(mockEvent);
     (mapEventRowToDto as jest.Mock).mockReturnValueOnce(mappedDto);
@@ -369,11 +369,11 @@ describe('EventService.getOrgUpcomingEvent', () => {
         orgName: 'name',
       },
     });
-    const actor = {
+    const actor = authOrgFactory({
       userId: 'userId',
       orgId: 'orgId',
       firebaseUid: 'uid',
-    };
+    });
 
     (eventDal.getUpcomingOrgEvent as jest.Mock).mockResolvedValue(mockRow);
     (mapEventRowToDto as jest.Mock).mockReturnValue(mappedDto);
@@ -409,11 +409,11 @@ describe('EventService.getOrgUpcomingEvent', () => {
       },
     });
 
-    const actor = {
+    const actor = authOrgFactory({
       userId: 'userId',
       orgId: 'orgId2',
       firebaseUid: 'uid',
-    };
+    });
 
     (eventDal.getUpcomingOrgEvent as jest.Mock).mockResolvedValue(mockRow);
     (mapEventRowToDto as jest.Mock).mockReturnValue(mappedDto);
@@ -432,11 +432,11 @@ describe('EventService.getEditData', () => {
 
   it('successfully gets edit data', async () => {
     const eventId = 'eventId';
-    const actor = {
+    const actor = authOrgFactory({
       userId: 'userId',
       orgId: 'orgId',
       firebaseUid: 'uid',
-    };
+    });
     const eventRow = buildEventRow({
       id: eventId,
       organizationId: actor.orgId,
@@ -495,11 +495,11 @@ describe('EventService.getEditData', () => {
 
   it('throws error if no event found', async () => {
     const eventId = 'eventId';
-    const actor = {
+    const actor = authOrgFactory({
       userId: 'userId',
       orgId: 'orgId',
       firebaseUid: 'uid',
-    };
+    });
     (eventDal.getEvent as jest.Mock).mockResolvedValueOnce(null);
     await expect(EventService.getEditData(eventId, actor)).rejects.toMatchObject({
       code: 'EVENT_NOT_FOUND',
@@ -513,11 +513,11 @@ describe('EventService.getEditData', () => {
 
   it('returns edit data with placeholder image when storage file is missing', async () => {
     const eventId = 'eventId';
-    const actor = {
+    const actor = authOrgFactory({
       userId: 'userId',
       orgId: 'orgId',
       firebaseUid: 'uid',
-    };
+    });
     const eventRow = buildEventRow({
       id: eventId,
       organizationId: actor.orgId,
@@ -568,11 +568,11 @@ describe('EventService.getEditData', () => {
 
   it("throws error if user can't edit image", async () => {
     const eventId = 'eventId';
-    const actor = {
+    const actor = authOrgFactory({
       userId: 'userId',
       orgId: 'orgId',
       firebaseUid: 'uid',
-    };
+    });
     (EventService as any).assertCanEdit.mockRejectedValueOnce(new Error('Cannot edit event'));
     await expect(EventService.getEditData(eventId, actor)).rejects.toThrow('Cannot edit event');
     expect(eventDal.getEvent).not.toHaveBeenCalled();

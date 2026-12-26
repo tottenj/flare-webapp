@@ -7,6 +7,7 @@ export function authOrgFactory(
     orgId: 'org1',
     firebaseUid: 'uid3',
     userId: '3',
+    role: 'OWNER',
     ...overrides,
   };
 }

@@ -73,6 +73,7 @@ export class UserContextService {
     return {
       ...this.getUserActor(ctx),
       orgId: membership.organization.id,
+      role: membership.role,
     };
   }
 
