@@ -35,6 +35,22 @@ jobs:
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
 
+  type-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.18.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Creates the route types (PageProps, LayoutProps) that a fresh checkout doesn't have.
+      - run: pnpm exec next typegen
+      - run: pnpm run type-check
+
   unit-tests:
     runs-on: ubuntu-latest
     steps:
