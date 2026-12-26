@@ -1,23 +1,77 @@
 {
-  "version": 1,
   "skills": {
+    "component-docs": {
+      "commit": "c762419363d8e9ae275a147aeffb5528756d4a27",
+      "computedHash": "c0ff93cd23de5f55a3159aa70688595cbe3237ca98af50340074ecbcb05f4f1b",
+      "installMode": "copy",
+      "ref": "v11.1.0",
+      "skillPath": "skills/component-docs/SKILL.md",
+      "source": "storybookjs/skills",
+      "sourceType": "github"
+    },
     "heroui-react": {
-      "source": "heroui-inc/heroui",
-      "sourceType": "github",
+      "computedHash": "30701672e3efefe0e1fbeaadd118010d18b697db674d87ac24103e0a470064a9",
       "skillPath": "skills/heroui-react/SKILL.md",
-      "computedHash": "c11684a8843e4c511b03a0c9c5b9cad09eb1babbf23650e1b75c45d387cadd7a"
+      "source": "heroui-inc/heroui",
+      "sourceType": "github"
     },
     "next-cache-components-adoption": {
-      "source": "vercel/next.js",
-      "sourceType": "github",
+      "computedHash": "2bf109a8693bb67ba45e05a531021bda876fafe048e764ffffe1bb1c460ec286",
       "skillPath": "skills/next-cache-components-adoption/SKILL.md",
-      "computedHash": "38eb3cb9e625b46b54493459a106ac410bc0fe59b124903d55f5090c959d292f"
+      "source": "vercel/next.js",
+      "sourceType": "github"
     },
     "next-partial-prefetching-adoption": {
-      "source": "vercel/next.js",
-      "sourceType": "github",
+      "computedHash": "0e74ef2a7654b98deec493326591f52d28ac9a611c0e09a60c9bd4d9d9d289d5",
       "skillPath": "skills/next-partial-prefetching-adoption/SKILL.md",
-      "computedHash": "6fb1757aee3491689ec704b397f4b7ff9e276f500a66403867e77a16b2038594"
+      "source": "vercel/next.js",
+      "sourceType": "github"
+    },
+    "storybook-setup": {
+      "commit": "c762419363d8e9ae275a147aeffb5528756d4a27",
+      "computedHash": "41d758cf7860913be2f647bb19bee576bdb1af6af3464ede6b0cacf9712f8f72",
+      "installMode": "copy",
+      "ref": "v11.1.0",
+      "skillPath": "skills/storybook-setup/SKILL.md",
+      "source": "storybookjs/skills",
+      "sourceType": "github"
+    },
+    "storybook-upgrade": {
+      "commit": "c762419363d8e9ae275a147aeffb5528756d4a27",
+      "computedHash": "66a62772f2e86c4e5482d50a1acd14a5e34abfe3cd85be55985c6ee890d2b729",
+      "installMode": "copy",
+      "ref": "v11.1.0",
+      "skillPath": "skills/storybook-upgrade/SKILL.md",
+      "source": "storybookjs/skills",
+      "sourceType": "github"
+    },
+    "test-stories": {
+      "commit": "c762419363d8e9ae275a147aeffb5528756d4a27",
+      "computedHash": "4a5f46345c391cd65249f36a669e942ea142bdb513125b6c882b2a494ad53b1b",
+      "installMode": "copy",
+      "ref": "v11.1.0",
+      "skillPath": "skills/test-stories/SKILL.md",
+      "source": "storybookjs/skills",
+      "sourceType": "github"
+    },
+    "ui-review": {
+      "commit": "c762419363d8e9ae275a147aeffb5528756d4a27",
+      "computedHash": "815d054e688fa19e6b4b77421a8d9a0f74aabd55b7ca835c14379912bb82b2a4",
+      "installMode": "copy",
+      "ref": "v11.1.0",
+      "skillPath": "skills/ui-review/SKILL.md",
+      "source": "storybookjs/skills",
+      "sourceType": "github"
+    },
+    "write-stories": {
+      "commit": "c762419363d8e9ae275a147aeffb5528756d4a27",
+      "computedHash": "05567f5a8d34cd182f1388ccab05a11cff7419240e290489324cbec446947279",
+      "installMode": "copy",
+      "ref": "v11.1.0",
+      "skillPath": "skills/write-stories/SKILL.md",
+      "source": "storybookjs/skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
