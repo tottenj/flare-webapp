@@ -2,9 +2,9 @@ import PageContainer from '@/components/layout/PageContainer';
 import NavBar from '@/components/navBar/NavBar';
 import EventDetails from '@/features/events/components/event-details/EventDetails';
 import { mapEventToDetailsViewModel } from '@/features/events/components/event-details/mapEventToDetailsViewModel';
-import type { EventDto } from '@/lib/schemas/event/eventDtoSchema';
+import type { EventDetailsDto } from '@/features/events/schemas/eventDetailsDtoSchema';
 
-const sampleEvent: EventDto = {
+const sampleEvent: EventDetailsDto = {
   id: 'SampleEventId',
   status: 'PUBLISHED',
   title: 'Sample Event Title',
@@ -25,11 +25,16 @@ const sampleEvent: EventDto = {
   ageRestriction: 'AGE_18_PLUS',
   imagePath: '/stockEvent.jpg',
   category: 'ADVOCACY_EDUCATION',
-  tags: [],
-  ticketLink: null,
+  tags: [
+    { id: 'SampleTagId1', label: 'workshop' },
+    { id: 'SampleTagId2', label: 'community' },
+  ],
+  ticketLink: 'https://example.com/tickets',
   organization: {
     id: 'SampleOrganizationId',
     name: 'Sample Organization Name',
+    description: 'Sample organization description',
+    imagePath: null,
   },
 };
 

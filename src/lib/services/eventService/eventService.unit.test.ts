@@ -3,7 +3,7 @@ import { imageAssetDal } from '@/lib/dal/imageAssetDal/ImageAssetDal';
 import { locationDal } from '@/lib/dal/locationDal/LocationDal';
 import { EventService } from '@/lib/services/eventService/eventService';
 import ImageService from '@/lib/services/imageService/ImageService';
-import { mapEventRowToDto } from '@/lib/types/dto/event/EventDto';
+import { mapEventDetailsRowToDto, mapEventRowToDto } from '@/lib/types/dto/event/EventDto';
 import { buildEventRow } from '../../../../__tests__/factories/dal/eventRow.builder';
 import tagService from '@/lib/services/tagService/tagService';
 import { eventInputFactory } from '../../../../__tests__/factories/service/eventInput.factory';
@@ -221,10 +221,10 @@ describe('EventService.getEventById', () => {
     });
 
     (eventDal.getEvent as jest.Mock).mockResolvedValueOnce(mockRow);
-    (mapEventRowToDto as jest.Mock).mockReturnValueOnce(mappedDto);
+    (mapEventDetailsRowToDto as jest.Mock).mockReturnValueOnce(mappedDto);
     const res = await EventService.getEventById(mockEventId);
     expect(eventDal.getEvent).toHaveBeenCalledWith(mockEventId);
-    expect(mapEventRowToDto).toHaveBeenCalledWith(mockRow);
+    expect(mapEventDetailsRowToDto).toHaveBeenCalledWith(mockRow);
     expect(res).toEqual(mappedDto);
   });
 
@@ -236,10 +236,10 @@ describe('EventService.getEventById', () => {
     const viewer = { userId: 'userId', orgIds: ['otherOrg', 'orgId'] };
 
     (eventDal.getEvent as jest.Mock).mockResolvedValueOnce(mockEvent);
-    (mapEventRowToDto as jest.Mock).mockReturnValueOnce(mappedDto);
+    (mapEventDetailsRowToDto as jest.Mock).mockReturnValueOnce(mappedDto);
     const res = await EventService.getEventById(mockEventId, viewer);
     expect(eventDal.getEvent).toHaveBeenCalledWith(mockEventId);
-    expect(mapEventRowToDto).toHaveBeenCalledWith(mockEvent);
+    expect(mapEventDetailsRowToDto).toHaveBeenCalledWith(mockEvent);
     expect(res).toEqual(mappedDto);
   });
 
@@ -250,10 +250,10 @@ describe('EventService.getEventById', () => {
     });
 
     (eventDal.getEvent as jest.Mock).mockResolvedValueOnce(mockEvent);
-    (mapEventRowToDto as jest.Mock).mockReturnValueOnce(mappedDto);
+    (mapEventDetailsRowToDto as jest.Mock).mockReturnValueOnce(mappedDto);
     const res = await EventService.getEventById(mockEventId);
     expect(eventDal.getEvent).toHaveBeenCalledWith(mockEventId);
-    expect(mapEventRowToDto).not.toHaveBeenCalled();
+    expect(mapEventDetailsRowToDto).not.toHaveBeenCalled();
     expect(res).toBeNull();
   });
 
@@ -265,10 +265,10 @@ describe('EventService.getEventById', () => {
     const viewer = { userId: 'userId', orgIds: ['orgId2'] };
 
     (eventDal.getEvent as jest.Mock).mockResolvedValueOnce(mockEvent);
-    (mapEventRowToDto as jest.Mock).mockReturnValueOnce(mappedDto);
+    (mapEventDetailsRowToDto as jest.Mock).mockReturnValueOnce(mappedDto);
     const res = await EventService.getEventById(mockEventId, viewer);
     expect(eventDal.getEvent).toHaveBeenCalledWith(mockEventId);
-    expect(mapEventRowToDto).not.toHaveBeenCalled();
+    expect(mapEventDetailsRowToDto).not.toHaveBeenCalled();
     expect(res).toBeNull();
   });
 
@@ -283,10 +283,10 @@ describe('EventService.getEventById', () => {
     });
 
     (eventDal.getEvent as jest.Mock).mockResolvedValueOnce(mockEvent);
-    (mapEventRowToDto as jest.Mock).mockReturnValueOnce(mappedDto);
+    (mapEventDetailsRowToDto as jest.Mock).mockReturnValueOnce(mappedDto);
     const res = await EventService.getEventById(mockEventId);
     expect(eventDal.getEvent).toHaveBeenCalledWith(mockEventId);
-    expect(mapEventRowToDto).not.toHaveBeenCalled();
+    expect(mapEventDetailsRowToDto).not.toHaveBeenCalled();
     expect(res).toBeNull();
   });
 
@@ -302,10 +302,10 @@ describe('EventService.getEventById', () => {
     const viewer = { userId: 'userId', orgIds: ['otherOrg', 'orgId'] };
 
     (eventDal.getEvent as jest.Mock).mockResolvedValueOnce(mockEvent);
-    (mapEventRowToDto as jest.Mock).mockReturnValueOnce(mappedDto);
+    (mapEventDetailsRowToDto as jest.Mock).mockReturnValueOnce(mappedDto);
     const res = await EventService.getEventById(mockEventId, viewer);
     expect(eventDal.getEvent).toHaveBeenCalledWith(mockEventId);
-    expect(mapEventRowToDto).toHaveBeenCalledWith(mockEvent);
+    expect(mapEventDetailsRowToDto).toHaveBeenCalledWith(mockEvent);
     expect(res).toEqual(mappedDto);
   });
 
@@ -314,7 +314,7 @@ describe('EventService.getEventById', () => {
       buildEventRow({ status: 'PUBLISHED', organization: { orgName: 'name', status: 'VERIFIED' } })
     );
     // clearAllMocks keeps unused "once" values from earlier tests, so reset before queueing one.
-    (mapEventRowToDto as jest.Mock).mockReset().mockReturnValueOnce({ id: 'event-id-1' });
+    (mapEventDetailsRowToDto as jest.Mock).mockReset().mockReturnValueOnce({ id: 'event-id-1' });
     (eventDal.isSavedByUser as jest.Mock).mockResolvedValueOnce(true);
 
     const res = await EventService.getEventById(mockEventId, { userId: 'userId', orgIds: [] });
@@ -327,7 +327,7 @@ describe('EventService.getEventById', () => {
     (eventDal.getEvent as jest.Mock).mockResolvedValueOnce(null);
     const res = await EventService.getEventById(mockEventId);
     expect(eventDal.getEvent).toHaveBeenCalledWith(mockEventId);
-    expect(mapEventRowToDto).not.toHaveBeenCalled();
+    expect(mapEventDetailsRowToDto).not.toHaveBeenCalled();
     expect(res).toBeNull();
   });
 });

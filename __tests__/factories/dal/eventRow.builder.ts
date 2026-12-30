@@ -1,7 +1,11 @@
-import { EventRow } from '@/lib/types/dto/event/EventDto';
+import { EventDetailsRow } from '@/lib/types/dto/event/EventDto';
 
-export function buildEventRow(overrides?: Partial<EventRow>): EventRow {
-  const base: EventRow = {
+type EventRowOverrides = Partial<Omit<EventDetailsRow, 'organization'>> & {
+  organization?: Partial<EventDetailsRow['organization']>;
+};
+
+export function buildEventRow(overrides?: EventRowOverrides): EventDetailsRow {
+  const base: EventDetailsRow = {
     id: 'event-id-1',
     title: 'Test Event',
     description: 'Test description',
@@ -25,9 +29,18 @@ export function buildEventRow(overrides?: Partial<EventRow>): EventRow {
     currency: 'CAD',
 
     image: { storagePath: 'events/org-id/image.jpg' },
-    organization: { orgName: 'Test Org', status: 'VERIFIED' },
+    organization: {
+      orgName: 'Test Org',
+      status: 'VERIFIED',
+      description: 'Test org description',
+      profilePic: null,
+    },
     location: { address: '123 Test Street', placeId: 'place-123' },
   };
 
-  return { ...base, ...overrides };
+  return {
+    ...base,
+    ...overrides,
+    organization: { ...base.organization, ...overrides?.organization },
+  };
 }

@@ -3,7 +3,12 @@ import { EventDomainProps } from '@/lib/domain/eventDomain/EventDomain';
 
 import { prisma } from '../../../../prisma/prismaClient';
 import { OrgEventFilter } from '@/lib/types/OrgEventFilter';
-import { EventRow, eventRowInclude } from '@/lib/types/dto/event/EventDto';
+import {
+  EventDetailsRow,
+  eventDetailsRowInclude,
+  EventRow,
+  eventRowInclude,
+} from '@/lib/types/dto/event/EventDto';
 import { UserEventFilter } from '@/lib/types/UserEventFilter';
 import { Prisma } from '../../../../prisma/generated/client';
 
@@ -32,10 +37,10 @@ export class EventDal {
     });
   }
 
-  async getEvent(eventId: string): Promise<EventRow | null> {
+  async getEvent(eventId: string): Promise<EventDetailsRow | null> {
     return await prisma.flareEvent.findUnique({
       where: { id: eventId },
-      include: eventRowInclude,
+      include: eventDetailsRowInclude,
     });
   }
 

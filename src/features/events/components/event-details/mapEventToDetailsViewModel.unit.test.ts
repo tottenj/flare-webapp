@@ -1,5 +1,6 @@
 import { mapEventToDetailsViewModel } from './mapEventToDetailsViewModel';
 const event: Parameters<typeof mapEventToDetailsViewModel>[0] = {
+  id: 'event-1',
   title: 'Queer Dance Party',
   description: 'A night for dancing.',
   category: 'NIGHTLIFE',
@@ -7,10 +8,15 @@ const event: Parameters<typeof mapEventToDetailsViewModel>[0] = {
   startsAt: '2026-11-15T02:00:00.000Z',
   endsAt: null,
   timezone: 'America/Toronto',
-  organization: { id: 'org-1', name: 'Together Toronto' },
+  organization: {
+    id: 'org-1',
+    name: 'Together Toronto',
+    description: 'We host community nights.',
+    imagePath: 'orgs/pic.jpg',
+  },
   location: { address: 'Church St & Wellesley St', placeId: 'place-1' },
-  pricing: { type: 'FREE', minCents: null, maxCents: null, currency: 'CAD' },
-  tags: [],
+  pricing: { type: 'RANGE', minCents: 1500, maxCents: 2500, currency: 'CAD' },
+  tags: [{ id: 'tag-1', label: 'dance' }],
   ticketLink: null,
 };
 
@@ -18,11 +24,38 @@ describe('mapEventToDetailsViewModel', () => {
   it('turns the event into display-ready labels', () => {
     expect(mapEventToDetailsViewModel(event, 'https://example.com/poster.jpg')).toMatchObject({
       title: 'Queer Dance Party',
+      description: 'A night for dancing.',
+      tags: ['dance'],
       imageUrl: 'https://example.com/poster.jpg',
+      price: { amount: '$15 – $25', currency: 'CAD' },
+      ticketLink: null,
+      isSaved: false,
       categoryLabel: 'Nightlife',
       ageLabel: '19+',
-      organizerName: 'Together Toronto',
+      organizer: {
+        name: 'Together Toronto',
+        description: 'We host community nights.',
+        imagePath: 'orgs/pic.jpg',
+      },
       schedule: { dateLabel: 'Saturday, November 14' },
+    });
+  });
+
+  it("lets everyone save except members of the event's organization", () => {
+    const canSave = (orgIds?: string[]) =>
+      mapEventToDetailsViewModel(event, null, orgIds && { userId: 'user-1', orgIds }).canSave;
+
+    expect(canSave()).toBe(true);
+    expect(canSave(['other-org'])).toBe(true);
+    expect(canSave(['other-org', 'org-1'])).toBe(false);
+  });
+
+  it('leaves the currency off prices without a number', () => {
+    const free = { ...event, pricing: { ...event.pricing, type: 'FREE' as const } };
+
+    expect(mapEventToDetailsViewModel(free, null).price).toEqual({
+      amount: 'Free',
+      currency: null,
     });
   });
 

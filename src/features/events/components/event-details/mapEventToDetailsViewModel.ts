@@ -1,28 +1,55 @@
-import type { EventDto } from '@/lib/schemas/event/eventDtoSchema';
+import type { EventDetailsDto } from '@/features/events/schemas/eventDetailsDtoSchema';
 import { EVENT_CATEGORY_META } from '@/lib/types/EventCategory';
+import type { EventViewer } from '@/lib/types/EventViewer';
 import formatAgeRange from '@/lib/utils/ui/formatAgeRange/formatAgeRange';
 import { formatEventSchedule } from '../../utils/formatEventSchedule';
+import formatEventPrice from '@/lib/utils/ui/formatEventPrice/formatEventPrice';
 
 export type EventDetailsViewModel = ReturnType<typeof mapEventToDetailsViewModel>;
 export type EventLocationModel = {
   address: string;
   directionsUrl: string;
-} 
+};
 
 export function mapEventToDetailsViewModel(
-  event: Omit<EventDto, 'id' | 'status' | 'imagePath'>,
-  imageUrl: string | null
+  event: Omit<EventDetailsDto, 'status' | 'imagePath'>,
+  imageUrl: string | null,
+  viewer?: EventViewer
 ) {
   const { address, placeId } = event.location;
   return {
+    id: event.id,
     title: event.title,
+    description: event.description,
+    tags: event.tags.map((tag) => tag.label),
     imageUrl,
+    price: getPrice(event.pricing),
+    ticketLink: event.ticketLink,
+    // Signed-out visitors can press Save too: it sends them to sign in.
+    canSave: !viewer?.orgIds.includes(event.organization.id),
+    isSaved: event.viewer?.isSaved ?? false,
     categoryLabel: EVENT_CATEGORY_META[event.category].label,
     ageLabel: formatAgeRange(event.ageRestriction),
-    organizerName: event.organization.name,
+    organizer: {
+      name: event.organization.name,
+      description: event.organization.description,
+      imagePath: event.organization.imagePath,
+    },
     schedule: formatEventSchedule(event.startsAt, event.endsAt, event.timezone),
     location: address ? { address, directionsUrl: getDirectionsUrl(address, placeId) } : null,
   };
+}
+
+function getPrice({ type, minCents, maxCents, currency }: EventDetailsDto['pricing']) {
+  const amount = formatEventPrice({
+    priceType: type,
+    minPrice: minCents,
+    maxPrice: maxCents,
+    currency,
+    isCompact: true,
+  });
+  // Labels such as "Free" have no number, so they need no currency.
+  return { amount, currency: /\d/.test(amount) ? currency : null };
 }
 
 function getDirectionsUrl(address: string, placeId: string | null) {

@@ -1,8 +1,8 @@
+import { httpUrlSchema } from '@/lib/schemas/zodSchemaAdditions';
 import { AGE_RANGE_VALUES } from '@/lib/types/AgeRange';
 import { PRICE_TYPE_VALUES } from '@/lib/types/PriceType';
-import { EventCategory } from '../../../../prisma/generated/enums';
 import z from 'zod';
-import { httpUrlSchema } from '../zodSchemaAdditions';
+import { EventCategory } from '../../../../prisma/generated/enums';
 
 export const eventDtoSchema = z.object({
   id: z.string(),
@@ -18,6 +18,7 @@ export const eventDtoSchema = z.object({
   organization: z.object({
     id: z.string(),
     name: z.string(),
+    imagePath: z.string().nullable(),
   }),
   viewer: z
     .object({
@@ -40,7 +41,7 @@ export const eventDtoSchema = z.object({
       label: z.string(),
     })
   ),
-  ticketLink: httpUrlSchema.nullable()
+  ticketLink: httpUrlSchema.nullable(),
 });
 
 export type EventDto = z.infer<typeof eventDtoSchema>;

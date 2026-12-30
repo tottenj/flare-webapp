@@ -1,5 +1,5 @@
 import { LocationInputSchema } from '@/lib/schemas/LocationInputSchema';
-import { eventDtoSchema, type EventDto } from '@/lib/schemas/event/eventDtoSchema';
+import { eventDtoSchema, type EventDto } from '@/features/events/schemas/eventDtoSchema';
 import { ImageMetadataSchema } from '@/lib/schemas/proof/ImageMetadata';
 import z from 'zod';
 

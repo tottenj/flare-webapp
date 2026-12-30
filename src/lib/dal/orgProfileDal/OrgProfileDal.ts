@@ -85,6 +85,7 @@ export class OrgProfileDal {
       },
       select: {
         id: true,
+        profilePic: imageSelect,
         proofs: { select: { imageAsset: imageSelect } },
         events: { select: { image: imageSelect } },
       },
@@ -97,6 +98,7 @@ export class OrgProfileDal {
     });
 
     return orgs.flatMap((org) => [
+      ...(org.profilePic ? [org.profilePic] : []),
       ...org.proofs.map((proof) => proof.imageAsset),
       ...org.events.flatMap((event) => event.image ?? []),
     ]);

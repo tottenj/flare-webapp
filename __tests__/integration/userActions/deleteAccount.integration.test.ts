@@ -81,6 +81,7 @@ describe('deleteAccount (integration)', () => {
         },
       },
       org: {
+        profilePic: { create: { storagePath: `orgs/${firebaseUid}/profile-pic/pic1.jpg` } },
         proofs: {
           create: {
             platform: 'INSTAGRAM',
@@ -114,6 +115,7 @@ describe('deleteAccount (integration)', () => {
     expect(mockedDeleteUser).toHaveBeenCalledWith(fakeOrg.user.firebaseUid);
     expect(mockedDeleteManyByStoragePaths).toHaveBeenCalledWith([
       `users/${firebaseUid}/profile-pic/pic1.jpg`,
+      `orgs/${firebaseUid}/profile-pic/pic1.jpg`,
       `orgs/${firebaseUid}/proofs/proof1.jpg`,
       `events/${fakeOrg.org.id}/eventPic.jpg`,
     ]);
@@ -130,6 +132,7 @@ describe('deleteAccount (integration)', () => {
         storagePath: {
           in: [
             `users/${fakeOrg.user.firebaseUid}/profile-pic/pic1.jpg`,
+            `orgs/${fakeOrg.user.firebaseUid}/profile-pic/pic1.jpg`,
             `orgs/${fakeOrg.user.firebaseUid}/proofs/proof1.jpg`,
             `events/${fakeOrg.org.id}/eventPic.jpg`,
           ],

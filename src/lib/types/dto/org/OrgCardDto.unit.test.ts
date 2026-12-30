@@ -9,6 +9,7 @@ const row: OrgCardRow = {
   website: null,
   status: 'PENDING',
   locationId: 'location-1',
+  profilePicId: null,
   createdAt: new Date('2026-01-01'),
   updatedAt: new Date('2026-01-01'),
   location: { address: '519 Church St, Toronto' },

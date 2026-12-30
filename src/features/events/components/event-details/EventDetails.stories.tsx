@@ -3,11 +3,22 @@ import type { EventDetailsViewModel } from './mapEventToDetailsViewModel';
 import EventDetails from './EventDetails';
 
 const event: EventDetailsViewModel = {
+  id: 'event-1',
   title: 'Queer Dance Party',
+  description: 'A night of dancing with local DJs.\n\nAll are welcome.',
+  tags: ['dance', 'drag', 'live DJ'],
   imageUrl: '/stockEvent.jpg',
+  price: { amount: '$20 – $35', currency: 'CAD' },
+  ticketLink: 'https://tickets.example.com/event-1',
+  canSave: true,
+  isSaved: false,
   categoryLabel: 'Nightlife',
   ageLabel: '19+',
-  organizerName: 'Together Toronto',
+  organizer: {
+    name: 'Together Toronto',
+    description: 'We host community nights across the city.',
+    imagePath: null,
+  },
   schedule: {
     monthLabel: 'Nov',
     dayLabel: '14',
@@ -32,6 +43,10 @@ export const WithPoster: Story = {};
 
 export const WithoutPoster: Story = {
   args: { event: { ...event, imageUrl: null } },
+};
+
+export const WithoutTags: Story = {
+  args: { event: { ...event, tags: [] } },
 };
 
 export const LongTitle: Story = {

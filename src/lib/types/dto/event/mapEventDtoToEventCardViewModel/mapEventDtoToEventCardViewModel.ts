@@ -1,6 +1,6 @@
 'use server';
 import type { EventCardViewModel } from '@/lib/types/dto/event/mapEventDtoToEventCardViewModel/EventCardViewModel';
-import type { EventDto } from '@/lib/schemas/event/eventDtoSchema';
+import type { EventDto } from '@/features/events/schemas/eventDtoSchema';
 import ImageService from '@/lib/services/imageService/ImageService';
 import type { EventViewer } from '@/lib/types/EventViewer';
 import formatAgeRange from '@/lib/utils/ui/formatAgeRange/formatAgeRange';

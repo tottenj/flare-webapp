@@ -42,4 +42,14 @@ export default class Money {
       currency,
     }).format(this.toDollars());
   }
+
+  /** "$20" instead of "$20.00" or "US$20.00". Show the currency beside it, since "$" alone is unclear. */
+  formatCompact(locale = 'en-CA', currency = 'CAD'): string {
+    return new Intl.NumberFormat(locale, {
+      style: 'currency',
+      currency,
+      currencyDisplay: 'narrowSymbol',
+      minimumFractionDigits: this.cents % 100 === 0 ? 0 : 2,
+    }).format(this.toDollars());
+  }
 }

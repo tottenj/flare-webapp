@@ -3,7 +3,8 @@
     "allow": [
       "Bash(STORAGE_EMULATOR_HOST=127.0.0.1:9199 FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 pnpm exec dotenv -e .env.emulator -- firebase emulators:start --import=localTest)",
       "Bash(docker compose *)",
-      "Bash(docker volume *)"
+      "Bash(docker volume *)",
+      "Bash(node /private/tmp/claude-501/s/934180805147/scratchpad/check.cjs)"
     ],
     "additionalDirectories": [
       "/Users/joshtotten/.claude/plans"

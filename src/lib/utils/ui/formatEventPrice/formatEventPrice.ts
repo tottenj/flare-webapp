@@ -8,13 +8,19 @@ interface PriceFields {
   minPrice?: number | null;
   maxPrice?: number | null;
   currency: string;
+  /** Gives "$20 – $35", for places that show the currency code separately. */
+  isCompact?: boolean;
 }
 
 // Fixed so the server and browser produce the same text.
 const LOCALE = 'en-CA';
 
 export default function formatEventPrice(priceFields: PriceFields): string {
-  const { priceType, minPrice, maxPrice, currency } = priceFields;
+  const { priceType, minPrice, maxPrice, currency, isCompact = false } = priceFields;
+  const format = (cents: number) => {
+    const money = Money.fromCents(cents);
+    return isCompact ? money.formatCompact(LOCALE, currency) : money.format(LOCALE, currency);
+  };
 
   try {
     switch (priceType) {
@@ -26,13 +32,11 @@ export default function formatEventPrice(priceFields: PriceFields): string {
 
       case 'FIXED':
         if (minPrice == null) return 'Price TBD';
-        return Money.fromCents(minPrice).format(LOCALE, currency);
+        return format(minPrice);
 
       case 'RANGE':
         if (minPrice == null || maxPrice == null) return 'Price TBD';
-        const min = Money.fromCents(minPrice);
-        const max = Money.fromCents(maxPrice);
-        return `${min.format(LOCALE, currency)} - ${max.format(LOCALE, currency)}`;
+        return `${format(minPrice)} ${isCompact ? '–' : '-'} ${format(maxPrice)}`;
 
       default:
         return 'Price TBD';

@@ -1,4 +1,5 @@
-import type { EventDto } from '@/lib/schemas/event/eventDtoSchema';
+import type { EventDetailsDto } from '@/features/events/schemas/eventDetailsDtoSchema';
+import type { EventDto } from '@/features/events/schemas/eventDtoSchema';
 import { Prisma } from '../../../../../prisma/generated/client';
 
 export type EventRow = Prisma.FlareEventGetPayload<{
@@ -31,6 +32,25 @@ export const eventRowInclude = {
     select: {
       orgName: true,
       status: true,
+      profilePic: {
+        select: {
+          storagePath: true,
+        },
+      },
+    },
+  },
+} satisfies Prisma.FlareEventInclude;
+
+export type EventDetailsRow = Prisma.FlareEventGetPayload<{
+  include: typeof eventDetailsRowInclude;
+}>;
+
+export const eventDetailsRowInclude = {
+  ...eventRowInclude,
+  organization: {
+    select: {
+      ...eventRowInclude.organization.select,
+      description: true,
     },
   },
 } satisfies Prisma.FlareEventInclude;
@@ -50,6 +70,7 @@ export function mapEventRowToDto(row: EventRow): EventDto {
     organization: {
       id: row.organizationId,
       name: row.organization.orgName,
+      imagePath: row.organization.profilePic?.storagePath ?? null,
     },
     location: {
       address: row.location?.address ?? null,
@@ -64,5 +85,13 @@ export function mapEventRowToDto(row: EventRow): EventDto {
     ticketLink: row.ticketLink ?? null,
     viewer: undefined,
     tags: row.tags.map((eventTag) => ({ id: eventTag.tag.id, label: eventTag.tag.label })),
+  };
+}
+
+export function mapEventDetailsRowToDto(row: EventDetailsRow): EventDetailsDto {
+  const event = mapEventRowToDto(row);
+  return {
+    ...event,
+    organization: { ...event.organization, description: row.organization.description },
   };
 }

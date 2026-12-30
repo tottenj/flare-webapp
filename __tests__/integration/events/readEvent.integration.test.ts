@@ -122,6 +122,25 @@ describe('EventService.getEventById', () => {
     expect(res?.organization.name).toBe(org.org.orgName);
   });
 
+  it("returns the organization's description and picture path", async () => {
+    const { org } = await createOrgIntegration({
+      org: {
+        description: 'We host community nights.',
+        profilePic: { create: { storagePath: 'org-pic.jpg' } },
+      },
+    });
+    const event = await createEventIntegration({ organizationId: org.id });
+
+    const res = await EventService.getEventById(event.id);
+
+    expect(res?.organization).toEqual({
+      id: org.id,
+      name: org.orgName,
+      description: 'We host community nights.',
+      imagePath: 'org-pic.jpg',
+    });
+  });
+
   it('returns ticketLink when present', async () => {
     const org = await createOrgIntegration();
     const event = await createEventIntegration({

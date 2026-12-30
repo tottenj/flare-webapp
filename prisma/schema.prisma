@@ -25,21 +25,23 @@ model User {
 }
 
 model OrganizationProfile {
-  id         String               @id @default(cuid())
-  members    OrganizationMember[]
-  description String
-  email      String
-  phone      String
-  website    String?
-  orgName    String
-  status     OrgStatus            @default(DRAFT)
-  locationId String?
-  location   Location?            @relation(fields: [locationId], references: [id])
-  socials    OrgSocial?
-  proofs     OrgProofFile[]
-  events     FlareEvent[]
-  createdAt  DateTime             @default(now())
-  updatedAt  DateTime             @updatedAt
+  id           String               @id @default(cuid())
+  profilePicId String?              @unique
+  profilePic   ImageAsset?          @relation(fields: [profilePicId], references: [id])
+  members      OrganizationMember[]
+  description  String
+  email        String
+  phone        String
+  website      String?
+  orgName      String
+  status       OrgStatus            @default(DRAFT)
+  locationId   String?
+  location     Location?            @relation(fields: [locationId], references: [id])
+  socials      OrgSocial?
+  proofs       OrgProofFile[]
+  events       FlareEvent[]
+  createdAt    DateTime             @default(now())
+  updatedAt    DateTime             @updatedAt
 
   @@index([status])
 }
@@ -169,6 +171,7 @@ model ImageAsset {
 
   orgProofFiles OrgProofFile[]
   profilePics   ProfilePic[]
+  orgProfile    OrganizationProfile?
   events        FlareEvent[]
 }
 
@@ -192,7 +195,6 @@ model spatial_ref_sys {
   srtext    String? @db.VarChar(2048)
   proj4text String? @db.VarChar(2048)
 }
-
 
 enum OrganizationType {
   INDEPENDENT_ORGANIZER

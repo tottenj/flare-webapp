@@ -35,6 +35,7 @@ export default class ImageAssetDal {
       where: {
         profilePics: { none: {} },
         orgProofFiles: { none: {} },
+        orgProfile: { is: null },
         events: { none: {} },
       },
     });

@@ -226,6 +226,7 @@ export type ImageAssetWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"ImageAsset"> | Date | string
   orgProofFiles?: Prisma.OrgProofFileListRelationFilter
   profilePics?: Prisma.ProfilePicListRelationFilter
+  orgProfile?: Prisma.XOR<Prisma.OrganizationProfileNullableScalarRelationFilter, Prisma.OrganizationProfileWhereInput> | null
   events?: Prisma.FlareEventListRelationFilter
 }
 
@@ -238,6 +239,7 @@ export type ImageAssetOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   orgProofFiles?: Prisma.OrgProofFileOrderByRelationAggregateInput
   profilePics?: Prisma.ProfilePicOrderByRelationAggregateInput
+  orgProfile?: Prisma.OrganizationProfileOrderByWithRelationInput
   events?: Prisma.FlareEventOrderByRelationAggregateInput
 }
 
@@ -253,6 +255,7 @@ export type ImageAssetWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"ImageAsset"> | Date | string
   orgProofFiles?: Prisma.OrgProofFileListRelationFilter
   profilePics?: Prisma.ProfilePicListRelationFilter
+  orgProfile?: Prisma.XOR<Prisma.OrganizationProfileNullableScalarRelationFilter, Prisma.OrganizationProfileWhereInput> | null
   events?: Prisma.FlareEventListRelationFilter
 }, "id">
 
@@ -291,6 +294,7 @@ export type ImageAssetCreateInput = {
   createdAt?: Date | string
   orgProofFiles?: Prisma.OrgProofFileCreateNestedManyWithoutImageAssetInput
   profilePics?: Prisma.ProfilePicCreateNestedManyWithoutImageAssetInput
+  orgProfile?: Prisma.OrganizationProfileCreateNestedOneWithoutProfilePicInput
   events?: Prisma.FlareEventCreateNestedManyWithoutImageInput
 }
 
@@ -303,6 +307,7 @@ export type ImageAssetUncheckedCreateInput = {
   createdAt?: Date | string
   orgProofFiles?: Prisma.OrgProofFileUncheckedCreateNestedManyWithoutImageAssetInput
   profilePics?: Prisma.ProfilePicUncheckedCreateNestedManyWithoutImageAssetInput
+  orgProfile?: Prisma.OrganizationProfileUncheckedCreateNestedOneWithoutProfilePicInput
   events?: Prisma.FlareEventUncheckedCreateNestedManyWithoutImageInput
 }
 
@@ -315,6 +320,7 @@ export type ImageAssetUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orgProofFiles?: Prisma.OrgProofFileUpdateManyWithoutImageAssetNestedInput
   profilePics?: Prisma.ProfilePicUpdateManyWithoutImageAssetNestedInput
+  orgProfile?: Prisma.OrganizationProfileUpdateOneWithoutProfilePicNestedInput
   events?: Prisma.FlareEventUpdateManyWithoutImageNestedInput
 }
 
@@ -327,6 +333,7 @@ export type ImageAssetUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orgProofFiles?: Prisma.OrgProofFileUncheckedUpdateManyWithoutImageAssetNestedInput
   profilePics?: Prisma.ProfilePicUncheckedUpdateManyWithoutImageAssetNestedInput
+  orgProfile?: Prisma.OrganizationProfileUncheckedUpdateOneWithoutProfilePicNestedInput
   events?: Prisma.FlareEventUncheckedUpdateManyWithoutImageNestedInput
 }
 
@@ -357,14 +364,14 @@ export type ImageAssetUncheckedUpdateManyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type ImageAssetScalarRelationFilter = {
-  is?: Prisma.ImageAssetWhereInput
-  isNot?: Prisma.ImageAssetWhereInput
-}
-
 export type ImageAssetNullableScalarRelationFilter = {
   is?: Prisma.ImageAssetWhereInput | null
   isNot?: Prisma.ImageAssetWhereInput | null
+}
+
+export type ImageAssetScalarRelationFilter = {
+  is?: Prisma.ImageAssetWhereInput
+  isNot?: Prisma.ImageAssetWhereInput
 }
 
 export type ImageAssetCountOrderByAggregateInput = {
@@ -400,6 +407,22 @@ export type ImageAssetMinOrderByAggregateInput = {
 
 export type ImageAssetSumOrderByAggregateInput = {
   sizeBytes?: Prisma.SortOrder
+}
+
+export type ImageAssetCreateNestedOneWithoutOrgProfileInput = {
+  create?: Prisma.XOR<Prisma.ImageAssetCreateWithoutOrgProfileInput, Prisma.ImageAssetUncheckedCreateWithoutOrgProfileInput>
+  connectOrCreate?: Prisma.ImageAssetCreateOrConnectWithoutOrgProfileInput
+  connect?: Prisma.ImageAssetWhereUniqueInput
+}
+
+export type ImageAssetUpdateOneWithoutOrgProfileNestedInput = {
+  create?: Prisma.XOR<Prisma.ImageAssetCreateWithoutOrgProfileInput, Prisma.ImageAssetUncheckedCreateWithoutOrgProfileInput>
+  connectOrCreate?: Prisma.ImageAssetCreateOrConnectWithoutOrgProfileInput
+  upsert?: Prisma.ImageAssetUpsertWithoutOrgProfileInput
+  disconnect?: Prisma.ImageAssetWhereInput | boolean
+  delete?: Prisma.ImageAssetWhereInput | boolean
+  connect?: Prisma.ImageAssetWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ImageAssetUpdateToOneWithWhereWithoutOrgProfileInput, Prisma.ImageAssetUpdateWithoutOrgProfileInput>, Prisma.ImageAssetUncheckedUpdateWithoutOrgProfileInput>
 }
 
 export type ImageAssetCreateNestedOneWithoutOrgProofFilesInput = {
@@ -446,6 +469,70 @@ export type ImageAssetUpdateOneWithoutEventsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ImageAssetUpdateToOneWithWhereWithoutEventsInput, Prisma.ImageAssetUpdateWithoutEventsInput>, Prisma.ImageAssetUncheckedUpdateWithoutEventsInput>
 }
 
+export type ImageAssetCreateWithoutOrgProfileInput = {
+  id?: string
+  storagePath: string
+  contentType?: string | null
+  sizeBytes?: number | null
+  originalName?: string | null
+  createdAt?: Date | string
+  orgProofFiles?: Prisma.OrgProofFileCreateNestedManyWithoutImageAssetInput
+  profilePics?: Prisma.ProfilePicCreateNestedManyWithoutImageAssetInput
+  events?: Prisma.FlareEventCreateNestedManyWithoutImageInput
+}
+
+export type ImageAssetUncheckedCreateWithoutOrgProfileInput = {
+  id?: string
+  storagePath: string
+  contentType?: string | null
+  sizeBytes?: number | null
+  originalName?: string | null
+  createdAt?: Date | string
+  orgProofFiles?: Prisma.OrgProofFileUncheckedCreateNestedManyWithoutImageAssetInput
+  profilePics?: Prisma.ProfilePicUncheckedCreateNestedManyWithoutImageAssetInput
+  events?: Prisma.FlareEventUncheckedCreateNestedManyWithoutImageInput
+}
+
+export type ImageAssetCreateOrConnectWithoutOrgProfileInput = {
+  where: Prisma.ImageAssetWhereUniqueInput
+  create: Prisma.XOR<Prisma.ImageAssetCreateWithoutOrgProfileInput, Prisma.ImageAssetUncheckedCreateWithoutOrgProfileInput>
+}
+
+export type ImageAssetUpsertWithoutOrgProfileInput = {
+  update: Prisma.XOR<Prisma.ImageAssetUpdateWithoutOrgProfileInput, Prisma.ImageAssetUncheckedUpdateWithoutOrgProfileInput>
+  create: Prisma.XOR<Prisma.ImageAssetCreateWithoutOrgProfileInput, Prisma.ImageAssetUncheckedCreateWithoutOrgProfileInput>
+  where?: Prisma.ImageAssetWhereInput
+}
+
+export type ImageAssetUpdateToOneWithWhereWithoutOrgProfileInput = {
+  where?: Prisma.ImageAssetWhereInput
+  data: Prisma.XOR<Prisma.ImageAssetUpdateWithoutOrgProfileInput, Prisma.ImageAssetUncheckedUpdateWithoutOrgProfileInput>
+}
+
+export type ImageAssetUpdateWithoutOrgProfileInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  storagePath?: Prisma.StringFieldUpdateOperationsInput | string
+  contentType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sizeBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  originalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orgProofFiles?: Prisma.OrgProofFileUpdateManyWithoutImageAssetNestedInput
+  profilePics?: Prisma.ProfilePicUpdateManyWithoutImageAssetNestedInput
+  events?: Prisma.FlareEventUpdateManyWithoutImageNestedInput
+}
+
+export type ImageAssetUncheckedUpdateWithoutOrgProfileInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  storagePath?: Prisma.StringFieldUpdateOperationsInput | string
+  contentType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sizeBytes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  originalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orgProofFiles?: Prisma.OrgProofFileUncheckedUpdateManyWithoutImageAssetNestedInput
+  profilePics?: Prisma.ProfilePicUncheckedUpdateManyWithoutImageAssetNestedInput
+  events?: Prisma.FlareEventUncheckedUpdateManyWithoutImageNestedInput
+}
+
 export type ImageAssetCreateWithoutOrgProofFilesInput = {
   id?: string
   storagePath: string
@@ -454,6 +541,7 @@ export type ImageAssetCreateWithoutOrgProofFilesInput = {
   originalName?: string | null
   createdAt?: Date | string
   profilePics?: Prisma.ProfilePicCreateNestedManyWithoutImageAssetInput
+  orgProfile?: Prisma.OrganizationProfileCreateNestedOneWithoutProfilePicInput
   events?: Prisma.FlareEventCreateNestedManyWithoutImageInput
 }
 
@@ -465,6 +553,7 @@ export type ImageAssetUncheckedCreateWithoutOrgProofFilesInput = {
   originalName?: string | null
   createdAt?: Date | string
   profilePics?: Prisma.ProfilePicUncheckedCreateNestedManyWithoutImageAssetInput
+  orgProfile?: Prisma.OrganizationProfileUncheckedCreateNestedOneWithoutProfilePicInput
   events?: Prisma.FlareEventUncheckedCreateNestedManyWithoutImageInput
 }
 
@@ -492,6 +581,7 @@ export type ImageAssetUpdateWithoutOrgProofFilesInput = {
   originalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   profilePics?: Prisma.ProfilePicUpdateManyWithoutImageAssetNestedInput
+  orgProfile?: Prisma.OrganizationProfileUpdateOneWithoutProfilePicNestedInput
   events?: Prisma.FlareEventUpdateManyWithoutImageNestedInput
 }
 
@@ -503,6 +593,7 @@ export type ImageAssetUncheckedUpdateWithoutOrgProofFilesInput = {
   originalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   profilePics?: Prisma.ProfilePicUncheckedUpdateManyWithoutImageAssetNestedInput
+  orgProfile?: Prisma.OrganizationProfileUncheckedUpdateOneWithoutProfilePicNestedInput
   events?: Prisma.FlareEventUncheckedUpdateManyWithoutImageNestedInput
 }
 
@@ -514,6 +605,7 @@ export type ImageAssetCreateWithoutProfilePicsInput = {
   originalName?: string | null
   createdAt?: Date | string
   orgProofFiles?: Prisma.OrgProofFileCreateNestedManyWithoutImageAssetInput
+  orgProfile?: Prisma.OrganizationProfileCreateNestedOneWithoutProfilePicInput
   events?: Prisma.FlareEventCreateNestedManyWithoutImageInput
 }
 
@@ -525,6 +617,7 @@ export type ImageAssetUncheckedCreateWithoutProfilePicsInput = {
   originalName?: string | null
   createdAt?: Date | string
   orgProofFiles?: Prisma.OrgProofFileUncheckedCreateNestedManyWithoutImageAssetInput
+  orgProfile?: Prisma.OrganizationProfileUncheckedCreateNestedOneWithoutProfilePicInput
   events?: Prisma.FlareEventUncheckedCreateNestedManyWithoutImageInput
 }
 
@@ -552,6 +645,7 @@ export type ImageAssetUpdateWithoutProfilePicsInput = {
   originalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orgProofFiles?: Prisma.OrgProofFileUpdateManyWithoutImageAssetNestedInput
+  orgProfile?: Prisma.OrganizationProfileUpdateOneWithoutProfilePicNestedInput
   events?: Prisma.FlareEventUpdateManyWithoutImageNestedInput
 }
 
@@ -563,6 +657,7 @@ export type ImageAssetUncheckedUpdateWithoutProfilePicsInput = {
   originalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orgProofFiles?: Prisma.OrgProofFileUncheckedUpdateManyWithoutImageAssetNestedInput
+  orgProfile?: Prisma.OrganizationProfileUncheckedUpdateOneWithoutProfilePicNestedInput
   events?: Prisma.FlareEventUncheckedUpdateManyWithoutImageNestedInput
 }
 
@@ -575,6 +670,7 @@ export type ImageAssetCreateWithoutEventsInput = {
   createdAt?: Date | string
   orgProofFiles?: Prisma.OrgProofFileCreateNestedManyWithoutImageAssetInput
   profilePics?: Prisma.ProfilePicCreateNestedManyWithoutImageAssetInput
+  orgProfile?: Prisma.OrganizationProfileCreateNestedOneWithoutProfilePicInput
 }
 
 export type ImageAssetUncheckedCreateWithoutEventsInput = {
@@ -586,6 +682,7 @@ export type ImageAssetUncheckedCreateWithoutEventsInput = {
   createdAt?: Date | string
   orgProofFiles?: Prisma.OrgProofFileUncheckedCreateNestedManyWithoutImageAssetInput
   profilePics?: Prisma.ProfilePicUncheckedCreateNestedManyWithoutImageAssetInput
+  orgProfile?: Prisma.OrganizationProfileUncheckedCreateNestedOneWithoutProfilePicInput
 }
 
 export type ImageAssetCreateOrConnectWithoutEventsInput = {
@@ -613,6 +710,7 @@ export type ImageAssetUpdateWithoutEventsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orgProofFiles?: Prisma.OrgProofFileUpdateManyWithoutImageAssetNestedInput
   profilePics?: Prisma.ProfilePicUpdateManyWithoutImageAssetNestedInput
+  orgProfile?: Prisma.OrganizationProfileUpdateOneWithoutProfilePicNestedInput
 }
 
 export type ImageAssetUncheckedUpdateWithoutEventsInput = {
@@ -624,6 +722,7 @@ export type ImageAssetUncheckedUpdateWithoutEventsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orgProofFiles?: Prisma.OrgProofFileUncheckedUpdateManyWithoutImageAssetNestedInput
   profilePics?: Prisma.ProfilePicUncheckedUpdateManyWithoutImageAssetNestedInput
+  orgProfile?: Prisma.OrganizationProfileUncheckedUpdateOneWithoutProfilePicNestedInput
 }
 
 
@@ -684,6 +783,7 @@ export type ImageAssetSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   createdAt?: boolean
   orgProofFiles?: boolean | Prisma.ImageAsset$orgProofFilesArgs<ExtArgs>
   profilePics?: boolean | Prisma.ImageAsset$profilePicsArgs<ExtArgs>
+  orgProfile?: boolean | Prisma.ImageAsset$orgProfileArgs<ExtArgs>
   events?: boolean | Prisma.ImageAsset$eventsArgs<ExtArgs>
   _count?: boolean | Prisma.ImageAssetCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["imageAsset"]>
@@ -719,6 +819,7 @@ export type ImageAssetOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs
 export type ImageAssetInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   orgProofFiles?: boolean | Prisma.ImageAsset$orgProofFilesArgs<ExtArgs>
   profilePics?: boolean | Prisma.ImageAsset$profilePicsArgs<ExtArgs>
+  orgProfile?: boolean | Prisma.ImageAsset$orgProfileArgs<ExtArgs>
   events?: boolean | Prisma.ImageAsset$eventsArgs<ExtArgs>
   _count?: boolean | Prisma.ImageAssetCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -730,6 +831,7 @@ export type $ImageAssetPayload<ExtArgs extends runtime.Types.Extensions.Internal
   objects: {
     orgProofFiles: Prisma.$OrgProofFilePayload<ExtArgs>[]
     profilePics: Prisma.$ProfilePicPayload<ExtArgs>[]
+    orgProfile: Prisma.$OrganizationProfilePayload<ExtArgs> | null
     events: Prisma.$FlareEventPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1135,6 +1237,7 @@ export interface Prisma__ImageAssetClient<T, Null = never, ExtArgs extends runti
   readonly [Symbol.toStringTag]: "PrismaPromise"
   orgProofFiles<T extends Prisma.ImageAsset$orgProofFilesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ImageAsset$orgProofFilesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrgProofFilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   profilePics<T extends Prisma.ImageAsset$profilePicsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ImageAsset$profilePicsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProfilePicPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  orgProfile<T extends Prisma.ImageAsset$orgProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ImageAsset$orgProfileArgs<ExtArgs>>): Prisma.Prisma__OrganizationProfileClient<runtime.Types.Result.GetResult<Prisma.$OrganizationProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   events<T extends Prisma.ImageAsset$eventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ImageAsset$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FlareEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1609,6 +1712,25 @@ export type ImageAsset$profilePicsArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.ProfilePicScalarFieldEnum | Prisma.ProfilePicScalarFieldEnum[]
+}
+
+/**
+ * ImageAsset.orgProfile
+ */
+export type ImageAsset$orgProfileArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OrganizationProfile
+   */
+  select?: Prisma.OrganizationProfileSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OrganizationProfile
+   */
+  omit?: Prisma.OrganizationProfileOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrganizationProfileInclude<ExtArgs> | null
+  where?: Prisma.OrganizationProfileWhereInput
 }
 
 /**

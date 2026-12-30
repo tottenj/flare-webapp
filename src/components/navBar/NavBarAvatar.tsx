@@ -1,7 +1,6 @@
 import HeroAvatar from '@/components/ui/HeroAvatar/HeroAvatar';
-import ImageService from '@/lib/services/imageService/ImageService';
+import ImageAvatar from '@/components/ui/ImageAvatar/ImageAvatar';
 import { UserContextService } from '@/lib/services/userContextService/userContextService';
-import { logger } from '@/lib/logger';
 import { faUser } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import NavBarAvatarDropdown from './NavBarAvatarDropdown';
@@ -22,15 +21,6 @@ export default async function NavBarAvatar() {
   }
 
   const { email, profilePic } = context.user;
-  let profilePictureUrl: string | undefined;
-
-  if (profilePic) {
-    try {
-      profilePictureUrl = await ImageService.getDownloadUrl(profilePic);
-    } catch (error) {
-      logger.error(error instanceof Error ? error.message : 'Unable to load profile picture');
-    }
-  }
 
   const initials =
     email
@@ -43,12 +33,13 @@ export default async function NavBarAvatar() {
 
   return (
     <NavBarAvatarDropdown>
-      <HeroAvatar color="accent" variant="soft">
-        {profilePictureUrl && (
-          <HeroAvatar.Image alt={`Profile picture for ${email}`} src={profilePictureUrl} />
-        )}
-        <HeroAvatar.Fallback>{initials}</HeroAvatar.Fallback>
-      </HeroAvatar>
+      <ImageAvatar
+        color="accent"
+        variant="soft"
+        path={profilePic}
+        fallback={initials}
+        alt={`Profile picture for ${email}`}
+      />
     </NavBarAvatarDropdown>
   );
 }

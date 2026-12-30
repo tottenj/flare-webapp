@@ -17,9 +17,9 @@ export default function NavBar() {
       className="relative mb-8 flex h-20 items-center justify-center border-b-2"
     >
       <Link href="/" className="absolute left-4">
-        <FlareLogo />
+        <FlareLogo iconOnlyOnMobile />
       </Link>
-      <div className="font-heading flex gap-8 font-bold">
+      <div className="font-heading flex gap-5 font-bold sm:gap-8">
         {navLinks.map((link) => (
           <NavBarLink key={link.label} href={link.href}>
             {link.label}

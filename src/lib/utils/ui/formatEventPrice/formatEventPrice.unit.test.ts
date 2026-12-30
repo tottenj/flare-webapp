@@ -31,6 +31,14 @@ describe('formatEventPrice', () => {
     ).toBe('US$10.00 - US$20.00');
   });
 
+  it('Drops empty cents and the currency prefix when compact', () => {
+    const compact = { currency: 'USD', isCompact: true };
+    expect(
+      formatEventPrice({ priceType: 'RANGE', minPrice: 2000, maxPrice: 3500, ...compact })
+    ).toBe('$20 – $35');
+    expect(formatEventPrice({ priceType: 'FIXED', minPrice: 1250, ...compact })).toBe('$12.50');
+  });
+
   it('Returns TBD on default', () => {
     //@ts-expect-error
     expect(formatEventPrice({ priceType: 'Tester', currency })).toBe('Price TBD');

@@ -4,12 +4,15 @@ type FlareLogoProps = Omit<ComponentProps<'div'>, 'children'> & {
   size?: number;
   showWordmark?: boolean;
   showTagline?: boolean;
+  /** Hides the wordmark and tagline on phones, where they may not fit. */
+  iconOnlyOnMobile?: boolean;
 };
 
 export default function FlareLogo({
   size = 40,
   showWordmark = true,
   showTagline = false,
+  iconOnlyOnMobile = false,
   className = '',
   ...props
 }: FlareLogoProps) {
@@ -47,7 +50,7 @@ export default function FlareLogo({
 
       {/* Wordmark and tagline */}
       {displayText && (
-        <div className="flex flex-col justify-center">
+        <div className={`flex flex-col justify-center ${iconOnlyOnMobile ? 'max-sm:hidden' : ''}`}>
           {showWordmark && (
             <span
               aria-hidden="true"

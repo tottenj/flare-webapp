@@ -1,9 +1,13 @@
-import type { EventDto } from '@/lib/schemas/event/eventDtoSchema';
+import type { EventDto } from '@/features/events/schemas/eventDtoSchema';
 import { EventCategory } from '#prisma/generated/enums';
 import { PRICE_TYPE } from '@/lib/types/PriceType';
 import { AGE_RANGE } from '@/lib/types/AgeRange';
 
-export function eventDtoFactory(overrides: Partial<EventDto> = {}): EventDto {
+type EventDtoOverrides = Partial<Omit<EventDto, 'organization'>> & {
+  organization?: Partial<EventDto['organization']>;
+};
+
+export function eventDtoFactory(overrides: EventDtoOverrides = {}): EventDto {
   const base: EventDto = {
     id: 'event-1',
     title: 'Test Event',
@@ -21,6 +25,7 @@ export function eventDtoFactory(overrides: Partial<EventDto> = {}): EventDto {
     organization: {
       id: 'org-1',
       name: 'Test Org',
+      imagePath: null,
     },
 
     location: {

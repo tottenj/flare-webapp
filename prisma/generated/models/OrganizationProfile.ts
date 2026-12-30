@@ -26,6 +26,7 @@ export type AggregateOrganizationProfile = {
 
 export type OrganizationProfileMinAggregateOutputType = {
   id: string | null
+  profilePicId: string | null
   description: string | null
   email: string | null
   phone: string | null
@@ -39,6 +40,7 @@ export type OrganizationProfileMinAggregateOutputType = {
 
 export type OrganizationProfileMaxAggregateOutputType = {
   id: string | null
+  profilePicId: string | null
   description: string | null
   email: string | null
   phone: string | null
@@ -52,6 +54,7 @@ export type OrganizationProfileMaxAggregateOutputType = {
 
 export type OrganizationProfileCountAggregateOutputType = {
   id: number
+  profilePicId: number
   description: number
   email: number
   phone: number
@@ -67,6 +70,7 @@ export type OrganizationProfileCountAggregateOutputType = {
 
 export type OrganizationProfileMinAggregateInputType = {
   id?: true
+  profilePicId?: true
   description?: true
   email?: true
   phone?: true
@@ -80,6 +84,7 @@ export type OrganizationProfileMinAggregateInputType = {
 
 export type OrganizationProfileMaxAggregateInputType = {
   id?: true
+  profilePicId?: true
   description?: true
   email?: true
   phone?: true
@@ -93,6 +98,7 @@ export type OrganizationProfileMaxAggregateInputType = {
 
 export type OrganizationProfileCountAggregateInputType = {
   id?: true
+  profilePicId?: true
   description?: true
   email?: true
   phone?: true
@@ -179,6 +185,7 @@ export type OrganizationProfileGroupByArgs<ExtArgs extends runtime.Types.Extensi
 
 export type OrganizationProfileGroupByOutputType = {
   id: string
+  profilePicId: string | null
   description: string
   email: string
   phone: string
@@ -213,6 +220,7 @@ export type OrganizationProfileWhereInput = {
   OR?: Prisma.OrganizationProfileWhereInput[]
   NOT?: Prisma.OrganizationProfileWhereInput | Prisma.OrganizationProfileWhereInput[]
   id?: Prisma.StringFilter<"OrganizationProfile"> | string
+  profilePicId?: Prisma.StringNullableFilter<"OrganizationProfile"> | string | null
   description?: Prisma.StringFilter<"OrganizationProfile"> | string
   email?: Prisma.StringFilter<"OrganizationProfile"> | string
   phone?: Prisma.StringFilter<"OrganizationProfile"> | string
@@ -222,6 +230,7 @@ export type OrganizationProfileWhereInput = {
   locationId?: Prisma.StringNullableFilter<"OrganizationProfile"> | string | null
   createdAt?: Prisma.DateTimeFilter<"OrganizationProfile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"OrganizationProfile"> | Date | string
+  profilePic?: Prisma.XOR<Prisma.ImageAssetNullableScalarRelationFilter, Prisma.ImageAssetWhereInput> | null
   members?: Prisma.OrganizationMemberListRelationFilter
   location?: Prisma.XOR<Prisma.LocationNullableScalarRelationFilter, Prisma.LocationWhereInput> | null
   socials?: Prisma.XOR<Prisma.OrgSocialNullableScalarRelationFilter, Prisma.OrgSocialWhereInput> | null
@@ -231,6 +240,7 @@ export type OrganizationProfileWhereInput = {
 
 export type OrganizationProfileOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  profilePicId?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
@@ -240,6 +250,7 @@ export type OrganizationProfileOrderByWithRelationInput = {
   locationId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  profilePic?: Prisma.ImageAssetOrderByWithRelationInput
   members?: Prisma.OrganizationMemberOrderByRelationAggregateInput
   location?: Prisma.LocationOrderByWithRelationInput
   socials?: Prisma.OrgSocialOrderByWithRelationInput
@@ -249,6 +260,7 @@ export type OrganizationProfileOrderByWithRelationInput = {
 
 export type OrganizationProfileWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  profilePicId?: string
   AND?: Prisma.OrganizationProfileWhereInput | Prisma.OrganizationProfileWhereInput[]
   OR?: Prisma.OrganizationProfileWhereInput[]
   NOT?: Prisma.OrganizationProfileWhereInput | Prisma.OrganizationProfileWhereInput[]
@@ -261,15 +273,17 @@ export type OrganizationProfileWhereUniqueInput = Prisma.AtLeast<{
   locationId?: Prisma.StringNullableFilter<"OrganizationProfile"> | string | null
   createdAt?: Prisma.DateTimeFilter<"OrganizationProfile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"OrganizationProfile"> | Date | string
+  profilePic?: Prisma.XOR<Prisma.ImageAssetNullableScalarRelationFilter, Prisma.ImageAssetWhereInput> | null
   members?: Prisma.OrganizationMemberListRelationFilter
   location?: Prisma.XOR<Prisma.LocationNullableScalarRelationFilter, Prisma.LocationWhereInput> | null
   socials?: Prisma.XOR<Prisma.OrgSocialNullableScalarRelationFilter, Prisma.OrgSocialWhereInput> | null
   proofs?: Prisma.OrgProofFileListRelationFilter
   events?: Prisma.FlareEventListRelationFilter
-}, "id">
+}, "id" | "profilePicId">
 
 export type OrganizationProfileOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  profilePicId?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
@@ -289,6 +303,7 @@ export type OrganizationProfileScalarWhereWithAggregatesInput = {
   OR?: Prisma.OrganizationProfileScalarWhereWithAggregatesInput[]
   NOT?: Prisma.OrganizationProfileScalarWhereWithAggregatesInput | Prisma.OrganizationProfileScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"OrganizationProfile"> | string
+  profilePicId?: Prisma.StringNullableWithAggregatesFilter<"OrganizationProfile"> | string | null
   description?: Prisma.StringWithAggregatesFilter<"OrganizationProfile"> | string
   email?: Prisma.StringWithAggregatesFilter<"OrganizationProfile"> | string
   phone?: Prisma.StringWithAggregatesFilter<"OrganizationProfile"> | string
@@ -310,6 +325,7 @@ export type OrganizationProfileCreateInput = {
   status?: $Enums.OrgStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  profilePic?: Prisma.ImageAssetCreateNestedOneWithoutOrgProfileInput
   members?: Prisma.OrganizationMemberCreateNestedManyWithoutOrganizationInput
   location?: Prisma.LocationCreateNestedOneWithoutOrganizationProfilesInput
   socials?: Prisma.OrgSocialCreateNestedOneWithoutOrganizationInput
@@ -319,6 +335,7 @@ export type OrganizationProfileCreateInput = {
 
 export type OrganizationProfileUncheckedCreateInput = {
   id?: string
+  profilePicId?: string | null
   description: string
   email: string
   phone: string
@@ -344,6 +361,7 @@ export type OrganizationProfileUpdateInput = {
   status?: Prisma.EnumOrgStatusFieldUpdateOperationsInput | $Enums.OrgStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profilePic?: Prisma.ImageAssetUpdateOneWithoutOrgProfileNestedInput
   members?: Prisma.OrganizationMemberUpdateManyWithoutOrganizationNestedInput
   location?: Prisma.LocationUpdateOneWithoutOrganizationProfilesNestedInput
   socials?: Prisma.OrgSocialUpdateOneWithoutOrganizationNestedInput
@@ -353,6 +371,7 @@ export type OrganizationProfileUpdateInput = {
 
 export type OrganizationProfileUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  profilePicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -370,6 +389,7 @@ export type OrganizationProfileUncheckedUpdateInput = {
 
 export type OrganizationProfileCreateManyInput = {
   id?: string
+  profilePicId?: string | null
   description: string
   email: string
   phone: string
@@ -395,6 +415,7 @@ export type OrganizationProfileUpdateManyMutationInput = {
 
 export type OrganizationProfileUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  profilePicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -408,6 +429,7 @@ export type OrganizationProfileUncheckedUpdateManyInput = {
 
 export type OrganizationProfileCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  profilePicId?: Prisma.SortOrder
   description?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
@@ -421,6 +443,7 @@ export type OrganizationProfileCountOrderByAggregateInput = {
 
 export type OrganizationProfileMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  profilePicId?: Prisma.SortOrder
   description?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
@@ -434,6 +457,7 @@ export type OrganizationProfileMaxOrderByAggregateInput = {
 
 export type OrganizationProfileMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  profilePicId?: Prisma.SortOrder
   description?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
@@ -448,6 +472,11 @@ export type OrganizationProfileMinOrderByAggregateInput = {
 export type OrganizationProfileScalarRelationFilter = {
   is?: Prisma.OrganizationProfileWhereInput
   isNot?: Prisma.OrganizationProfileWhereInput
+}
+
+export type OrganizationProfileNullableScalarRelationFilter = {
+  is?: Prisma.OrganizationProfileWhereInput | null
+  isNot?: Prisma.OrganizationProfileWhereInput | null
 }
 
 export type OrganizationProfileListRelationFilter = {
@@ -524,6 +553,38 @@ export type OrganizationProfileUpdateOneRequiredWithoutEventsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationProfileUpdateToOneWithWhereWithoutEventsInput, Prisma.OrganizationProfileUpdateWithoutEventsInput>, Prisma.OrganizationProfileUncheckedUpdateWithoutEventsInput>
 }
 
+export type OrganizationProfileCreateNestedOneWithoutProfilePicInput = {
+  create?: Prisma.XOR<Prisma.OrganizationProfileCreateWithoutProfilePicInput, Prisma.OrganizationProfileUncheckedCreateWithoutProfilePicInput>
+  connectOrCreate?: Prisma.OrganizationProfileCreateOrConnectWithoutProfilePicInput
+  connect?: Prisma.OrganizationProfileWhereUniqueInput
+}
+
+export type OrganizationProfileUncheckedCreateNestedOneWithoutProfilePicInput = {
+  create?: Prisma.XOR<Prisma.OrganizationProfileCreateWithoutProfilePicInput, Prisma.OrganizationProfileUncheckedCreateWithoutProfilePicInput>
+  connectOrCreate?: Prisma.OrganizationProfileCreateOrConnectWithoutProfilePicInput
+  connect?: Prisma.OrganizationProfileWhereUniqueInput
+}
+
+export type OrganizationProfileUpdateOneWithoutProfilePicNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationProfileCreateWithoutProfilePicInput, Prisma.OrganizationProfileUncheckedCreateWithoutProfilePicInput>
+  connectOrCreate?: Prisma.OrganizationProfileCreateOrConnectWithoutProfilePicInput
+  upsert?: Prisma.OrganizationProfileUpsertWithoutProfilePicInput
+  disconnect?: Prisma.OrganizationProfileWhereInput | boolean
+  delete?: Prisma.OrganizationProfileWhereInput | boolean
+  connect?: Prisma.OrganizationProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationProfileUpdateToOneWithWhereWithoutProfilePicInput, Prisma.OrganizationProfileUpdateWithoutProfilePicInput>, Prisma.OrganizationProfileUncheckedUpdateWithoutProfilePicInput>
+}
+
+export type OrganizationProfileUncheckedUpdateOneWithoutProfilePicNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationProfileCreateWithoutProfilePicInput, Prisma.OrganizationProfileUncheckedCreateWithoutProfilePicInput>
+  connectOrCreate?: Prisma.OrganizationProfileCreateOrConnectWithoutProfilePicInput
+  upsert?: Prisma.OrganizationProfileUpsertWithoutProfilePicInput
+  disconnect?: Prisma.OrganizationProfileWhereInput | boolean
+  delete?: Prisma.OrganizationProfileWhereInput | boolean
+  connect?: Prisma.OrganizationProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationProfileUpdateToOneWithWhereWithoutProfilePicInput, Prisma.OrganizationProfileUpdateWithoutProfilePicInput>, Prisma.OrganizationProfileUncheckedUpdateWithoutProfilePicInput>
+}
+
 export type OrganizationProfileUpdateManyWithoutLocationNestedInput = {
   create?: Prisma.XOR<Prisma.OrganizationProfileCreateWithoutLocationInput, Prisma.OrganizationProfileUncheckedCreateWithoutLocationInput> | Prisma.OrganizationProfileCreateWithoutLocationInput[] | Prisma.OrganizationProfileUncheckedCreateWithoutLocationInput[]
   connectOrCreate?: Prisma.OrganizationProfileCreateOrConnectWithoutLocationInput | Prisma.OrganizationProfileCreateOrConnectWithoutLocationInput[]
@@ -562,6 +623,7 @@ export type OrganizationProfileCreateWithoutMembersInput = {
   status?: $Enums.OrgStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  profilePic?: Prisma.ImageAssetCreateNestedOneWithoutOrgProfileInput
   location?: Prisma.LocationCreateNestedOneWithoutOrganizationProfilesInput
   socials?: Prisma.OrgSocialCreateNestedOneWithoutOrganizationInput
   proofs?: Prisma.OrgProofFileCreateNestedManyWithoutOrganizationInput
@@ -570,6 +632,7 @@ export type OrganizationProfileCreateWithoutMembersInput = {
 
 export type OrganizationProfileUncheckedCreateWithoutMembersInput = {
   id?: string
+  profilePicId?: string | null
   description: string
   email: string
   phone: string
@@ -610,6 +673,7 @@ export type OrganizationProfileUpdateWithoutMembersInput = {
   status?: Prisma.EnumOrgStatusFieldUpdateOperationsInput | $Enums.OrgStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profilePic?: Prisma.ImageAssetUpdateOneWithoutOrgProfileNestedInput
   location?: Prisma.LocationUpdateOneWithoutOrganizationProfilesNestedInput
   socials?: Prisma.OrgSocialUpdateOneWithoutOrganizationNestedInput
   proofs?: Prisma.OrgProofFileUpdateManyWithoutOrganizationNestedInput
@@ -618,6 +682,7 @@ export type OrganizationProfileUpdateWithoutMembersInput = {
 
 export type OrganizationProfileUncheckedUpdateWithoutMembersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  profilePicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -642,6 +707,7 @@ export type OrganizationProfileCreateWithoutSocialsInput = {
   status?: $Enums.OrgStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  profilePic?: Prisma.ImageAssetCreateNestedOneWithoutOrgProfileInput
   members?: Prisma.OrganizationMemberCreateNestedManyWithoutOrganizationInput
   location?: Prisma.LocationCreateNestedOneWithoutOrganizationProfilesInput
   proofs?: Prisma.OrgProofFileCreateNestedManyWithoutOrganizationInput
@@ -650,6 +716,7 @@ export type OrganizationProfileCreateWithoutSocialsInput = {
 
 export type OrganizationProfileUncheckedCreateWithoutSocialsInput = {
   id?: string
+  profilePicId?: string | null
   description: string
   email: string
   phone: string
@@ -690,6 +757,7 @@ export type OrganizationProfileUpdateWithoutSocialsInput = {
   status?: Prisma.EnumOrgStatusFieldUpdateOperationsInput | $Enums.OrgStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profilePic?: Prisma.ImageAssetUpdateOneWithoutOrgProfileNestedInput
   members?: Prisma.OrganizationMemberUpdateManyWithoutOrganizationNestedInput
   location?: Prisma.LocationUpdateOneWithoutOrganizationProfilesNestedInput
   proofs?: Prisma.OrgProofFileUpdateManyWithoutOrganizationNestedInput
@@ -698,6 +766,7 @@ export type OrganizationProfileUpdateWithoutSocialsInput = {
 
 export type OrganizationProfileUncheckedUpdateWithoutSocialsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  profilePicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -722,6 +791,7 @@ export type OrganizationProfileCreateWithoutProofsInput = {
   status?: $Enums.OrgStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  profilePic?: Prisma.ImageAssetCreateNestedOneWithoutOrgProfileInput
   members?: Prisma.OrganizationMemberCreateNestedManyWithoutOrganizationInput
   location?: Prisma.LocationCreateNestedOneWithoutOrganizationProfilesInput
   socials?: Prisma.OrgSocialCreateNestedOneWithoutOrganizationInput
@@ -730,6 +800,7 @@ export type OrganizationProfileCreateWithoutProofsInput = {
 
 export type OrganizationProfileUncheckedCreateWithoutProofsInput = {
   id?: string
+  profilePicId?: string | null
   description: string
   email: string
   phone: string
@@ -770,6 +841,7 @@ export type OrganizationProfileUpdateWithoutProofsInput = {
   status?: Prisma.EnumOrgStatusFieldUpdateOperationsInput | $Enums.OrgStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profilePic?: Prisma.ImageAssetUpdateOneWithoutOrgProfileNestedInput
   members?: Prisma.OrganizationMemberUpdateManyWithoutOrganizationNestedInput
   location?: Prisma.LocationUpdateOneWithoutOrganizationProfilesNestedInput
   socials?: Prisma.OrgSocialUpdateOneWithoutOrganizationNestedInput
@@ -778,6 +850,7 @@ export type OrganizationProfileUpdateWithoutProofsInput = {
 
 export type OrganizationProfileUncheckedUpdateWithoutProofsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  profilePicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -802,6 +875,7 @@ export type OrganizationProfileCreateWithoutEventsInput = {
   status?: $Enums.OrgStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  profilePic?: Prisma.ImageAssetCreateNestedOneWithoutOrgProfileInput
   members?: Prisma.OrganizationMemberCreateNestedManyWithoutOrganizationInput
   location?: Prisma.LocationCreateNestedOneWithoutOrganizationProfilesInput
   socials?: Prisma.OrgSocialCreateNestedOneWithoutOrganizationInput
@@ -810,6 +884,7 @@ export type OrganizationProfileCreateWithoutEventsInput = {
 
 export type OrganizationProfileUncheckedCreateWithoutEventsInput = {
   id?: string
+  profilePicId?: string | null
   description: string
   email: string
   phone: string
@@ -850,6 +925,7 @@ export type OrganizationProfileUpdateWithoutEventsInput = {
   status?: Prisma.EnumOrgStatusFieldUpdateOperationsInput | $Enums.OrgStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profilePic?: Prisma.ImageAssetUpdateOneWithoutOrgProfileNestedInput
   members?: Prisma.OrganizationMemberUpdateManyWithoutOrganizationNestedInput
   location?: Prisma.LocationUpdateOneWithoutOrganizationProfilesNestedInput
   socials?: Prisma.OrgSocialUpdateOneWithoutOrganizationNestedInput
@@ -858,6 +934,7 @@ export type OrganizationProfileUpdateWithoutEventsInput = {
 
 export type OrganizationProfileUncheckedUpdateWithoutEventsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  profilePicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -872,7 +949,7 @@ export type OrganizationProfileUncheckedUpdateWithoutEventsInput = {
   proofs?: Prisma.OrgProofFileUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
-export type OrganizationProfileCreateWithoutLocationInput = {
+export type OrganizationProfileCreateWithoutProfilePicInput = {
   id?: string
   description: string
   email: string
@@ -883,6 +960,91 @@ export type OrganizationProfileCreateWithoutLocationInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.OrganizationMemberCreateNestedManyWithoutOrganizationInput
+  location?: Prisma.LocationCreateNestedOneWithoutOrganizationProfilesInput
+  socials?: Prisma.OrgSocialCreateNestedOneWithoutOrganizationInput
+  proofs?: Prisma.OrgProofFileCreateNestedManyWithoutOrganizationInput
+  events?: Prisma.FlareEventCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationProfileUncheckedCreateWithoutProfilePicInput = {
+  id?: string
+  description: string
+  email: string
+  phone: string
+  website?: string | null
+  orgName: string
+  status?: $Enums.OrgStatus
+  locationId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
+  socials?: Prisma.OrgSocialUncheckedCreateNestedOneWithoutOrganizationInput
+  proofs?: Prisma.OrgProofFileUncheckedCreateNestedManyWithoutOrganizationInput
+  events?: Prisma.FlareEventUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationProfileCreateOrConnectWithoutProfilePicInput = {
+  where: Prisma.OrganizationProfileWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationProfileCreateWithoutProfilePicInput, Prisma.OrganizationProfileUncheckedCreateWithoutProfilePicInput>
+}
+
+export type OrganizationProfileUpsertWithoutProfilePicInput = {
+  update: Prisma.XOR<Prisma.OrganizationProfileUpdateWithoutProfilePicInput, Prisma.OrganizationProfileUncheckedUpdateWithoutProfilePicInput>
+  create: Prisma.XOR<Prisma.OrganizationProfileCreateWithoutProfilePicInput, Prisma.OrganizationProfileUncheckedCreateWithoutProfilePicInput>
+  where?: Prisma.OrganizationProfileWhereInput
+}
+
+export type OrganizationProfileUpdateToOneWithWhereWithoutProfilePicInput = {
+  where?: Prisma.OrganizationProfileWhereInput
+  data: Prisma.XOR<Prisma.OrganizationProfileUpdateWithoutProfilePicInput, Prisma.OrganizationProfileUncheckedUpdateWithoutProfilePicInput>
+}
+
+export type OrganizationProfileUpdateWithoutProfilePicInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  orgName?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrgStatusFieldUpdateOperationsInput | $Enums.OrgStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.OrganizationMemberUpdateManyWithoutOrganizationNestedInput
+  location?: Prisma.LocationUpdateOneWithoutOrganizationProfilesNestedInput
+  socials?: Prisma.OrgSocialUpdateOneWithoutOrganizationNestedInput
+  proofs?: Prisma.OrgProofFileUpdateManyWithoutOrganizationNestedInput
+  events?: Prisma.FlareEventUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationProfileUncheckedUpdateWithoutProfilePicInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  orgName?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOrgStatusFieldUpdateOperationsInput | $Enums.OrgStatus
+  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
+  socials?: Prisma.OrgSocialUncheckedUpdateOneWithoutOrganizationNestedInput
+  proofs?: Prisma.OrgProofFileUncheckedUpdateManyWithoutOrganizationNestedInput
+  events?: Prisma.FlareEventUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationProfileCreateWithoutLocationInput = {
+  id?: string
+  description: string
+  email: string
+  phone: string
+  website?: string | null
+  orgName: string
+  status?: $Enums.OrgStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profilePic?: Prisma.ImageAssetCreateNestedOneWithoutOrgProfileInput
+  members?: Prisma.OrganizationMemberCreateNestedManyWithoutOrganizationInput
   socials?: Prisma.OrgSocialCreateNestedOneWithoutOrganizationInput
   proofs?: Prisma.OrgProofFileCreateNestedManyWithoutOrganizationInput
   events?: Prisma.FlareEventCreateNestedManyWithoutOrganizationInput
@@ -890,6 +1052,7 @@ export type OrganizationProfileCreateWithoutLocationInput = {
 
 export type OrganizationProfileUncheckedCreateWithoutLocationInput = {
   id?: string
+  profilePicId?: string | null
   description: string
   email: string
   phone: string
@@ -935,6 +1098,7 @@ export type OrganizationProfileScalarWhereInput = {
   OR?: Prisma.OrganizationProfileScalarWhereInput[]
   NOT?: Prisma.OrganizationProfileScalarWhereInput | Prisma.OrganizationProfileScalarWhereInput[]
   id?: Prisma.StringFilter<"OrganizationProfile"> | string
+  profilePicId?: Prisma.StringNullableFilter<"OrganizationProfile"> | string | null
   description?: Prisma.StringFilter<"OrganizationProfile"> | string
   email?: Prisma.StringFilter<"OrganizationProfile"> | string
   phone?: Prisma.StringFilter<"OrganizationProfile"> | string
@@ -956,6 +1120,7 @@ export type OrganizationProfileUpdateWithoutLocationInput = {
   status?: Prisma.EnumOrgStatusFieldUpdateOperationsInput | $Enums.OrgStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profilePic?: Prisma.ImageAssetUpdateOneWithoutOrgProfileNestedInput
   members?: Prisma.OrganizationMemberUpdateManyWithoutOrganizationNestedInput
   socials?: Prisma.OrgSocialUpdateOneWithoutOrganizationNestedInput
   proofs?: Prisma.OrgProofFileUpdateManyWithoutOrganizationNestedInput
@@ -964,6 +1129,7 @@ export type OrganizationProfileUpdateWithoutLocationInput = {
 
 export type OrganizationProfileUncheckedUpdateWithoutLocationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  profilePicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -980,6 +1146,7 @@ export type OrganizationProfileUncheckedUpdateWithoutLocationInput = {
 
 export type OrganizationProfileCreateManyLocationInput = {
   id?: string
+  profilePicId?: string | null
   description: string
   email: string
   phone: string
@@ -992,6 +1159,7 @@ export type OrganizationProfileCreateManyLocationInput = {
 
 export type OrganizationProfileUncheckedUpdateManyWithoutLocationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  profilePicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1053,6 +1221,7 @@ export type OrganizationProfileCountOutputTypeCountEventsArgs<ExtArgs extends ru
 
 export type OrganizationProfileSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  profilePicId?: boolean
   description?: boolean
   email?: boolean
   phone?: boolean
@@ -1062,6 +1231,7 @@ export type OrganizationProfileSelect<ExtArgs extends runtime.Types.Extensions.I
   locationId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  profilePic?: boolean | Prisma.OrganizationProfile$profilePicArgs<ExtArgs>
   members?: boolean | Prisma.OrganizationProfile$membersArgs<ExtArgs>
   location?: boolean | Prisma.OrganizationProfile$locationArgs<ExtArgs>
   socials?: boolean | Prisma.OrganizationProfile$socialsArgs<ExtArgs>
@@ -1072,6 +1242,7 @@ export type OrganizationProfileSelect<ExtArgs extends runtime.Types.Extensions.I
 
 export type OrganizationProfileSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  profilePicId?: boolean
   description?: boolean
   email?: boolean
   phone?: boolean
@@ -1081,11 +1252,13 @@ export type OrganizationProfileSelectCreateManyAndReturn<ExtArgs extends runtime
   locationId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  profilePic?: boolean | Prisma.OrganizationProfile$profilePicArgs<ExtArgs>
   location?: boolean | Prisma.OrganizationProfile$locationArgs<ExtArgs>
 }, ExtArgs["result"]["organizationProfile"]>
 
 export type OrganizationProfileSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  profilePicId?: boolean
   description?: boolean
   email?: boolean
   phone?: boolean
@@ -1095,11 +1268,13 @@ export type OrganizationProfileSelectUpdateManyAndReturn<ExtArgs extends runtime
   locationId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  profilePic?: boolean | Prisma.OrganizationProfile$profilePicArgs<ExtArgs>
   location?: boolean | Prisma.OrganizationProfile$locationArgs<ExtArgs>
 }, ExtArgs["result"]["organizationProfile"]>
 
 export type OrganizationProfileSelectScalar = {
   id?: boolean
+  profilePicId?: boolean
   description?: boolean
   email?: boolean
   phone?: boolean
@@ -1111,8 +1286,9 @@ export type OrganizationProfileSelectScalar = {
   updatedAt?: boolean
 }
 
-export type OrganizationProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "description" | "email" | "phone" | "website" | "orgName" | "status" | "locationId" | "createdAt" | "updatedAt", ExtArgs["result"]["organizationProfile"]>
+export type OrganizationProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "profilePicId" | "description" | "email" | "phone" | "website" | "orgName" | "status" | "locationId" | "createdAt" | "updatedAt", ExtArgs["result"]["organizationProfile"]>
 export type OrganizationProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  profilePic?: boolean | Prisma.OrganizationProfile$profilePicArgs<ExtArgs>
   members?: boolean | Prisma.OrganizationProfile$membersArgs<ExtArgs>
   location?: boolean | Prisma.OrganizationProfile$locationArgs<ExtArgs>
   socials?: boolean | Prisma.OrganizationProfile$socialsArgs<ExtArgs>
@@ -1121,15 +1297,18 @@ export type OrganizationProfileInclude<ExtArgs extends runtime.Types.Extensions.
   _count?: boolean | Prisma.OrganizationProfileCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type OrganizationProfileIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  profilePic?: boolean | Prisma.OrganizationProfile$profilePicArgs<ExtArgs>
   location?: boolean | Prisma.OrganizationProfile$locationArgs<ExtArgs>
 }
 export type OrganizationProfileIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  profilePic?: boolean | Prisma.OrganizationProfile$profilePicArgs<ExtArgs>
   location?: boolean | Prisma.OrganizationProfile$locationArgs<ExtArgs>
 }
 
 export type $OrganizationProfilePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "OrganizationProfile"
   objects: {
+    profilePic: Prisma.$ImageAssetPayload<ExtArgs> | null
     members: Prisma.$OrganizationMemberPayload<ExtArgs>[]
     location: Prisma.$LocationPayload<ExtArgs> | null
     socials: Prisma.$OrgSocialPayload<ExtArgs> | null
@@ -1138,6 +1317,7 @@ export type $OrganizationProfilePayload<ExtArgs extends runtime.Types.Extensions
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    profilePicId: string | null
     description: string
     email: string
     phone: string
@@ -1541,6 +1721,7 @@ readonly fields: OrganizationProfileFieldRefs;
  */
 export interface Prisma__OrganizationProfileClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  profilePic<T extends Prisma.OrganizationProfile$profilePicArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationProfile$profilePicArgs<ExtArgs>>): Prisma.Prisma__ImageAssetClient<runtime.Types.Result.GetResult<Prisma.$ImageAssetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   members<T extends Prisma.OrganizationProfile$membersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationProfile$membersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrganizationMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   location<T extends Prisma.OrganizationProfile$locationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationProfile$locationArgs<ExtArgs>>): Prisma.Prisma__LocationClient<runtime.Types.Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   socials<T extends Prisma.OrganizationProfile$socialsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationProfile$socialsArgs<ExtArgs>>): Prisma.Prisma__OrgSocialClient<runtime.Types.Result.GetResult<Prisma.$OrgSocialPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -1576,6 +1757,7 @@ export interface Prisma__OrganizationProfileClient<T, Null = never, ExtArgs exte
  */
 export interface OrganizationProfileFieldRefs {
   readonly id: Prisma.FieldRef<"OrganizationProfile", 'String'>
+  readonly profilePicId: Prisma.FieldRef<"OrganizationProfile", 'String'>
   readonly description: Prisma.FieldRef<"OrganizationProfile", 'String'>
   readonly email: Prisma.FieldRef<"OrganizationProfile", 'String'>
   readonly phone: Prisma.FieldRef<"OrganizationProfile", 'String'>
@@ -1983,6 +2165,25 @@ export type OrganizationProfileDeleteManyArgs<ExtArgs extends runtime.Types.Exte
    * Limit how many OrganizationProfiles to delete.
    */
   limit?: number
+}
+
+/**
+ * OrganizationProfile.profilePic
+ */
+export type OrganizationProfile$profilePicArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ImageAsset
+   */
+  select?: Prisma.ImageAssetSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ImageAsset
+   */
+  omit?: Prisma.ImageAssetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ImageAssetInclude<ExtArgs> | null
+  where?: Prisma.ImageAssetWhereInput
 }
 
 /**

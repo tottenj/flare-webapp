@@ -15,8 +15,9 @@ import ImageService from '@/lib/services/imageService/ImageService';
 import { AuthenticatedOrganization } from '@/lib/types/AuthenticatedOrganization';
 import { prisma } from '../../../../prisma/prismaClient';
 import { OrgEventFilter, OrgEventFilterSchema } from '@/lib/types/OrgEventFilter';
-import type { EventDto } from '@/lib/schemas/event/eventDtoSchema';
-import { mapEventRowToDto } from '@/lib/types/dto/event/EventDto';
+import type { EventDetailsDto } from '@/features/events/schemas/eventDetailsDtoSchema';
+import type { EventDto } from '@/features/events/schemas/eventDtoSchema';
+import { mapEventDetailsRowToDto, mapEventRowToDto } from '@/lib/types/dto/event/EventDto';
 import { UserEventFilter, userEventFilterSchema } from '@/lib/types/UserEventFilter';
 import tagService from '@/lib/services/tagService/tagService';
 import EventPermission from '@/lib/permissions/eventPermission/EventPermission';
@@ -40,7 +41,10 @@ export class EventService {
       throw AuthErrors.Unauthorized();
   }
 
-  private static async attatchSavedStatus(dto: EventDto, viewerUserId?: string): Promise<EventDto> {
+  private static async attatchSavedStatus<T extends EventDto>(
+    dto: T,
+    viewerUserId?: string
+  ): Promise<T> {
     if (viewerUserId) {
       dto.viewer = {
         isSaved: await eventDal.isSavedByUser(dto.id, viewerUserId),
@@ -97,11 +101,14 @@ export class EventService {
     return events.map((event) => mapEventRowToDto(event));
   }
 
-  static async getEventById(eventId: string, viewer?: EventViewer): Promise<EventDto | null> {
+  static async getEventById(
+    eventId: string,
+    viewer?: EventViewer
+  ): Promise<EventDetailsDto | null> {
     const event = await eventDal.getEvent(eventId);
     if (!event) return null;
     if (!EventPermission.canView(event, viewer)) return null;
-    return await this.attatchSavedStatus(mapEventRowToDto(event), viewer?.userId);
+    return await this.attatchSavedStatus(mapEventDetailsRowToDto(event), viewer?.userId);
   }
 
   static async getOrgUpcomingEvent(
