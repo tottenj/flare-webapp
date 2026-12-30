@@ -13,6 +13,10 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 
+export const WithPicture: Story = {
+  args: { organizer: { ...storyEvent.organizer, imageUrl: '/stockEvent.jpg' } },
+};
+
 export const WithoutWebsite: Story = {
   args: { organizer: { ...storyEvent.organizer, website: null } },
   play: async ({ canvas }) => {

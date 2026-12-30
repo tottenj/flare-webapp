@@ -23,7 +23,14 @@ const event: Parameters<typeof mapEventToDetailsViewModel>[0] = {
 
 describe('mapEventToDetailsViewModel', () => {
   it('turns the event into display-ready labels', () => {
-    expect(mapEventToDetailsViewModel(event, 'https://example.com/poster.jpg')).toMatchObject({
+    expect(
+      mapEventToDetailsViewModel(
+        event,
+        'https://example.com/poster.jpg',
+        undefined,
+        'https://example.com/org.jpg'
+      )
+    ).toMatchObject({
       title: 'Queer Dance Party',
       description: 'A night for dancing.',
       tags: ['dance'],
@@ -36,7 +43,7 @@ describe('mapEventToDetailsViewModel', () => {
       organizer: {
         name: 'Together Toronto',
         description: 'We host community nights.',
-        imagePath: 'orgs/pic.jpg',
+        imageUrl: 'https://example.com/org.jpg',
       },
       schedule: { dateLabel: 'Saturday, November 14' },
     });

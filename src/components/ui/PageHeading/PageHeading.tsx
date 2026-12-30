@@ -7,6 +7,8 @@ const headingSizes = {
   sm: 'text-xl',
   md: 'text-3xl',
   lg: 'text-4xl sm:text-5xl',
+  // Like lg, but follows the width of the nearest @container instead of the screen.
+  container: 'text-4xl @lg:text-5xl',
 } as const;
 
 type PageHeadingProps = {

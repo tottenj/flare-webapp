@@ -20,16 +20,20 @@ export const getEventDetails = cache(async (eventId: string) => {
   const event = await EventService.getEventById(eventId, viewer);
   if (!event) return null;
 
-  const imageUrl = event.imagePath ? await getPosterUrl(event.imagePath) : null;
-  return mapEventToDetailsViewModel(event, imageUrl, viewer);
+  const [imageUrl, organizerImageUrl] = await Promise.all([
+    getImageUrl(event.imagePath),
+    getImageUrl(event.organization.imagePath),
+  ]);
+  return mapEventToDetailsViewModel(event, imageUrl, viewer, organizerImageUrl);
 });
 
-// The event is still useful without its poster.
-async function getPosterUrl(path: string): Promise<string | null> {
+// The event is still useful without its pictures.
+async function getImageUrl(path: string | null): Promise<string | null> {
+  if (!path) return null;
   try {
     return await ImageService.getDownloadUrl(path);
   } catch (error) {
-    logger.error('EVENT_POSTER_LOAD_FAILED', { path, error });
+    logger.error('EVENT_IMAGE_LOAD_FAILED', { path, error });
     return null;
   }
 }

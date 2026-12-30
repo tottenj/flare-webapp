@@ -9,8 +9,7 @@ const meta = {
     organizer: {
       name: 'Together Toronto',
       description: 'We host community nights across the city.',
-      // A path would make the avatar request the picture from storage.
-      imagePath: null,
+      imageUrl: null,
       website: 'https://together.example.com',
     },
   },

@@ -24,18 +24,9 @@ export default async function OrgSwitcher({ params }: OrgSwitcherProps) {
   const { organization } = membership;
 
   return (
-    <div className="border-separator bg-surface rounded-xl border px-3 py-2.5">
+    <div>
       <p className="text-muted text-xs font-medium">Organization</p>
       <p className="text-foreground truncate text-sm font-semibold">{organization.orgName}</p>
-    </div>
-  );
-}
-
-export function OrgSwitcherSkeleton() {
-  return (
-    <div className="border-separator bg-surface rounded-xl border px-3 py-2.5" aria-hidden>
-      <p className="text-muted text-xs font-medium">Organization</p>
-      <div className="bg-default mt-1 h-5 w-32 animate-pulse rounded motion-reduce:animate-none" />
     </div>
   );
 }

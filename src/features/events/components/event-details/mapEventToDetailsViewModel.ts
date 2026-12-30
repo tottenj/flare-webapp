@@ -14,7 +14,8 @@ export type EventLocationModel = {
 export function mapEventToDetailsViewModel(
   event: Omit<EventDetailsDto, 'status' | 'imagePath'>,
   imageUrl: string | null,
-  viewer?: EventViewer
+  viewer?: EventViewer,
+  organizerImageUrl: string | null = null
 ) {
   const { address, placeId } = event.location;
   return {
@@ -28,12 +29,13 @@ export function mapEventToDetailsViewModel(
     // Signed-out visitors can press Save too: it sends them to sign in.
     canSave: !viewer?.orgIds.includes(event.organization.id),
     isSaved: event.viewer?.isSaved ?? false,
-    categoryLabel: EVENT_CATEGORY_META[event.category].label,
+    // Any text, so the organizer's preview can say when no category is chosen yet.
+    categoryLabel: EVENT_CATEGORY_META[event.category].label as string,
     ageLabel: formatAgeRange(event.ageRestriction),
     organizer: {
       name: event.organization.name,
       description: event.organization.description,
-      imagePath: event.organization.imagePath,
+      imageUrl: organizerImageUrl,
       website: getWebLink(event.organization.website),
     },
     schedule: formatEventSchedule(event.startsAt, event.endsAt, event.timezone),

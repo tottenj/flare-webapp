@@ -18,37 +18,39 @@ export default function EventActions({ event, stacked = false }: EventActionsPro
   const { id, price, ticketLink, canSave, isSaved } = event;
 
   return (
-    <div
-      className={clsx(
-        'flex w-full flex-wrap items-center justify-between gap-3',
-        stacked && 'lg:flex-col lg:items-stretch'
-      )}
-    >
-      <p className="flex flex-wrap items-baseline gap-x-2">
-        <span className="font-heading text-2xl font-bold">{price.amount}</span>
-        {price.currency && <span className="text-muted text-sm">{price.currency}</span>}
-      </p>
-      <div className={clsx('flex grow gap-3 sm:grow-0', stacked && 'lg:flex-col')}>
-        {ticketLink && (
-          <LinkButton
-            href={ticketLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Get tickets (opens in new tab)"
-            size="lg"
-            className={clsx('grow', stacked && 'lg:w-full')}
-          >
-            Get tickets
-            <FontAwesomeIcon icon={faArrowUpRightFromSquare} aria-hidden="true" />
-          </LinkButton>
+    <div className="@container w-full">
+      <div
+        className={clsx(
+          'flex flex-wrap items-center justify-between gap-3',
+          stacked && 'lg:flex-col lg:items-stretch'
         )}
-        {canSave && (
-          <SaveEventButton
-            eventId={id}
-            isInitiallySaved={isSaved}
-            className={stacked ? 'lg:w-full' : undefined}
-          />
-        )}
+      >
+        <p className="flex flex-wrap items-baseline gap-x-2">
+          <span className="font-heading text-2xl font-bold">{price.amount}</span>
+          {price.currency && <span className="text-muted text-sm">{price.currency}</span>}
+        </p>
+        <div className={clsx('flex grow gap-3 @xl:grow-0', stacked && 'lg:flex-col')}>
+          {ticketLink && (
+            <LinkButton
+              href={ticketLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Get tickets (opens in new tab)"
+              size="lg"
+              className={clsx('grow', stacked && 'lg:w-full')}
+            >
+              Get tickets
+              <FontAwesomeIcon icon={faArrowUpRightFromSquare} aria-hidden="true" />
+            </LinkButton>
+          )}
+          {canSave && (
+            <SaveEventButton
+              eventId={id}
+              isInitiallySaved={isSaved}
+              className={stacked ? 'lg:w-full' : undefined}
+            />
+          )}
+        </div>
       </div>
     </div>
   );
