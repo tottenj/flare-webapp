@@ -1,5 +1,5 @@
 import HeroTabs from '@/components/ui/HeroTabs/HeroTabs';
-import ImageAvatar from '@/components/ui/ImageAvatar/ImageAvatar';
+import EventOrganizer from '../../event-organizer/EventOrganizer';
 import type { EventDetailsViewModel } from '../mapEventToDetailsViewModel';
 
 type EventDetailsTabsProps = Pick<EventDetailsViewModel, 'description' | 'organizer'>;
@@ -22,20 +22,8 @@ export default function EventDetailsTabs({ description, organizer }: EventDetail
       <HeroTabs.Panel id="about" className="flex flex-col gap-4 px-0 pt-4">
         <p className="wrap-break-word whitespace-pre-line">{description}</p>
       </HeroTabs.Panel>
-      <HeroTabs.Panel id="organizer" className="flex flex-col gap-4 px-0 pt-4">
-        <div className="flex items-center gap-3">
-          <ImageAvatar
-            aria-hidden="true"
-            className="shrink-0"
-            size="lg"
-            path={organizer.imagePath}
-            fallback={organizer.name.charAt(0).toUpperCase()}
-          />
-          <p className="min-w-0 font-semibold wrap-break-word">{organizer.name}</p>
-        </div>
-        {organizer.description && (
-          <p className="wrap-break-word whitespace-pre-line">{organizer.description}</p>
-        )}
+      <HeroTabs.Panel id="organizer" className="px-0 pt-4">
+        <EventOrganizer organizer={organizer} />
       </HeroTabs.Panel>
     </HeroTabs>
   );

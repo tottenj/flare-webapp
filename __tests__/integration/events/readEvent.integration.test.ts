@@ -122,10 +122,11 @@ describe('EventService.getEventById', () => {
     expect(res?.organization.name).toBe(org.org.orgName);
   });
 
-  it("returns the organization's description and picture path", async () => {
+  it("returns the organization's description, website and picture path", async () => {
     const { org } = await createOrgIntegration({
       org: {
         description: 'We host community nights.',
+        website: 'https://together.example.com',
         profilePic: { create: { storagePath: 'org-pic.jpg' } },
       },
     });
@@ -137,6 +138,7 @@ describe('EventService.getEventById', () => {
       id: org.id,
       name: org.orgName,
       description: 'We host community nights.',
+      website: 'https://together.example.com',
       imagePath: 'org-pic.jpg',
     });
   });

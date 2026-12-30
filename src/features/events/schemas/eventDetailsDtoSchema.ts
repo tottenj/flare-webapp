@@ -5,6 +5,7 @@ import { eventDtoSchema } from './eventDtoSchema';
 export const eventDetailsDtoSchema = eventDtoSchema.extend({
   organization: eventDtoSchema.shape.organization.extend({
     description: z.string(),
+    website: z.string().nullable(),
   }),
 });
 

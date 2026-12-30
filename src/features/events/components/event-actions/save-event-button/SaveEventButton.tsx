@@ -11,7 +11,7 @@ import saveEvent from '@/lib/serverActions/userActions/saveEvent/saveEvent';
 type SaveEventButtonProps = {
   eventId: string;
   isInitiallySaved: boolean;
-  fullWidth?: boolean;
+  className?: string;
 };
 
 // The free icon set only has a solid bookmark, so draw just its outline until the event is saved.
@@ -21,7 +21,7 @@ const outlineIconClasses =
 export default function SaveEventButton({
   eventId,
   isInitiallySaved,
-  fullWidth,
+  className,
 }: SaveEventButtonProps) {
   const [isSaved, setIsSaved] = useState(isInitiallySaved);
   const [isPending, startTransition] = useTransition();
@@ -43,7 +43,7 @@ export default function SaveEventButton({
     <HeroButton
       variant="tertiary"
       size="lg"
-      fullWidth={fullWidth}
+      className={className}
       isPending={isPending}
       onPress={toggleSaved}
       aria-label={isSaved ? 'Saved, press to remove' : 'Save event'}

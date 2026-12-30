@@ -11,6 +11,7 @@ const meta = {
       description: 'We host community nights across the city.',
       // A path would make the avatar request the picture from storage.
       imagePath: null,
+      website: 'https://together.example.com',
     },
   },
 } satisfies Meta<typeof EventDetailsTabs>;

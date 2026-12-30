@@ -51,6 +51,7 @@ export const eventDetailsRowInclude = {
     select: {
       ...eventRowInclude.organization.select,
       description: true,
+      website: true,
     },
   },
 } satisfies Prisma.FlareEventInclude;
@@ -92,6 +93,10 @@ export function mapEventDetailsRowToDto(row: EventDetailsRow): EventDetailsDto {
   const event = mapEventRowToDto(row);
   return {
     ...event,
-    organization: { ...event.organization, description: row.organization.description },
+    organization: {
+      ...event.organization,
+      description: row.organization.description,
+      website: row.organization.website,
+    },
   };
 }

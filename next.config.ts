@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
     agentUpgrade: 'security',
   },
   images: {
+    // The storage emulator runs on a local address, which Next.js blocks unless allowed here.
+    dangerouslyAllowLocalIP: process.env.NODE_ENV === 'development',
     remotePatterns: [
       {
         protocol: 'https',

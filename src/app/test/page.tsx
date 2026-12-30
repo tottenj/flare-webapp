@@ -35,6 +35,7 @@ const sampleEvent: EventDetailsDto = {
     name: 'Sample Organization Name',
     description: 'Sample organization description',
     imagePath: null,
+    website: 'https://example.com',
   },
 };
 

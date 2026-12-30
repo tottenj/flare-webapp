@@ -33,6 +33,7 @@ export function buildEventRow(overrides?: EventRowOverrides): EventDetailsRow {
       orgName: 'Test Org',
       status: 'VERIFIED',
       description: 'Test org description',
+      website: null,
       profilePic: null,
     },
     location: { address: '123 Test Street', placeId: 'place-123' },

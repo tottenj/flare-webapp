@@ -34,6 +34,7 @@ export function mapEventToDetailsViewModel(
       name: event.organization.name,
       description: event.organization.description,
       imagePath: event.organization.imagePath,
+      website: getWebLink(event.organization.website),
     },
     schedule: formatEventSchedule(event.startsAt, event.endsAt, event.timezone),
     location: address ? { address, directionsUrl: getDirectionsUrl(address, placeId) } : null,
@@ -50,6 +51,11 @@ function getPrice({ type, minCents, maxCents, currency }: EventDetailsDto['prici
   });
   // Labels such as "Free" have no number, so they need no currency.
   return { amount, currency: /\d/.test(amount) ? currency : null };
+}
+
+// Organizations type this in, and sign-up accepts any kind of URL, so only link to web pages.
+function getWebLink(url: string | null) {
+  return url && /^https?:\/\//i.test(url) ? url : null;
 }
 
 function getDirectionsUrl(address: string, placeId: string | null) {

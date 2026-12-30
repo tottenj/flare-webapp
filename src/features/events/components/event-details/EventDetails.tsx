@@ -1,11 +1,11 @@
-import PageHeading from '@/components/ui/PageHeading/PageHeading';
 import EventDetailsTabs from './event-details-tabs/EventDetailsTabs';
-import Image from 'next/image';
 import type { EventDetailsViewModel } from './mapEventToDetailsViewModel';
 import HeroCard from '@/components/ui/HeroCard/HeroCard';
 import EventActions from '../event-actions/EventActions';
 import EventDateLocation from '../event-date-location/EventDateLocation';
-import { Chip } from '@heroui/react';
+import EventHeading from '../event-heading/EventHeading';
+import EventPoster from '../event-poster/EventPoster';
+import EventTags from '../event-tags/EventTags';
 
 export default function EventDetails({ event }: { event: EventDetailsViewModel }) {
   return (
@@ -14,43 +14,20 @@ export default function EventDetails({ event }: { event: EventDetailsViewModel }
         <div className="bg-flare-event-header col-span-full row-start-1 row-end-3 -mx-4 md:row-end-2 md:-mx-9 md:min-h-72" />
 
         {event.imageUrl && (
-          <div className="relative col-start-1 row-start-1 mt-6 aspect-2/3 w-28 self-start overflow-hidden rounded-xl shadow-lg md:row-end-3 md:mt-10 md:w-full">
-            <Image
-              fill
-              sizes="(min-width: 768px) 280px, 112px"
-              className="object-cover"
-              src={event.imageUrl}
-              alt={`${event.title} poster`}
-            />
-          </div>
+          <EventPoster
+            title={event.title}
+            imageUrl={event.imageUrl}
+            className="col-start-1 row-start-1 mt-6 w-28 self-start md:row-end-3 md:mt-10 md:w-full"
+          />
         )}
 
-        {event.tags.length > 0 && (
-          <ul aria-label="Tags" className="flex flex-wrap gap-2">
-            {event.tags.map((tag) => (
-              <li key={tag} className="max-w-full">
-                <Chip className="max-w-full">
-                  <Chip.Label className="truncate">{tag}</Chip.Label>
-                </Chip>
-              </li>
-            ))}
-          </ul>
-        )}
+        <EventTags tags={event.tags} />
         <div
-          className={`dark text-flare-event-header-foreground row-start-2 self-end pb-6 wrap-break-word md:row-start-1 md:pt-24 md:pb-10 ${
+          className={`row-start-2 self-end pb-6 md:row-start-1 md:pt-24 md:pb-10 ${
             event.imageUrl ? 'col-start-1 pt-6 md:col-start-2' : 'col-span-full pt-16'
           }`}
         >
-          <PageHeading
-            accentText={`${event.categoryLabel} · ${event.ageLabel}`}
-            subText={
-              <span className="text-flare-event-header-foreground font-semibold">
-                {event.organizer.name}
-              </span>
-            }
-          >
-            {event.title}
-          </PageHeading>
+          <EventHeading event={event} />
         </div>
 
         <div

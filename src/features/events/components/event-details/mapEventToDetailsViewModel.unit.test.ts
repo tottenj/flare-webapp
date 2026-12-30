@@ -13,6 +13,7 @@ const event: Parameters<typeof mapEventToDetailsViewModel>[0] = {
     name: 'Together Toronto',
     description: 'We host community nights.',
     imagePath: 'orgs/pic.jpg',
+    website: 'https://together.example.com',
   },
   location: { address: 'Church St & Wellesley St', placeId: 'place-1' },
   pricing: { type: 'RANGE', minCents: 1500, maxCents: 2500, currency: 'CAD' },
@@ -48,6 +49,18 @@ describe('mapEventToDetailsViewModel', () => {
     expect(canSave()).toBe(true);
     expect(canSave(['other-org'])).toBe(true);
     expect(canSave(['other-org', 'org-1'])).toBe(false);
+  });
+
+  it('links only to organizer websites that are web pages', () => {
+    const website = (url: string | null) =>
+      mapEventToDetailsViewModel(
+        { ...event, organization: { ...event.organization, website: url } },
+        null
+      ).organizer.website;
+
+    expect(website('https://together.example.com')).toBe('https://together.example.com');
+    expect(website('javascript:alert(1)')).toBeNull();
+    expect(website(null)).toBeNull();
   });
 
   it('leaves the currency off prices without a number', () => {
