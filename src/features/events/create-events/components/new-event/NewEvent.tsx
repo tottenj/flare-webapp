@@ -15,11 +15,10 @@ import EventPreview from '../event-preview/EventPreview';
 
 type NewEventProps = {
   organizerName: string;
-  backHref: string;
 };
 
 /** Owns the form's values, so the form and its preview share them. */
-export default function NewEvent({ organizerName, backHref }: NewEventProps) {
+export default function NewEvent({ organizerName }: NewEventProps) {
   const methods = useForm<EventFormInput, unknown, EventFormValues>({
     resolver: zodResolver(eventFormSchema),
     defaultValues: emptyEventForm,
@@ -29,8 +28,6 @@ export default function NewEvent({ organizerName, backHref }: NewEventProps) {
   return (
     <FormProvider {...methods}>
       <EventEditor
-        title="New event"
-        backHref={backHref}
         form={
           <div className="flex flex-col gap-6">
             <PageHeading headingSize="md">Create your event.</PageHeading>

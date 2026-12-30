@@ -4,7 +4,10 @@ import { extractFieldErrors } from '@/lib/errors/extractError';
 import fail from '@/lib/errors/fail';
 import { GeneralErrors } from '@/lib/errors/GeneralErrors';
 import { logger } from '@/lib/logger';
-import { CreateEvent, CreateEventSchema } from '@/lib/schemas/event/createEventFormSchema';
+import {
+  CreateEvent,
+  CreateEventSchema,
+} from '@/features/events/create-events/schemas/createEventInputSchema';
 import ImageService from '@/lib/services/imageService/ImageService';
 import { EventService } from '@/lib/services/eventService/eventService';
 import { UserContextService } from '@/lib/services/userContextService/userContextService';

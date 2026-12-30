@@ -1,6 +1,6 @@
 import { EventPriceDomain } from '@/lib/domain/eventPriceDomain/EventPriceDomain';
 import { EventErrors } from '@/lib/errors/eventErrors/EventErrors';
-import { CreateEvent } from '@/lib/schemas/event/createEventFormSchema';
+import { CreateEvent } from '@/features/events/create-events/schemas/createEventInputSchema';
 import { EditEventInput } from '@/lib/schemas/event/editEventInputSchema';
 import { AgeRangeValue } from '@/lib/types/AgeRange';
 import { EventCategory } from '@/lib/types/EventCategory';

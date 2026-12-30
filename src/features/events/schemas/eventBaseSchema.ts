@@ -6,9 +6,10 @@ import { PRICE_TYPE_VALUES } from '@/lib/types/PriceType';
 import z from 'zod';
 import { EventCategory } from '../../../../prisma/generated/enums';
 
-export const CreateEventBaseSchema = z.object({
-  eventName: z.string().min(1),
-  eventDescription: z.string().min(1),
+// The fields an organizer fills in. The form, create and edit schemas all build on this one.
+export const eventBaseSchema = z.object({
+  eventName: z.string().trim().min(1, 'Event name is required'),
+  eventDescription: z.string().trim().min(1, 'Description is required'),
   category: z.enum(EventCategory),
 
   location: LocationInputSchema.optional().nullable(),
@@ -27,5 +28,3 @@ export const CreateEventBaseSchema = z.object({
     return val;
   }, z.url().optional()),
 });
-
-export type CreateEventBase = z.infer<typeof CreateEventBaseSchema>;

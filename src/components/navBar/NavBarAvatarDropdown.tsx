@@ -3,20 +3,37 @@
 import HeroDropdown from '@/components/ui/HeroDropdown/HeroDropdown';
 import { signOutUser } from '@/lib/firebase/auth/signOutUser';
 import type { IconProp } from '@fortawesome/fontawesome-svg-core';
-import { faGear, faRightFromBracket, faUser } from '@fortawesome/free-solid-svg-icons';
+import { faRightFromBracket } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import clsx from 'clsx';
+import { Header, useMediaQuery } from '@heroui/react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import type { ComponentProps, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
-export default function NavBarAvatarDropdown({ children }: { children: ReactNode }) {
+type DropdownLink = {
+  label: string;
+  href: string;
+  icon?: IconProp;
+};
+
+// Has no href, because choosing it opens the submenu.
+type DropdownSubmenu = {
+  label: string;
+  icon?: IconProp;
+  subLinks: DropdownLink[];
+};
+
+export type NavBarDropdownItem = DropdownLink | DropdownSubmenu;
+
+type NavBarAvatarDropdownProps = {
+  children: ReactNode;
+  links: NavBarDropdownItem[];
+};
+
+export default function NavBarAvatarDropdown({ children, links }: NavBarAvatarDropdownProps) {
   const router = useRouter();
-
-  const links = [
-    { label: 'Profile', href: '/dashboard', icon: faUser },
-    { label: 'Settings', href: '/settings', icon: faGear },
-  ];
+  // Below Tailwind's sm breakpoint.
+  const isPhone = useMediaQuery('(max-width: 639px)');
 
   return (
     <HeroDropdown>
@@ -28,11 +45,16 @@ export default function NavBarAvatarDropdown({ children }: { children: ReactNode
           <p className="text-muted text-xs">Personal Workspace</p>
         </div>
         <HeroDropdown.Menu>
-          {links.map(({ label, ...link }) => (
-            <NavBarAvatarDropdownLink key={label} {...link}>
-              {label}
-            </NavBarAvatarDropdownLink>
-          ))}
+          {links.map((link) => {
+            if (!('subLinks' in link)) {
+              return <NavBarAvatarDropdownLink key={link.href} {...link} />;
+            }
+            return isPhone ? (
+              <NavBarAvatarLinkSection key={link.label} {...link} />
+            ) : (
+              <NavBarAvatarSubmenu key={link.label} {...link} />
+            );
+          })}
           <HeroDropdown.Item onAction={() => void signOutUser(router)} className="rounded-sm">
             <span className="flex items-center gap-2">
               <span className="inline-flex w-4 shrink-0 justify-center">
@@ -47,22 +69,61 @@ export default function NavBarAvatarDropdown({ children }: { children: ReactNode
   );
 }
 
-type NavBarAvatarDropdownLinkProps = ComponentProps<typeof Link> & { icon?: IconProp };
-
-function NavBarAvatarDropdownLink({
-  icon,
-  children,
-  className,
-  ...linkProps
-}: NavBarAvatarDropdownLinkProps) {
+/** The whole row is the link, so Enter opens it. A link inside the row wouldn't get the key press. */
+function NavBarAvatarDropdownLink({ label, href, icon }: DropdownLink) {
   return (
-    <HeroDropdown.Item className="rounded-sm">
-      <Link {...linkProps} className={clsx('flex items-center gap-2', className)}>
-        <span className="inline-flex w-4 shrink-0 justify-center">
-          {icon && <FontAwesomeIcon icon={icon} aria-hidden="true" />}
-        </span>
-        <span>{children}</span>
-      </Link>
+    <HeroDropdown.Item
+      href={href}
+      textValue={label}
+      className="rounded-sm"
+      // Next.js's Link, because a plain menu link reloads the whole page.
+      render={(props) => ('href' in props ? <Link {...props} href={href} /> : <div {...props} />)}
+    >
+      <span className="flex min-w-0 items-center gap-2">
+        {icon && (
+          <span className="inline-flex w-4 shrink-0 justify-center">
+            <FontAwesomeIcon icon={icon} aria-hidden="true" />
+          </span>
+        )}
+        <span className="max-w-60 truncate">{label}</span>
+      </span>
     </HeroDropdown.Item>
+  );
+}
+
+/** For phones, which have no room for a submenu beside the menu. */
+function NavBarAvatarLinkSection({ label, subLinks }: DropdownSubmenu) {
+  return (
+    <HeroDropdown.Section>
+      <Header className="text-muted px-2.5 pt-2 pb-1 text-xs font-medium">{label}</Header>
+      {subLinks.map((link) => (
+        <NavBarAvatarDropdownLink key={link.href} {...link} />
+      ))}
+    </HeroDropdown.Section>
+  );
+}
+
+function NavBarAvatarSubmenu({ label, icon, subLinks }: DropdownSubmenu) {
+  return (
+    <HeroDropdown.SubmenuTrigger>
+      <HeroDropdown.Item textValue={label} className="rounded-sm">
+        <span className="flex items-center gap-2">
+          {icon && (
+            <span className="inline-flex w-4 shrink-0 justify-center">
+              <FontAwesomeIcon icon={icon} aria-hidden="true" />
+            </span>
+          )}
+          <span>{label}</span>
+        </span>
+        <HeroDropdown.SubmenuIndicator />
+      </HeroDropdown.Item>
+      <HeroDropdown.Popover className="rounded-md">
+        <HeroDropdown.Menu>
+          {subLinks.map((link) => (
+            <NavBarAvatarDropdownLink key={link.href} {...link} />
+          ))}
+        </HeroDropdown.Menu>
+      </HeroDropdown.Popover>
+    </HeroDropdown.SubmenuTrigger>
   );
 }

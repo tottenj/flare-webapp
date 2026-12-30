@@ -14,7 +14,6 @@ export function mapEventFormToPreview(
     title: eventName?.trim() || 'Your event name',
     description: eventDescription?.trim() || 'Your description will appear here.',
     organizer: { name: organizerName, description: '', imageUrl: null, website: null },
-    // The preview isn't a real event, so it can't be saved.
     canSave: false,
     isSaved: false,
     // TODO: read these from the form as each section is added.

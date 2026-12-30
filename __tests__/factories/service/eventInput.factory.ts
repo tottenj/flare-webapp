@@ -1,4 +1,4 @@
-import { CreateEvent } from '@/lib/schemas/event/createEventFormSchema';
+import { CreateEvent } from '@/features/events/create-events/schemas/createEventInputSchema';
 import { PRICE_TYPE } from '@/lib/types/PriceType';
 import { AgeRestriction, EventCategory } from '#prisma/generated/enums';
 

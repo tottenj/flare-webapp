@@ -14,7 +14,6 @@ export default function EventForm() {
     <HeroForm
       validationBehavior="aria"
       className="flex flex-col gap-5"
-      // Stops Enter from reloading the page. TODO: save the event here.
       onSubmit={(event) => event.preventDefault()}
     >
       <Controller

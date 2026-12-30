@@ -1,6 +1,5 @@
 export type WorkspaceNavItem = {
   label: string;
-  /** Path segment under /dashboard/organizations/[id]. Empty string is the overview. */
   segment: string;
 };
 

@@ -6,7 +6,6 @@ const meta = {
   component: NewEvent,
   args: {
     organizerName: 'Together Toronto',
-    backHref: '/dashboard/organizations/org-1/events',
   },
 } satisfies Meta<typeof NewEvent>;
 

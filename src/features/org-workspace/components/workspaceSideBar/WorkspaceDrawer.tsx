@@ -32,7 +32,6 @@ export default function WorkspaceDrawer({ organization }: WorkspaceDrawerProps) 
               <HeroDrawer.Header className="pr-10">{organization}</HeroDrawer.Header>
               <HeroDrawer.Body className="mt-4">
                 <nav aria-label="Workspace sections">
-                  {/* The layout stays mounted between sections, so close the drawer here. */}
                   <WorkspaceNavLinks onLinkClick={() => setIsOpen(false)} />
                 </nav>
               </HeroDrawer.Body>

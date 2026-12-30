@@ -10,7 +10,7 @@ import {
 import { AuthErrors } from '@/lib/errors/authError';
 import { AppError } from '@/lib/errors/AppError';
 import ensure from '@/lib/errors/ensure/ensure';
-import { CreateEvent } from '@/lib/schemas/event/createEventFormSchema';
+import { CreateEvent } from '@/features/events/create-events/schemas/createEventInputSchema';
 import ImageService from '@/lib/services/imageService/ImageService';
 import { AuthenticatedOrganization } from '@/lib/types/AuthenticatedOrganization';
 import { prisma } from '../../../../prisma/prismaClient';

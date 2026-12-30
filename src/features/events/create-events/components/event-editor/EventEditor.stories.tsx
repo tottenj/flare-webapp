@@ -6,8 +6,6 @@ import EventEditor from './EventEditor';
 const meta = {
   component: EventEditor,
   args: {
-    title: 'New event',
-    backHref: '/dashboard/organizations/org-1/events',
     form: <PageHeading headingSize="md">Create your event.</PageHeading>,
     preview: <p className="text-muted text-sm">Your event preview will appear here.</p>,
   },
@@ -18,10 +16,6 @@ type Story = StoryObj<typeof meta>;
 
 export const SideBySide: Story = {
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole('link', { name: 'Back to events' })).toHaveAttribute(
-      'href',
-      '/dashboard/organizations/org-1/events'
-    );
     await expect(canvas.getByRole('button', { name: 'Save draft' })).toBeDisabled();
     await expect(canvas.getByRole('button', { name: 'Publish' })).toBeDisabled();
   },

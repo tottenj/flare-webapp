@@ -1,9 +1,10 @@
+import { eventBaseSchema } from '@/features/events/schemas/eventBaseSchema';
 import z from 'zod';
 
-// Field names match CreateEventBaseSchema, which the create event action accepts.
-export const eventFormSchema = z.object({
-  eventName: z.string().trim().min(1, 'Event name is required'),
-  eventDescription: z.string().trim().min(1, 'Description is required'),
+// The base fields the form has so far. Add each field here as its section is built.
+export const eventFormSchema = eventBaseSchema.pick({
+  eventName: true,
+  eventDescription: true,
 });
 
 export type EventFormInput = z.input<typeof eventFormSchema>;

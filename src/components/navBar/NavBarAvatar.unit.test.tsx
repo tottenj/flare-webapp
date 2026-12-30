@@ -1,3 +1,4 @@
+import { useMediaQuery } from '@heroui/react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import type { ComponentProps, ReactNode } from 'react';
 import { UserContextService } from '@/lib/services/userContextService/userContextService';
@@ -22,15 +23,31 @@ jest.mock('@heroui/react', () => {
   const Part = ({ children }: { children?: ReactNode }) => <div>{children}</div>;
   const Trigger = (props: ComponentProps<'button'>) => <button {...props} />;
   const Menu = ({ children }: { children?: ReactNode }) => <div role="menu">{children}</div>;
-  const Item = ({ children, onAction }: { children?: ReactNode; onAction?: () => void }) => (
-    <div role="menuitem" onClick={onAction}>
-      {children}
-    </div>
-  );
+  type ItemProps = { children?: ReactNode; href?: string; onAction?: () => void };
+  const Item = ({ children, href, onAction }: ItemProps) =>
+    href ? (
+      <a role="menuitem" href={href}>
+        {children}
+      </a>
+    ) : (
+      <div role="menuitem" onClick={onAction}>
+        {children}
+      </div>
+    );
 
   return {
     Avatar: Object.assign(Part, { Image: 'img', Fallback: Part }),
-    Dropdown: Object.assign(Part, { Trigger, Popover: Part, Menu, Item }),
+    Dropdown: Object.assign(Part, {
+      Trigger,
+      Popover: Part,
+      Menu,
+      Item,
+      Section: Part,
+      SubmenuTrigger: Part,
+      SubmenuIndicator: Part,
+    }),
+    Header: Part,
+    useMediaQuery: jest.fn(() => false),
   };
 });
 
@@ -38,19 +55,19 @@ describe('NavBarAvatar', () => {
   it('renders the signed-in avatar inside the account trigger', async () => {
     jest.mocked(UserContextService.getContext).mockResolvedValue({
       user: { email: 'jane.doe@example.com', profilePic: null },
-    } as Awaited<ReturnType<typeof UserContextService.getContext>>);
+      organizationMemberships: [],
+    } as unknown as Awaited<ReturnType<typeof UserContextService.getContext>>);
 
     render(await NavBarAvatar());
 
+    expect(screen.queryByText('Organizations')).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Account menu' })).toHaveTextContent('JD');
     expect(screen.getByText('Your Account')).not.toHaveAttribute('aria-disabled');
     expect(screen.getByRole('menu')).not.toContainElement(screen.getByText('Your Account'));
-    expect(screen.getByRole('link', { name: 'Profile' })).toHaveAttribute('href', '/dashboard');
-    expect(screen.getByRole('link', { name: 'Settings' })).toHaveAttribute('href', '/settings');
-    expect(screen.getByRole('link', { name: 'Profile' }).querySelector('svg')).toHaveAttribute(
-      'aria-hidden',
-      'true'
-    );
+    const profile = screen.getByRole('menuitem', { name: 'Profile' });
+    expect(profile).toHaveAttribute('href', '/dashboard');
+    expect(profile.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+    expect(screen.getByRole('menuitem', { name: 'Settings' })).toHaveAttribute('href', '/settings');
     for (const label of ['Profile', 'Settings', 'Sign out']) {
       const row = screen.getByText(label).parentElement;
       expect(row).toHaveClass('flex', 'items-center', 'gap-2');
@@ -59,6 +76,33 @@ describe('NavBarAvatar', () => {
     fireEvent.click(screen.getByText('Sign out'));
     expect(signOutUser).toHaveBeenCalledWith(
       expect.objectContaining({ push: expect.any(Function), refresh: expect.any(Function) })
+    );
+  });
+
+  it.each([
+    ['in a submenu on larger screens', false],
+    ['in the menu itself on phones', true],
+  ])('links to each of the user’s organizations %s', async (_label, isPhone) => {
+    jest.mocked(useMediaQuery).mockReturnValue(isPhone);
+    jest.mocked(UserContextService.getContext).mockResolvedValue({
+      user: { email: 'jane.doe@example.com', profilePic: null },
+      organizationMemberships: [
+        { organization: { id: 'org-1', orgName: 'Together Toronto' } },
+        { organization: { id: 'org-2', orgName: 'Riverside Pride' } },
+      ],
+    } as unknown as Awaited<ReturnType<typeof UserContextService.getContext>>);
+
+    render(await NavBarAvatar());
+
+    expect(screen.getByText('Organizations')).toBeInTheDocument();
+    expect(screen.getAllByRole('menu')).toHaveLength(isPhone ? 1 : 2);
+    expect(screen.getByRole('menuitem', { name: 'Together Toronto' })).toHaveAttribute(
+      'href',
+      '/dashboard/organizations/org-1'
+    );
+    expect(screen.getByRole('menuitem', { name: 'Riverside Pride' })).toHaveAttribute(
+      'href',
+      '/dashboard/organizations/org-2'
     );
   });
 

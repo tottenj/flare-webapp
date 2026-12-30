@@ -1,8 +1,8 @@
-import { CreateEventBaseSchema } from '@/lib/schemas/event/eventBaseSchema';
+import { eventBaseSchema } from '@/features/events/schemas/eventBaseSchema';
 import { ImageMetadataSchema } from '@/lib/schemas/proof/ImageMetadata';
 import z from 'zod';
 
-export const CreateEventSchema = CreateEventBaseSchema.extend({
+export const CreateEventSchema = eventBaseSchema.extend({
   image: ImageMetadataSchema,
   status: z.enum(['DRAFT', 'PUBLISHED']),
 });

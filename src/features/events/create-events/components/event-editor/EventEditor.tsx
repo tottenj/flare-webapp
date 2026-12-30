@@ -1,16 +1,13 @@
 'use client';
 
-import { faChevronLeft, faEye } from '@fortawesome/free-solid-svg-icons';
+import { faEye } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import type { ReactNode } from 'react';
 import HeroButton from '@/components/buttons/heroButton/HeroButton';
-import LinkButton from '@/components/buttons/linkButton/LinkButton';
 import HeroDrawer from '@/components/ui/HeroDrawer/HeroDrawer';
 import DevicePreview from '../device-preview/DevicePreview';
 
 type EventEditorProps = {
-  title: string;
-  backHref: string;
   form: ReactNode;
   preview: ReactNode;
 };
@@ -19,24 +16,15 @@ type EventEditorProps = {
  * Large screens: form and preview side by side.
  * Small screens: only the form, with a button that opens the preview in a drawer.
  */
-export default function EventEditor({ title, backHref, form, preview }: EventEditorProps) {
+export default function EventEditor({ form, preview }: EventEditorProps) {
   return (
     <div className="flex flex-col">
-      <header className="border-separator flex items-center justify-between gap-3 border-b pb-4">
-        <div className="flex min-w-0 items-center gap-2">
-          <LinkButton href={backHref} variant="ghost" isIconOnly aria-label="Back to events">
-            <FontAwesomeIcon icon={faChevronLeft} aria-hidden="true" />
-          </LinkButton>
-          {/* No room beside the buttons on phones, where the form's heading is right below. */}
-          <p className="hidden truncate font-semibold sm:block">{title}</p>
-        </div>
+      <header className="border-separator flex justify-end gap-2 border-b pb-4">
         {/* TODO: enable these once events can be saved. */}
-        <div className="flex shrink-0 gap-2">
-          <HeroButton variant="tertiary" isDisabled>
-            Save draft
-          </HeroButton>
-          <HeroButton isDisabled>Publish</HeroButton>
-        </div>
+        <HeroButton variant="tertiary" isDisabled>
+          Save draft
+        </HeroButton>
+        <HeroButton isDisabled>Publish</HeroButton>
       </header>
 
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-8">
@@ -63,7 +51,6 @@ export default function EventEditor({ title, backHref, form, preview }: EventEdi
                 <HeroDrawer.Header>
                   <HeroDrawer.Heading>Event preview</HeroDrawer.Heading>
                 </HeroDrawer.Header>
-                {/* Undoes the drawer's small, muted text so the preview matches the real event. */}
                 <HeroDrawer.Body className="text-foreground mt-4 text-base">
                   {preview}
                 </HeroDrawer.Body>
