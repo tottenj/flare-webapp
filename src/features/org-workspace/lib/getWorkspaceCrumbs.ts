@@ -18,27 +18,26 @@ export function getWorkspaceCrumbs(
   segments: string[],
   orgNames: Record<string, string>
 ): WorkspaceCrumbs | null {
-  const dashboard = { label: 'Dashboard', href: '/dashboard' };
   const [orgId, section, ...rest] = segments;
 
   if (!orgId) return null;
-  if (orgId === 'new') return { items: [dashboard], current: 'New organization' };
+  if (orgId === 'new') return { items: [], current: 'New organization' };
 
   const orgName = orgNames[orgId];
   if (!orgName) return null;
-  if (!section) return { items: [dashboard], current: orgName };
+  if (!section) return { items: [], current: orgName };
 
   const sectionLabel = workspaceNavItems.find(({ segment }) => segment === section)?.label;
   if (!sectionLabel) return null;
 
   const organization = { label: orgName, href: workspaceHref(orgId, '') };
-  if (rest.length === 0) return { items: [dashboard, organization], current: sectionLabel };
+  if (rest.length === 0) return { items: [organization], current: sectionLabel };
 
   const subpageLabel = SUBPAGE_LABELS[[section, ...rest].join('/')];
   if (!subpageLabel) return null;
 
   return {
-    items: [dashboard, organization, { label: sectionLabel, href: workspaceHref(orgId, section) }],
+    items: [organization, { label: sectionLabel, href: workspaceHref(orgId, section) }],
     current: subpageLabel,
   };
 }

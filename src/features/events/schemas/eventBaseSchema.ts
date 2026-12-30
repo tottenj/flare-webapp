@@ -10,7 +10,7 @@ import { EventCategory } from '../../../../prisma/generated/enums';
 export const eventBaseSchema = z.object({
   eventName: z.string().trim().min(1, 'Event name is required'),
   eventDescription: z.string().trim().min(1, 'Description is required'),
-  category: z.enum(EventCategory),
+  category: z.enum(EventCategory, 'Category is required'),
 
   location: LocationInputSchema.optional().nullable(),
   tags: z.array(z.string()),
@@ -18,7 +18,7 @@ export const eventBaseSchema = z.object({
   startDateTime: ZonedDateTimeString,
   endDateTime: ZonedDateTimeString.optional(),
 
-  ageRestriction: z.enum(AGE_RANGE_VALUES),
+  ageRestriction: z.enum(AGE_RANGE_VALUES, 'Age restriction is required'),
   priceType: z.enum(PRICE_TYPE_VALUES),
   minPrice: z.number().optional(),
   maxPrice: z.number().optional(),

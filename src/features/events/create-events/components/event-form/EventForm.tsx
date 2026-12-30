@@ -5,6 +5,8 @@ import HeroForm from '@/components/forms/hero/form/HeroForm';
 import HeroInput from '@/components/inputs/hero/input/HeroInput';
 import HeroTextArea from '@/components/inputs/hero/textArea/HeroTextArea';
 import type { EventFormInput } from '../../schemas/eventFormSchema';
+import AgeRestrictionSelect from '../age-restriction-select/AgeRestrictionSelect';
+import EventCategorySelect from '../event-category-select/EventCategorySelect';
 
 /** Render it inside a FormProvider, which holds the values so the preview can read them too. */
 export default function EventForm() {
@@ -37,6 +39,34 @@ export default function EventForm() {
             {...field}
             label="Description"
             rows={6}
+            isInvalid={fieldState.invalid}
+            errorMessage={fieldState.error?.message}
+          />
+        )}
+      />
+      <Controller
+        name="category"
+        control={control}
+        render={({ field: { name, value, onChange, onBlur }, fieldState }) => (
+          <EventCategorySelect
+            name={name}
+            value={value}
+            onChange={onChange}
+            onBlur={onBlur}
+            isInvalid={fieldState.invalid}
+            errorMessage={fieldState.error?.message}
+          />
+        )}
+      />
+      <Controller
+        name="ageRestriction"
+        control={control}
+        render={({ field: { name, value, onChange, onBlur }, fieldState }) => (
+          <AgeRestrictionSelect
+            name={name}
+            value={value}
+            onChange={onChange}
+            onBlur={onBlur}
             isInvalid={fieldState.invalid}
             errorMessage={fieldState.error?.message}
           />

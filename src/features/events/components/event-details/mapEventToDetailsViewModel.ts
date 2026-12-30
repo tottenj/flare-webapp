@@ -1,7 +1,7 @@
 import type { EventDetailsDto } from '@/features/events/schemas/eventDetailsDtoSchema';
-import { EVENT_CATEGORY_META } from '@/lib/types/EventCategory';
 import type { EventViewer } from '@/lib/types/EventViewer';
 import formatAgeRange from '@/lib/utils/ui/formatAgeRange/formatAgeRange';
+import formatEventCategory from '../../utils/formatEventCategory';
 import { formatEventSchedule } from '../../utils/formatEventSchedule';
 import formatEventPrice from '@/lib/utils/ui/formatEventPrice/formatEventPrice';
 
@@ -29,8 +29,7 @@ export function mapEventToDetailsViewModel(
     // Signed-out visitors can press Save too: it sends them to sign in.
     canSave: !viewer?.orgIds.includes(event.organization.id),
     isSaved: event.viewer?.isSaved ?? false,
-    // Any text, so the organizer's preview can say when no category is chosen yet.
-    categoryLabel: EVENT_CATEGORY_META[event.category].label as string,
+    categoryLabel: formatEventCategory(event.category),
     ageLabel: formatAgeRange(event.ageRestriction),
     organizer: {
       name: event.organization.name,

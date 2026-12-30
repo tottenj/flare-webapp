@@ -3,7 +3,7 @@ import { EventErrors } from '@/lib/errors/eventErrors/EventErrors';
 import { CreateEvent } from '@/features/events/create-events/schemas/createEventInputSchema';
 import { EditEventInput } from '@/lib/schemas/event/editEventInputSchema';
 import { AgeRangeValue } from '@/lib/types/AgeRange';
-import { EventCategory } from '@/lib/types/EventCategory';
+import type { EventCategory } from '#prisma/generated/enums';
 import { PriceTypeValue } from '@/lib/types/PriceType';
 import { parseZonedToUTC } from '@/lib/utils/dateTime/dateTimeHelpers';
 

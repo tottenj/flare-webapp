@@ -1,12 +1,14 @@
 import type { EventDetailsViewModel } from '@/features/events/components/event-details/mapEventToDetailsViewModel';
 import type { EventFormInput } from '../../schemas/eventFormSchema';
+import formatEventCategory from '@/features/events/utils/formatEventCategory';
+import formatAgeRange from '@/lib/utils/ui/formatAgeRange/formatAgeRange';
 
 /**
  * Turns unfinished form values into what EventDetails shows. Anything not filled in yet gets a
  * label that says so, never a made-up detail.
  */
 export function mapEventFormToPreview(
-  { eventName, eventDescription }: Partial<EventFormInput>,
+  { eventName, eventDescription, category, ageRestriction }: Partial<EventFormInput>,
   organizerName: string
 ): EventDetailsViewModel {
   return {
@@ -17,8 +19,8 @@ export function mapEventFormToPreview(
     canSave: false,
     isSaved: false,
     // TODO: read these from the form as each section is added.
-    categoryLabel: 'Category',
-    ageLabel: 'Ages',
+    categoryLabel: category ? formatEventCategory(category) : 'Category',
+    ageLabel: ageRestriction ? formatAgeRange(ageRestriction) : 'Ages',
     schedule: {
       monthLabel: 'Date',
       dayLabel: '–',

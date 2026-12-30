@@ -4,7 +4,7 @@ import { emptyEventForm, type EventFormInput } from '../../schemas/eventFormSche
 import EventPreview from './EventPreview';
 
 // Holds the form values the preview reads.
-function EventPreviewStory({ values }: { values: EventFormInput }) {
+function EventPreviewStory({ values }: { values: Partial<EventFormInput> }) {
   const methods = useForm<EventFormInput>({ defaultValues: values });
 
   return (
@@ -24,9 +24,11 @@ type Story = StoryObj<typeof meta>;
 
 export const NothingFilledIn: Story = {};
 
-export const NameAndDescription: Story = {
+export const FilledIn: Story = {
   args: {
     values: {
+      category: 'NIGHTLIFE',
+      ageRestriction: 'AGE_19_PLUS',
       eventName: 'Queer Dance Party',
       eventDescription:
         'A night for dancing, start to finish.\n\nCome solo or bring your people. We open with house and disco at nine.',

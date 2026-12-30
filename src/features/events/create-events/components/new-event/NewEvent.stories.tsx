@@ -27,8 +27,18 @@ export const PreviewFollowsForm: Story = {
       canvas.getByLabelText('Description'),
       'A night for dancing.{Enter}{Enter}Come solo or bring your people.'
     );
+    await userEvent.click(canvas.getByRole('button', { name: /Category/ }));
+    // The options render outside the story's canvas.
+    await userEvent.click(await screen.findByRole('option', { name: 'Nightlife' }));
+    // The page is hidden from screen readers until the list has closed.
+    await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument());
+    await userEvent.click(canvas.getByRole('button', { name: /Age restriction/ }));
+    await userEvent.click(await screen.findByRole('option', { name: '19+' }));
+    await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument());
 
     const preview = within(canvas.getByRole('region', { name: 'Live preview' }));
+    await expect(preview.getByText(/Nightlife/)).toBeVisible();
+    await expect(preview.getByText(/19\+/)).toBeVisible();
     await expect(preview.getByRole('heading', { name: 'Queer Dance Party' })).toBeVisible();
     await expect(preview.getByRole('tabpanel')).toHaveTextContent(
       'A night for dancing. Come solo or bring your people.'
