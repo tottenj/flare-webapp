@@ -1,6 +1,11 @@
 import type { EventDetailsViewModel } from '@/features/events/components/event-details/mapEventToDetailsViewModel';
 import type { EventFormInput } from '../../schemas/eventFormSchema';
 import formatEventCategory from '@/features/events/utils/formatEventCategory';
+import {
+  formatEventSchedule,
+  type EventSchedule,
+} from '@/features/events/utils/formatEventSchedule';
+import { parseZonedToUTC } from '@/lib/utils/dateTime/dateTimeHelpers';
 import formatAgeRange from '@/lib/utils/ui/formatAgeRange/formatAgeRange';
 
 /**
@@ -8,7 +13,14 @@ import formatAgeRange from '@/lib/utils/ui/formatAgeRange/formatAgeRange';
  * label that says so, never a made-up detail.
  */
 export function mapEventFormToPreview(
-  { eventName, eventDescription, category, ageRestriction }: Partial<EventFormInput>,
+  {
+    eventName,
+    eventDescription,
+    category,
+    ageRestriction,
+    startDateTime,
+    endDateTime,
+  }: Partial<EventFormInput>,
   organizerName: string
 ): EventDetailsViewModel {
   return {
@@ -21,16 +33,33 @@ export function mapEventFormToPreview(
     // TODO: read these from the form as each section is added.
     categoryLabel: category ? formatEventCategory(category) : 'Category',
     ageLabel: ageRestriction ? formatAgeRange(ageRestriction) : 'Ages',
-    schedule: {
-      monthLabel: 'Date',
-      dayLabel: '–',
-      dateLabel: 'Date not set',
-      timeLabel: 'Time not set',
-    },
+    schedule: getSchedule(startDateTime, endDateTime),
     location: null,
     tags: [],
     imageUrl: null,
     price: { amount: 'Price not set', currency: null },
     ticketLink: null,
   };
+}
+
+function getSchedule(
+  startDateTime: EventFormInput['startDateTime'] | null | undefined,
+  endDateTime: EventFormInput['endDateTime']
+): EventSchedule {
+  if (!startDateTime) {
+    return {
+      monthLabel: 'Date',
+      dayLabel: '–',
+      dateLabel: 'Date not set',
+      timeLabel: 'Time not set',
+    };
+  }
+
+  const start = parseZonedToUTC(startDateTime);
+  const end = endDateTime ? parseZonedToUTC(endDateTime) : null;
+  return formatEventSchedule(
+    start.utcDate.toISOString(),
+    end?.utcDate.toISOString() ?? null,
+    start.timeZone
+  );
 }

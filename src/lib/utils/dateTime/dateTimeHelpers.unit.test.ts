@@ -1,4 +1,16 @@
-import { parseZonedToISO, parseZonedToUTC } from '@/lib/utils/dateTime/dateTimeHelpers';
+import {
+  changeTimeZone,
+  parseZonedToISO,
+  parseZonedToUTC,
+} from '@/lib/utils/dateTime/dateTimeHelpers';
+
+describe('changeTimeZone', () => {
+  it('keeps the clock time and uses the offset of the new timezone', () => {
+    expect(
+      changeTimeZone('2026-11-14T21:00:00-05:00[America/Toronto]', 'America/Los_Angeles')
+    ).toBe('2026-11-14T21:00:00-08:00[America/Los_Angeles]');
+  });
+});
 
 describe('parseZonedToUTC', () => {
   it('correctly converts America/Toronto time to UTC', () => {

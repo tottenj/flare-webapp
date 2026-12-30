@@ -9,7 +9,6 @@ export const EditEventInputSchema = eventBaseSchema.partial().extend({
       z.object({ isNew: z.literal(false), storagePath: z.string() }),
     ])
     .optional(),
-  endDateTime: eventBaseSchema.shape.endDateTime.nullable().optional(),
   status: z.enum(['DRAFT', 'PUBLISHED']).optional(),
 });
 

@@ -15,8 +15,8 @@ export const eventBaseSchema = z.object({
   location: LocationInputSchema.optional().nullable(),
   tags: z.array(z.string()),
 
-  startDateTime: ZonedDateTimeString,
-  endDateTime: ZonedDateTimeString.optional(),
+  startDateTime: z.string('Start date and time is required').pipe(ZonedDateTimeString),
+  endDateTime: ZonedDateTimeString.nullish(),
 
   ageRestriction: z.enum(AGE_RANGE_VALUES, 'Age restriction is required'),
   priceType: z.enum(PRICE_TYPE_VALUES),

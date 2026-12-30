@@ -42,6 +42,8 @@ export const FilledIn: Story = {
       eventDescription: 'A night for dancing, start to finish.',
       category: 'NIGHTLIFE',
       ageRestriction: 'AGE_19_PLUS',
+      startDateTime: '2026-11-14T21:00:00-05:00[America/Toronto]',
+      endDateTime: '2026-11-15T02:00:00-05:00[America/Toronto]',
     },
   },
 };
@@ -57,6 +59,10 @@ export const MissingValues: Story = {
     await expect(await canvas.findByText('Description is required')).toBeVisible();
     await expect(await canvas.findByText('Category is required')).toBeVisible();
     await expect(await canvas.findByText('Age restriction is required')).toBeVisible();
+
+    await userEvent.click(canvas.getAllByRole('spinbutton', { name: /month/ })[0]);
+    await userEvent.click(canvas.getByLabelText('Event name'));
+    await expect(await canvas.findByText('Start date and time is required')).toBeVisible();
 
     await userEvent.type(canvas.getByLabelText('Event name'), 'Queer Dance Party');
     await expect(canvas.queryByText('Event name is required')).not.toBeInTheDocument();

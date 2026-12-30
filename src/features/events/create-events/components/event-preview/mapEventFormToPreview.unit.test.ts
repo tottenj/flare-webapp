@@ -23,6 +23,7 @@ describe('mapEventFormToPreview', () => {
         description: 'Your description will appear here.',
         categoryLabel: 'Category',
         ageLabel: 'Ages',
+        schedule: { dateLabel: 'Date not set', timeLabel: 'Time not set' },
       });
     }
   );
@@ -34,6 +35,23 @@ describe('mapEventFormToPreview', () => {
         'Together Toronto'
       )
     ).toMatchObject({ categoryLabel: 'Health & Wellness', ageLabel: '19+' });
+  });
+
+  it.each([
+    [null, '9:00 PM EST'],
+    ['2026-11-15T02:00:00-05:00[America/Toronto]', '9:00 PM – 2:00 AM EST'],
+  ])('shows the schedule in its own timezone, with or without an end', (endDateTime, timeLabel) => {
+    expect(
+      mapEventFormToPreview(
+        { startDateTime: '2026-11-14T21:00:00-05:00[America/Toronto]', endDateTime },
+        'Together Toronto'
+      ).schedule
+    ).toEqual({
+      monthLabel: 'Nov',
+      dayLabel: '14',
+      dateLabel: 'Saturday, November 14',
+      timeLabel,
+    });
   });
 
   it('offers no saving or tickets', () => {

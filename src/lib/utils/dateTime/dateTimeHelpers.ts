@@ -1,4 +1,14 @@
-import { parseAbsolute, parseZonedDateTime, toZoned, ZonedDateTime } from '@internationalized/date';
+import {
+  parseAbsolute,
+  parseZonedDateTime,
+  toCalendarDateTime,
+  toZoned,
+} from '@internationalized/date';
+
+/** Moves a date and time to another timezone without changing the clock: 9 PM stays 9 PM. */
+export function changeTimeZone(input: string, timeZone: string): string {
+  return toZoned(toCalendarDateTime(parseZonedDateTime(input)), timeZone).toString();
+}
 
 export function parseZonedToUTC(input: string): { utcDate: Date; timeZone: string } {
   const zdt = parseZonedDateTime(input);

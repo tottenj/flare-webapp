@@ -29,6 +29,8 @@ export const FilledIn: Story = {
     values: {
       category: 'NIGHTLIFE',
       ageRestriction: 'AGE_19_PLUS',
+      startDateTime: '2026-11-14T21:00:00-05:00[America/Toronto]',
+      endDateTime: '2026-11-15T02:00:00-05:00[America/Toronto]',
       eventName: 'Queer Dance Party',
       eventDescription:
         'A night for dancing, start to finish.\n\nCome solo or bring your people. We open with house and disco at nine.',

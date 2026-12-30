@@ -7,6 +7,7 @@ import HeroTextArea from '@/components/inputs/hero/textArea/HeroTextArea';
 import type { EventFormInput } from '../../schemas/eventFormSchema';
 import AgeRestrictionSelect from '../age-restriction-select/AgeRestrictionSelect';
 import EventCategorySelect from '../event-category-select/EventCategorySelect';
+import EventScheduleFields from '../event-schedule-fields/EventScheduleFields';
 
 /** Render it inside a FormProvider, which holds the values so the preview can read them too. */
 export default function EventForm() {
@@ -72,6 +73,7 @@ export default function EventForm() {
           />
         )}
       />
+      <EventScheduleFields />
     </HeroForm>
   );
 }
