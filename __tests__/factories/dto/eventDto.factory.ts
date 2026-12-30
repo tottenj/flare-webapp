@@ -32,6 +32,7 @@ export function eventDtoFactory(overrides: Partial<EventDto> = {}): EventDto {
       type: PRICE_TYPE.Free,
       minCents: null,
       maxCents: null,
+      currency: 'CAD',
     },
 
     tags: [],

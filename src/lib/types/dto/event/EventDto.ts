@@ -59,6 +59,7 @@ export function mapEventRowToDto(row: EventRow): EventDto {
       type: row.pricingType,
       minCents: row.minPriceCents ?? null,
       maxCents: row.maxPriceCents ?? null,
+      currency: row.currency,
     },
     ticketLink: row.ticketLink ?? null,
     viewer: undefined,

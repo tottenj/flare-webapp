@@ -9,3 +9,6 @@ export const ZonedDateTimeString = z.string().refine((val) => {
     return false;
   }
 }, 'Invalid datetime');
+
+
+export const httpUrlSchema = z.url({protocol: /^https?$/});

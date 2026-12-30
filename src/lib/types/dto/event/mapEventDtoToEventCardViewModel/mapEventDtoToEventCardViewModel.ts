@@ -48,6 +48,7 @@ export default async function mapEventDtoToEventCardViewModel(
       priceType: event.pricing.type,
       minPrice: event.pricing.minCents,
       maxPrice: event.pricing.maxCents,
+      currency: event.pricing.currency,
     }),
     ageRestrictionLabel: formatAgeRange(event.ageRestriction),
     description: event.description,

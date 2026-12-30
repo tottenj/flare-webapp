@@ -49,6 +49,7 @@ describe('mapEventDtoToEventCardViewModel', () => {
       priceType: input.pricing.type,
       minPrice: input.pricing.minCents,
       maxPrice: input.pricing.maxCents,
+      currency: input.pricing.currency,
     });
     expect(formatAgeRange).toHaveBeenCalledWith(input.ageRestriction);
     expect(res).not.toBeNull();

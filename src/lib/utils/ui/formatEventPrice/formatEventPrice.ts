@@ -7,10 +7,14 @@ interface PriceFields {
   priceType: PriceTypeValue;
   minPrice?: number | null;
   maxPrice?: number | null;
+  currency: string;
 }
 
+// Fixed so the server and browser produce the same text.
+const LOCALE = 'en-CA';
+
 export default function formatEventPrice(priceFields: PriceFields): string {
-  const { priceType, minPrice, maxPrice } = priceFields;
+  const { priceType, minPrice, maxPrice, currency } = priceFields;
 
   try {
     switch (priceType) {
@@ -22,13 +26,13 @@ export default function formatEventPrice(priceFields: PriceFields): string {
 
       case 'FIXED':
         if (minPrice == null) return 'Price TBD';
-        return Money.fromCents(minPrice).format();
+        return Money.fromCents(minPrice).format(LOCALE, currency);
 
       case 'RANGE':
         if (minPrice == null || maxPrice == null) return 'Price TBD';
         const min = Money.fromCents(minPrice);
         const max = Money.fromCents(maxPrice);
-        return `${min.format()} - ${max.format()}`;
+        return `${min.format(LOCALE, currency)} - ${max.format(LOCALE, currency)}`;
 
       default:
         return 'Price TBD';
