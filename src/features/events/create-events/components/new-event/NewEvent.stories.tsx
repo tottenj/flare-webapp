@@ -35,6 +35,15 @@ export const PreviewFollowsForm: Story = {
     await userEvent.click(canvas.getByRole('button', { name: /Age restriction/ }));
     await userEvent.click(await screen.findByRole('option', { name: '19+' }));
     await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument());
+    await userEvent.click(canvas.getByRole('button', { name: /Price type/ }));
+    await userEvent.click(await screen.findByRole('option', { name: 'Range' }));
+    await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument());
+    await userEvent.type(canvas.getByLabelText('Minimum (CAD)'), '20');
+    await userEvent.type(canvas.getByLabelText('Maximum (CAD)'), '35');
+    await userEvent.type(
+      canvas.getByLabelText('Ticket link (optional)'),
+      'https://example.com/tickets'
+    );
     await userEvent.click(canvas.getAllByRole('spinbutton', { name: /month/ })[0]);
     await userEvent.keyboard('11142026900PM');
     const timeZone = canvas.getByRole('combobox', { name: 'Time zone' });
@@ -42,12 +51,22 @@ export const PreviewFollowsForm: Story = {
     await userEvent.keyboard('los angeles');
     await userEvent.click(await screen.findByRole('option', { name: /Los Angeles/ }));
     await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument());
+    await userEvent.click(canvas.getByRole('combobox', { name: 'Tags (optional)' }));
+    await userEvent.keyboard('Queer Joy{Enter}');
+    await userEvent.tab();
+    await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument());
 
     const preview = within(canvas.getByRole('region', { name: 'Live preview' }));
     await expect(preview.getByText('Saturday, November 14')).toBeVisible();
     await expect(preview.getByText('9:00 PM PST')).toBeVisible();
     await expect(preview.getByText(/Nightlife/)).toBeVisible();
     await expect(preview.getByText(/19\+/)).toBeVisible();
+    await expect(preview.getByText('queer joy')).toBeVisible();
+    await expect(preview.getByText(/\$20 – \$35/)).toBeVisible();
+    await expect(preview.getByRole('link', { name: /Get tickets/ })).toHaveAttribute(
+      'href',
+      'https://example.com/tickets'
+    );
     await expect(preview.getByRole('heading', { name: 'Queer Dance Party' })).toBeVisible();
     await expect(preview.getByRole('tabpanel')).toHaveTextContent(
       'A night for dancing. Come solo or bring your people.'

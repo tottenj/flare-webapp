@@ -7,6 +7,7 @@ import './fonts.css';
 sb.mock(import('../src/lib/firebase/auth/configs/clientApp.ts'));
 sb.mock(import('../prisma/prismaClient.ts'));
 sb.mock(import('../src/lib/serverActions/userActions/saveEvent/saveEvent.ts'));
+sb.mock(import('../src/lib/serverActions/searchTags/searchTags.ts'));
 
 type Theme = 'light' | 'dark';
 

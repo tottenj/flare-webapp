@@ -3,7 +3,7 @@ import { ImageMetadataSchema } from '@/lib/schemas/proof/ImageMetadata';
 import z from 'zod';
 
 export const CreateEventSchema = eventBaseSchema.extend({
-  image: ImageMetadataSchema,
+  image: ImageMetadataSchema.optional(),
   status: z.enum(['DRAFT', 'PUBLISHED']),
 });
 

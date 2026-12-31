@@ -2,7 +2,15 @@ import { tagDal } from '@/lib/dal/tagDal/TagDal';
 import { normalizeTag } from '@/lib/utils/normalize/normalizeTag/normalizeTag';
 import { Prisma } from '#prisma/generated/client';
 
+const SUGGESTION_LIMIT = 10;
+
 export default class tagService {
+  /** Labels of the most used tags containing the text, or of all tags when it's empty. */
+  static async search(text: string): Promise<string[]> {
+    const tags = await tagDal.search(normalizeTag(text), SUGGESTION_LIMIT);
+    return tags.map(({ label }) => label);
+  }
+
   static async createAndIncrementMany(
     rawLabels: string[],
     tx?: Prisma.TransactionClient

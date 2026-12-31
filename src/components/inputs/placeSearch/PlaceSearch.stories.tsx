@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { expect, fn } from 'storybook/test';
+import { expect, fn, screen } from 'storybook/test';
 import PlaceSearch from './PlaceSearch';
 
 // Typing in the search box calls Google Places, so no story types in it.
@@ -30,6 +30,23 @@ export const WithLocation: Story = {
   },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: /Toronto, ON/ })).toBeVisible();
+  },
+};
+
+export const Primary: Story = {
+  args: { ...WithLocation.args, variant: 'primary' },
+};
+
+export const ReopenedKeepsLocation: Story = {
+  args: WithLocation.args,
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: /Toronto, ON/ }));
+    // The list renders outside the story's canvas.
+    await expect(await screen.findByRole('option', { name: 'Toronto, ON' })).toHaveAttribute(
+      'aria-selected',
+      'true'
+    );
+    await expect(args.onClear).not.toHaveBeenCalled();
   },
 };
 

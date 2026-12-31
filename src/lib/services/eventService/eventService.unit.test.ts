@@ -168,6 +168,23 @@ describe('EventService.createEvent', () => {
     expect(ImageService.deleteByStoragePath).not.toHaveBeenCalled();
   });
 
+  it('creates an event without an image', async () => {
+    const input = { ...eventInputFactory(), image: undefined };
+    await EventService.createEvent(authOrgFactory(), input);
+    expect(imageAssetDal.create).not.toHaveBeenCalled();
+    expect(eventDal.create).toHaveBeenCalledWith(
+      expect.objectContaining({ imageId: undefined }),
+      expect.anything()
+    );
+  });
+
+  it('has no image to delete if creating an event without one fails', async () => {
+    const input = { ...eventInputFactory(), image: undefined };
+    (eventDal.create as jest.Mock).mockRejectedValueOnce(new Error('DB error'));
+    await expect(EventService.createEvent(authOrgFactory(), input)).rejects.toThrow('DB error');
+    expect(ImageService.deleteByStoragePath).not.toHaveBeenCalled();
+  });
+
   it('deletes image if event creation fails', async () => {
     const authUser = authOrgFactory({ firebaseUid: 'firebaseUid' });
     const input = eventInputFactory({ image: { storagePath: 'events/firebaseUid/image.jpg' } });

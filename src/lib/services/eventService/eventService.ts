@@ -55,13 +55,16 @@ export class EventService {
 
   static async createEvent(authenticatedUser: AuthenticatedOrganization, eventData: CreateEvent) {
     if (!EventPermission.canCreate(authenticatedUser)) throw AuthErrors.Unauthorized();
-    ensure(
-      isOwnEventImagePath(eventData.image.storagePath, authenticatedUser.firebaseUid),
-      AuthErrors.Unauthorized()
-    );
+    const { image } = eventData;
+    if (image) {
+      ensure(
+        isOwnEventImagePath(image.storagePath, authenticatedUser.firebaseUid),
+        AuthErrors.Unauthorized()
+      );
+    }
     try {
       await prisma.$transaction(async (tx) => {
-        const imageAsset = await imageAssetDal.create(eventData.image, tx);
+        const imageAsset = image ? await imageAssetDal.create(image, tx) : null;
         let location = null;
         if (eventData.location) {
           location = await locationDal.create(eventData.location, tx);
@@ -73,16 +76,18 @@ export class EventService {
         const resolved: CreateEventResolved = {
           ...eventData,
           tags: tagIds,
-          imageId: imageAsset.id,
+          imageId: imageAsset?.id,
           locationId: location?.id,
         };
         const eventCreateInput = EventDomain.onCreate(resolved, authenticatedUser.orgId);
         await eventDal.create(eventCreateInput.props, tx);
       });
     } catch (error) {
-      await ImageService.deleteByStoragePath(eventData.image.storagePath).catch((error) => {
-        console.log(error);
-      });
+      if (image) {
+        await ImageService.deleteByStoragePath(image.storagePath).catch((error) => {
+          console.log(error);
+        });
+      }
       throw error;
     }
   }

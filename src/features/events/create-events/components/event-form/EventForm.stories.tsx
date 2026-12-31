@@ -42,9 +42,31 @@ export const FilledIn: Story = {
       eventDescription: 'A night for dancing, start to finish.',
       category: 'NIGHTLIFE',
       ageRestriction: 'AGE_19_PLUS',
+      priceType: 'PWYC',
+      ticketLink: 'https://example.com/tickets',
+      tags: ['dance', 'drag', 'live dj'],
+      location: {
+        placeId: 'place_123',
+        address: '519 Church St, Toronto, ON',
+        lat: 43.6664,
+        lng: -79.3809,
+      },
       startDateTime: '2026-11-14T21:00:00-05:00[America/Toronto]',
       endDateTime: '2026-11-15T02:00:00-05:00[America/Toronto]',
     },
+  },
+};
+
+export const InvalidTicketLink: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const input = canvas.getByLabelText('Ticket link (optional)');
+    await userEvent.type(input, 'example.com');
+    await userEvent.tab();
+    const error = 'Enter a full link, starting with https://';
+    await expect(await canvas.findByText(error)).toBeVisible();
+
+    await userEvent.clear(input);
+    await waitFor(() => expect(canvas.queryByText(error)).not.toBeInTheDocument());
   },
 };
 
@@ -55,10 +77,12 @@ export const MissingValues: Story = {
     await userEvent.tab();
     await userEvent.tab();
     await userEvent.tab();
+    await userEvent.tab();
     await expect(await canvas.findByText('Event name is required')).toBeVisible();
     await expect(await canvas.findByText('Description is required')).toBeVisible();
     await expect(await canvas.findByText('Category is required')).toBeVisible();
     await expect(await canvas.findByText('Age restriction is required')).toBeVisible();
+    await expect(await canvas.findByText('Price type is required')).toBeVisible();
 
     await userEvent.click(canvas.getAllByRole('spinbutton', { name: /month/ })[0]);
     await userEvent.click(canvas.getByLabelText('Event name'));

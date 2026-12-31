@@ -28,6 +28,7 @@ export type HeroAutocompleteProps = {
   options: HeroAutocompleteOption[];
   required?: boolean;
   isLoading?: boolean;
+  variant?: 'primary' | 'secondary';
   onSearchValueChange: (value: string) => void;
   onSelectionChange: (key: string | null) => void;
 };
@@ -44,6 +45,7 @@ export default function HeroAutocomplete({
   options,
   required = false,
   isLoading = false,
+  variant = 'secondary',
   onSearchValueChange,
   onSelectionChange,
 }: HeroAutocompleteProps) {
@@ -58,14 +60,14 @@ export default function HeroAutocomplete({
       placeholder={label}
       selectionMode="single"
       value={selectedKey}
-      variant="secondary"
+      variant={variant}
       onChange={(key) => {
         const selected = Array.isArray(key) ? key[0] : key;
         onSelectionChange(selected == null ? null : String(selected));
       }}
     >
       <Label>{label}</Label>
-      <Autocomplete.Trigger className={'rounded-md pl-2'}>
+      <Autocomplete.Trigger className="rounded-md">
         <Autocomplete.Value />
         <Autocomplete.ClearButton />
         <Autocomplete.Indicator />

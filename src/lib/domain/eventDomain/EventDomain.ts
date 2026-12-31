@@ -28,7 +28,7 @@ export type EventDomainProps = {
 };
 
 export type CreateEventResolved = Omit<CreateEvent, 'image' | 'location'> & {
-  imageId: string;
+  imageId?: string | null;
   locationId?: string | null;
 };
 

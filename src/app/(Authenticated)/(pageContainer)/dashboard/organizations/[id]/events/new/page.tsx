@@ -7,7 +7,7 @@ type NewEventPageProps = PageProps<'/dashboard/organizations/[id]/events/new'>;
 
 export default function NewEventPage({ params }: NewEventPageProps) {
   return (
-    <Suspense fallback={<GeneralLoader />}>
+    <Suspense >
       <LoadedNewEvent params={params} />
     </Suspense>
   );

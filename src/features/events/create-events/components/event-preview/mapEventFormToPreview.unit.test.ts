@@ -24,9 +24,42 @@ describe('mapEventFormToPreview', () => {
         categoryLabel: 'Category',
         ageLabel: 'Ages',
         schedule: { dateLabel: 'Date not set', timeLabel: 'Time not set' },
+        location: null,
+        tags: [],
+        price: { amount: 'Price not set', currency: null },
       });
     }
   );
+
+  it.each([
+    [{ priceType: 'FREE' }, 'Free', null],
+    [{ priceType: 'PWYC' }, 'Pay What You Can', null],
+    // Amounts typed for another price type don't show.
+    [{ priceType: 'FREE', minPrice: 20 }, 'Free', null],
+    [{ priceType: 'FIXED' }, 'Price not set', null],
+    [{ priceType: 'FIXED', minPrice: 12.5 }, '$12.50', 'CAD'],
+    [{ priceType: 'RANGE', minPrice: 20 }, 'Price not set', null],
+    [{ priceType: 'RANGE', minPrice: 20, maxPrice: 35 }, '$20 – $35', 'CAD'],
+  ] as const)('shows the price for %j as "%s"', (values, amount, currency) => {
+    expect(mapEventFormToPreview(values, 'Together Toronto').price).toEqual({ amount, currency });
+  });
+
+  it('shows the tags', () => {
+    expect(mapEventFormToPreview({ tags: ['drag', 'dance'] }, 'Together Toronto').tags).toEqual([
+      'drag',
+      'dance',
+    ]);
+  });
+
+  it('shows the address with directions to it', () => {
+    const location = { placeId: 'place-1', address: '519 Church St', lat: 43.66, lng: -79.38 };
+
+    expect(mapEventFormToPreview({ location }, 'Together Toronto').location).toEqual({
+      address: '519 Church St',
+      directionsUrl:
+        'https://www.google.com/maps/dir/?api=1&destination=519+Church+St&destination_place_id=place-1',
+    });
+  });
 
   it('labels the category and ages the way the published event does', () => {
     expect(
@@ -54,7 +87,16 @@ describe('mapEventFormToPreview', () => {
     });
   });
 
-  it('offers no saving or tickets', () => {
+  it.each([
+    [' https://example.com/tickets ', 'https://example.com/tickets'],
+    ['https:', null],
+    ['example.com', null],
+    ['javascript:alert(1)', null],
+  ])('links to tickets only once the link works (%s)', (ticketLink, expected) => {
+    expect(mapEventFormToPreview({ ticketLink }, 'Together Toronto').ticketLink).toBe(expected);
+  });
+
+  it('offers no saving, or tickets without a link', () => {
     expect(mapEventFormToPreview(emptyEventForm, 'Together Toronto')).toMatchObject({
       canSave: false,
       ticketLink: null,

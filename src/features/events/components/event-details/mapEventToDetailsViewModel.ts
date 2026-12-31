@@ -42,7 +42,7 @@ export function mapEventToDetailsViewModel(
   };
 }
 
-function getPrice({ type, minCents, maxCents, currency }: EventDetailsDto['pricing']) {
+export function getPrice({ type, minCents, maxCents, currency }: EventDetailsDto['pricing']) {
   const amount = formatEventPrice({
     priceType: type,
     minPrice: minCents,
@@ -59,7 +59,7 @@ function getWebLink(url: string | null) {
   return url && /^https?:\/\//i.test(url) ? url : null;
 }
 
-function getDirectionsUrl(address: string, placeId: string | null) {
+export function getDirectionsUrl(address: string, placeId: string | null) {
   const params = new URLSearchParams({ api: '1', destination: address });
   if (placeId) params.set('destination_place_id', placeId);
   return `https://www.google.com/maps/dir/?${params}`;
