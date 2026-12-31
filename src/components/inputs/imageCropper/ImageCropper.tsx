@@ -12,12 +12,9 @@ import ImageCropModal from './ImageCropModal';
 
 type ImageCropperProps = {
   label: string;
-  /** The cropped image, as a JPEG that hasn't been uploaded. */
   value?: File | null;
   onChange: (image: File | null) => void;
-  /** Width divided by height, such as 2 / 3 for a poster. */
   aspect: number;
-  /** Larger crops are shrunk to this many pixels wide. */
   maxWidth?: number;
   description?: ReactNode;
   errorMessage?: string;
@@ -37,7 +34,6 @@ export default function ImageCropper({
   const inputRef = useRef<HTMLInputElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
   const [isCropping, setIsCropping] = useState(false);
-  // The uncropped file and the last crop, so the crop can be adjusted later.
   const [source, setSource] = useState<File | null>(null);
   const [area, setArea] = useState<Area>();
   const [hasFailed, setHasFailed] = useState(false);
@@ -55,10 +51,8 @@ export default function ImageCropper({
 
   const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.currentTarget.files?.[0];
-    // Lets the same file be chosen again after cancelling.
     event.currentTarget.value = '';
     if (!file) return;
-
     setSource(file);
     setArea(undefined);
     setHasFailed(false);
